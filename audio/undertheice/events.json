@@ -1,10 +1,10 @@
 {
  "film": "undertheice",
  "fps": 60,
- "duration": 3357,
+ "duration": 3196,
  "marks": {
-  "DURATION": 3357,
-  "FLIP_FRAME": 2780,
+  "DURATION": 3196,
+  "FLIP_FRAME": 2690,
   "FPS": 60
  },
  "scenes": null,
@@ -15,62 +15,62 @@
   },
   {
    "name": "air",
-   "frame": 174
+   "frame": 171
   },
   {
    "name": "crack",
-   "frame": 545
+   "frame": 516
   },
   {
    "name": "splash",
-   "frame": 601
+   "frame": 572
   },
   {
    "name": "tick",
-   "frame": 1397
+   "frame": 1344
   },
   {
    "name": "sawing",
-   "frame": 1590,
-   "dur": 1.0499999999999998
+   "frame": 1526,
+   "dur": 1.1666666666666665
   },
   {
    "name": "chops",
-   "frame": 1667,
+   "frame": 1610,
    "dur": 0.9
   },
   {
    "name": "rotor",
-   "frame": 2010,
-   "dur": 3.816666666666667
+   "frame": 1957,
+   "dur": 3.933333333333333
   },
   {
    "name": "flatline",
-   "frame": 2091,
-   "dur": 1.2333333333333334
+   "frame": 2068,
+   "dur": 1
   },
   {
    "name": "air",
-   "frame": 2233
+   "frame": 2187
   },
   {
    "name": "flatline",
-   "frame": 2602,
-   "dur": 2.5966666666666667
+   "frame": 2503,
+   "dur": 2.7466666666666666
   },
   {
    "name": "beeps",
-   "frame": 2759,
-   "dur": 4.766666666666667,
+   "frame": 2669,
+   "dur": 3.8500000000000005,
    "period": 0.95
   },
   {
    "name": "thump",
-   "frame": 2761
+   "frame": 2671
   },
   {
    "name": "air",
-   "frame": 2849
+   "frame": 2721
   }
  ]
 }

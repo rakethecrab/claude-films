@@ -11,7 +11,7 @@ import { Marks } from "./Marks";
 // grade, keyword pops, word-by-word captions, the 2-line header (flips once), the counters and the soundtrack.
 export type SetProps = { act: string; t: number; abs: number; dur: number };
 
-const WHIP = 10; // frames
+const WHIP = 20; // frames (~0.33 s, eased)
 const ShotView: React.FC<{ shot: Shot<BaseSpec>; sets: Record<string, React.FC<SetProps>>; motion: boolean }> = ({ shot, sets, motion }) => {
   const fr = useCurrentFrame();
   const { spec } = shot;
@@ -19,35 +19,35 @@ const ShotView: React.FC<{ shot: Shot<BaseSpec>; sets: Record<string, React.FC<S
   if (!SetC) throw new Error(`unknown set "${spec.set}" in shot ${shot.i}`);
   const len = shot.to - shot.from;
   const t = fr / FPS + (shot.tOffset ?? 0);
-  // camera: an explicit move (spec.to) wins; otherwise, with motion on, the camera is never still: a slow push-in
-  // with a small drift across the whole cut, plus an optional whip-pan in from one side.
+  // camera (measured on the reference Shorts): almost locked. A gentle push-in (~1.5 %/s) with a tiny drift keeps a
+  // shot alive; a story move (`to:`) is the accent: a reveal, or a pan from one subject to the next. `moveAt` delays
+  // the move inside the shot (hold, then pan), `moveSecs` sets its length (default: the rest of the shot).
+  // A whip-pan is rare (~1 shot in 8): ~0.33 s eased slide in. Hard cuts themselves are always sharp.
   let keys: CamKey[];
-  // an explicit move: with motion on it spans the whole cut by default, so consecutive shots can chain one long
-  // camera move (shot B starts where shot A's `to` ended) instead of cutting to re-frame the same thing
+  const ease = { in: Easing.in(Easing.quad), out: Easing.out(Easing.quad), linear: (u: number) => u, inout: undefined }[spec.ease ?? "inout"];
   if (spec.to) {
-    const ease = { in: Easing.in(Easing.quad), out: Easing.out(Easing.quad), linear: (u: number) => u, inout: undefined }[spec.ease ?? "inout"];
-    keys = [{ f: 0, ...spec.cam }, { f: Math.max(2, Math.round(spec.moveSecs !== undefined ? spec.moveSecs * FPS : motion ? len : FPS)), ...spec.to, ease }];
-    if (spec.whip && motion) {
-      const off = { left: [-420, 0], right: [420, 0], up: [0, -300], down: [0, 300] }[spec.whip];
-      keys = [{ f: 0, x: spec.cam.x + off[0] / spec.cam.z, y: spec.cam.y + off[1] / spec.cam.z, z: spec.cam.z }, { f: WHIP, ...spec.cam }, { ...keys[1], f: Math.max(WHIP + 2, keys[1].f) }];
-    }
-  }
-  else if (motion) {
+    const at = Math.round((spec.moveAt ?? 0) * FPS);
+    const end = Math.max(at + 2, at + Math.round(spec.moveSecs !== undefined ? spec.moveSecs * FPS : motion ? len - at : FPS));
+    keys = at > 0 ? [{ f: 0, ...spec.cam }, { f: at, ...spec.cam }, { f: end, ...spec.to, ease }] : [{ f: 0, ...spec.cam }, { f: end, ...spec.to, ease }];
+  } else if (motion) {
     const dir = shot.i % 2 ? 1 : -1;
-    const end = { x: spec.cam.x + dir * 40, y: spec.cam.y - 10, z: spec.cam.z * 1.09 };
-    keys = [{ f: 0, ...spec.cam }, { f: Math.max(2, len), ...end }];
-    if (spec.whip) {
-      const off = { left: [-420, 0], right: [420, 0], up: [0, -300], down: [0, 300] }[spec.whip];
-      keys = [{ f: 0, x: spec.cam.x + off[0] / spec.cam.z, y: spec.cam.y + off[1] / spec.cam.z, z: spec.cam.z }, { f: WHIP, ...spec.cam }, { f: Math.max(WHIP + 2, len), ...end }];
-    }
+    const secs = len / FPS;
+    keys = [{ f: 0, ...spec.cam }, { f: Math.max(2, len), x: spec.cam.x + dir * 6 * secs, y: spec.cam.y - 2 * secs, z: spec.cam.z * (1 + 0.016 * secs), ease: (u: number) => u }];
   } else keys = [{ f: 0, ...spec.cam }];
+  if (spec.whip && motion) {
+    const off = { left: [-600, 0], right: [600, 0], up: [0, -420], down: [0, 420] }[spec.whip];
+    const k1 = camAt(keys, WHIP, 0);
+    keys = [{ f: 0, x: spec.cam.x + off[0] / spec.cam.z, y: spec.cam.y + off[1] / spec.cam.z, z: spec.cam.z }, { f: WHIP, ...k1 }, ...keys.filter((k) => k.f > WHIP)];
+  }
   const hits = spec.hit !== undefined ? [Math.round(spec.hit * FPS)] : [];
-  // motion blur from the camera's on-screen velocity (directional, via an SVG blur on the whole picture)
+  // motion blur ONLY along fast sideways/vertical camera motion: none below 6 px/frame (slow pushes stay sharp),
+  // 0.12 x speed, capped at 4 stage px (~2 px on the phone). Zoom never blurs.
   let blurX = 0, blurY = 0;
   if (motion) {
     const a = camAt(keys, Math.max(0, fr - 1), 0), b = camAt(keys, fr, 0);
-    blurX = Math.min(14, Math.abs(b.x - a.x) * b.z * 0.45 + Math.abs(b.z - a.z) * 300);
-    blurY = Math.min(14, Math.abs(b.y - a.y) * b.z * 0.45 + Math.abs(b.z - a.z) * 300);
+    const vx = Math.abs(b.x - a.x) * b.z, vy = Math.abs(b.y - a.y) * b.z;
+    blurX = vx < 6 ? 0 : Math.min(4, vx * 0.12);
+    blurY = vy < 6 ? 0 : Math.min(4, vy * 0.12);
   }
   const fid = `mb${shot.i}_${shot.from}`;
   // building rumble: deterministic shake whose strength ramps up across the window

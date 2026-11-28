@@ -16,6 +16,14 @@
 - If the workspace is fresh: `npm install`, then `pip install numpy scipy soundfile` (plus `kokoro-onnx sherpa-onnx` only
   for the Kokoro fallback); full ffmpeg via `pip install imageio-ffmpeg` and link its binary to /usr/local/bin/ffmpeg.
 
+## Reference study 2 (UNDER THE ICE, 3 agents on the user's reference Short)
+- Cuts: ~27/min, median shot 2.0 s (0.9..3.9 s); ~60 % re-frame the same scene to a NEW detail, ~40 % new places;
+  hard cuts are sharp (no blur); story moves inside a shot (0.8 s reveal, 1.2 s pan); 1 zoom+dissolve for a time jump.
+- Camera: nearly locked (push ~1.5 %/s, drift ~5 px/s); a strong push on ~1 shot in 8; pans ~0.75 s eased; whips rare.
+- Blur: ours was ~2x wider, both axes, 10x longer (zoom term). Now: directional only, none < 6 px/frame, cap 4 stage px.
+- Voice: the reference never stops (gaps ~0.1-0.27 s, music under). Ours had 24 s of digital silence + cut-off words
+  (per-sentence generation). New voice/tts_eleven.py: one request per run between written pauses, capped gaps.
+
 ## The standard: AIR POCKET (approved by the user: "looks great")
 Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s, 1080x1920, 60 fps).
 - Code: `src/films/airpocket/` = `timeline.ts` (one `Spec` per sentence, counters, sound events), `sets.tsx` (all sets),

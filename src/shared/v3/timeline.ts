@@ -17,6 +17,10 @@ export type BaseSpec = {
   say?: string;
   /** whip-pan into this shot: a fast slide from that side with motion blur (about 1 cut in 3) */
   whip?: "left" | "right" | "up" | "down";
+  /** start the `to:` move this many seconds into the shot (hold, then move), e.g. a pan from one subject to the next */
+  moveAt?: number;
+  /** no cut: this sentence continues the previous shot (for very short lines; a shot should last >= 0.9 s) */
+  merge?: boolean;
   /** easing of the `to:` move. Chain a long move over several sentences with "in" → "linear" → "out" (default in-out) */
   ease?: "in" | "out" | "linear" | "inout";
   /** a building camera shake (seconds into the shot; ramps from 0 at `from` to `amp` px at `to`, default the shot end) */
@@ -62,6 +66,7 @@ export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], 
   const CUTS: Shot<S>[] = [];
   SHOTS.forEach((sh, k) => {
     const len = (sh.to - sh.from) / FPS;
+    if (sh.spec.merge && CUTS.length) { CUTS[CUTS.length - 1].to = sh.to; CUTS[CUTS.length - 1].popUntil = sh.to; return; }
     const ins = sh.spec.insert;
     if (ins) {
       const at = Math.min(sh.to - 6, sh.from + Math.round(ins.at * FPS));

@@ -1,11 +1,17 @@
-# Voiceover with ElevenLabs (the user's chosen voice). Usage: python3 voice/tts_eleven.py <film>
-# Reads voice/<film>/script.json:  {"eleven": {"voice_id", "model", "speed", "stability", "similarity", "style",
-#   "sent_gap", "beat_gap"}, "beats": [...]}  (same *keyword* markup as tts2.py).
-# Each SENTENCE is generated on its own, with the neighbouring sentences passed as context (previous_text /
-# next_text) so the delivery still flows; that lets us set the pauses ourselves (sent_gap inside a beat, beat_gap
-# between beats). ElevenLabs returns per-character timestamps, so word timings are exact (no speech recognizer).
-# The API key is injected by the session's network proxy; no key lives in this file.
-# Writes voice/<film>/vo.wav (44.1 kHz mono) and voice/<film>/words.json (same format as tts2.py).
+# Voiceover with ElevenLabs (the user's chosen voice), generated so it FLOWS. Usage: python3 voice/tts_eleven.py <film>
+# Reads voice/<film>/script.json: {"eleven": {"voice_id", "model", "speed", "stability", "similarity", "style",
+#   "max_gap"}, "beats": [...]}  (*keyword* = amber, ^word^ = red, {tag} = named line, [1.3] = written pause).
+#
+# Why this way (measured against the reference Shorts, see NOTES.md): generating every sentence on its own made the
+# voice restart its energy on every line, ElevenLabs sometimes chopped the last word or leaked the next line's onset,
+# and the trailing silence of every clip piled up (24 s of a 55 s film was silence). Now:
+#   * every RUN of lines between two written pauses is ONE request (the voice carries through the lines),
+#   * sentences are found with the per-character timestamps (ending on the last LETTER: the period's timestamp is
+#     stretched to the end of the clip), and the natural pause between two lines is kept but capped at `max_gap`
+#     (silence is removed from the quietest middle of the pause, with short crossfades; never inside a word),
+#   * written pauses ([1.3]) become exact silences between runs,
+#   * checks: FAIL if a run ends while the voice is still sounding (cut off), real gaps are measured from the audio.
+# The API key is injected by the session's network proxy; no key lives in this file. Responses are cached.
 import base64, hashlib, json, os, re, subprocess, sys, time, urllib.request
 import numpy as np
 import soundfile as sf
@@ -15,6 +21,7 @@ film = sys.argv[1]
 cfg = json.load(open(os.path.join(HERE, film, "script.json")))
 E = cfg["eleven"]
 SR = 44100
+MAX_GAP = E.get("max_gap", 0.22)
 CACHE = os.path.join(HERE, film, "eleven_cache")
 os.makedirs(CACHE, exist_ok=True)
 
@@ -24,9 +31,9 @@ def tts(text, prev, nxt):
         "text": text, "model_id": E.get("model", "eleven_multilingual_v2"),
         "previous_text": prev, "next_text": nxt,
         "voice_settings": {"stability": E.get("stability", 0.35), "similarity_boost": E.get("similarity", 0.8),
-                           "style": E.get("style", 0.35), "use_speaker_boost": True, "speed": E.get("speed", 0.9)},
+                           "style": E.get("style", 0.4), "use_speaker_boost": True, "speed": E.get("speed", 1.05)},
     }
-    key = hashlib.md5((E["voice_id"] + json.dumps(body, sort_keys=True)).encode()).hexdigest()  # the voice is part of the key
+    key = hashlib.md5((E["voice_id"] + json.dumps(body, sort_keys=True)).encode()).hexdigest()
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):
         return json.load(open(path))
@@ -34,7 +41,7 @@ def tts(text, prev, nxt):
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"})
-            d = json.load(urllib.request.urlopen(req, timeout=120))
+            d = json.load(urllib.request.urlopen(req, timeout=300))
             json.dump(d, open(path, "w"))
             return d
         except urllib.error.HTTPError as e:
@@ -50,122 +57,166 @@ def decode(b64):
     return np.frombuffer(raw, np.float32).astype(float)
 
 
-# sentences per beat. A sentence may start with "[1.2]" = a dramatic pause (seconds) before it, and may carry a
-# "{name}" tag (e.g. "{flip} And *flips*.") so the shot list, counters, music and sound refer to lines by NAME,
-# not by number. Tags are stripped before synthesis (they never change the audio or the cache).
+def envelope(a, win=0.01):
+    n = max(1, int(win * SR))
+    return np.sqrt(np.convolve(a ** 2, np.ones(n) / n, mode="same"))
+
+
+# ---- parse: sentences, tags, written pauses; runs = groups of sentences between written pauses
 PAUSE = re.compile(r"^\[(\d+(?:\.\d+)?)\]\s*")
 TAG = re.compile(r"\{(\w+)\}\s*")
-beats = [re.split(r"(?<=[.!?])\s+", b.strip()) for b in cfg["beats"]]
-flat, pauses, tags = [], {}, {}
-for bi, b in enumerate(beats):
-    for si, s in enumerate(b):
+clean = lambda s: s.replace("*", "").replace("^", "")
+flat, seen = [], set()
+for bi, b in enumerate(cfg["beats"]):
+    for si, s in enumerate(re.split(r"(?<=[.!?])\s+", b.strip())):
+        pause = None
         m = PAUSE.match(s)
         if m:
-            pauses[len(flat)] = float(m.group(1))
-            s = s[m.end():]
+            pause = float(m.group(1)); s = s[m.end():]
         found = TAG.findall(s)
-        if found:
-            for tg in found:
-                if tg in tags.values():
-                    sys.exit(f"tag {{{tg}}} is used twice")
-            tags[len(flat)] = found[0]
-            s = TAG.sub("", s).strip()
-        flat.append((bi, si, s))
-clean = lambda s: s.replace("*", "").replace("^", "")  # *word* = keyword, ^word^ = danger word (red caption)
-parts, words, sentences, beat_spans = [], [], [], []
+        for tg in found:
+            if tg in seen:
+                sys.exit(f"tag {{{tg}}} is used twice")
+            seen.add(tg)
+        s = TAG.sub("", s).strip()
+        flat.append({"bi": bi, "si": si, "raw": s, "text": clean(s), "pause": pause, "tag": found[0] if found else None})
+runs = [[]]
+for n, f in enumerate(flat):
+    if f["pause"] is not None and runs[-1]:
+        runs.append([])
+    runs[-1].append(n)
+
+parts, words, sentences = [np.zeros(int(0.12 * SR))], [], []
 t = 0.12
-parts.append(np.zeros(int(0.12 * SR)))
-for n, (bi, si, sent) in enumerate(flat):
-    prev = " ".join(clean(x[2]) for x in flat[max(0, n - 3):n])
-    nxt = " ".join(clean(x[2]) for x in flat[n + 1:n + 3])
-    d = tts(clean(sent), prev, nxt)
+cutoff = []
+for ri, run in enumerate(runs):
+    text = " ".join(flat[n]["text"] for n in run)
+    prev = " ".join(flat[n]["text"] for n in runs[ri - 1][-3:]) if ri else ""
+    nxt = " ".join(flat[n]["text"] for n in runs[ri + 1][:3]) if ri + 1 < len(runs) else ""
+    d = tts(text, prev, nxt)
     a = decode(d["audio_base64"])
     al = d["alignment"]
     chars, cs, ce = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
-    # trim tightly at the edges. Head: start 30 ms before the first letter (drops any in-breath before it).
-    # Tail: follow the last word's natural decay, but stop as soon as it falls quiet OR a new sound starts
-    # (with next_text as context ElevenLabs sometimes begins the next breath/word at the end of a clip; that
-    # leaked onset was audible as "the start of the next line, cut off"). Never more than 0.25 s after it.
-    first = next(i for i, c in enumerate(chars) if c.strip())
-    last = max(i for i, c in enumerate(chars) if c.strip())
-    a0 = max(0.0, cs[first] - 0.03)
-    hop = int(0.005 * SR)
-    env = np.sqrt(np.convolve(a ** 2, np.ones(hop * 2) / (hop * 2), mode="same"))
+    assert "".join(chars) == text, "alignment text mismatch"
+    env = envelope(a)
     peak = env.max() + 1e-9
-    i_end = int(ce[last] * SR)
-    i_max = min(len(a), int((ce[last] + 0.25) * SR))
-    lo = env[i_end] if i_end < len(env) else 0
-    i = i_end
-    quiet = 0
-    while i < i_max:
-        lo = min(lo, env[i])
-        if env[i] < 0.025 * peak:
-            quiet += hop
-            if quiet >= int(0.03 * SR):
-                break
+    # character span of every sentence in the run, and of every word
+    spans, pos = [], 0
+    for n in run:
+        i0 = text.index(flat[n]["text"], pos); i1 = i0 + len(flat[n]["text"]) - 1; pos = i1 + 1
+        spans.append((i0, i1))
+    letters = lambda i0, i1: [i for i in range(i0, i1 + 1) if chars[i].isalnum()]
+    # run edges: start 30 ms before the first letter; end where the last word has decayed (-40 dB) after its letter
+    first = letters(*spans[0])[0]
+    last = letters(*spans[-1])[-1]
+    r0 = max(0.0, cs[first] - 0.03)
+    i = int(ce[last] * SR)
+    lim = min(len(a) - 1, int((ce[last] + 0.45) * SR))
+    while i < lim and env[i] > 0.01 * peak:
+        i += int(0.005 * SR)
+    r1 = min(len(a) / SR, i / SR + 0.04)
+    if 20 * np.log10(env[min(len(env) - 1, int(r1 * SR) - 1)] / peak) > -35:
+        cutoff.append(f"run {ri + 1} ('{text[-30:]}') ends while the voice still sounds")
+    # pauses between sentences: remove silence from the quietest middle part so no pause is longer than MAX_GAP
+    cuts = []  # (start_s, end_s) removed
+    for (a_i0, a_i1), (b_i0, b_i1) in zip(spans, spans[1:]):
+        e = ce[letters(a_i0, a_i1)[-1]]
+        s = cs[letters(b_i0, b_i1)[0]]
+        # the real gap in the audio: from where the last word decays to where the next one starts
+        g0 = int(e * SR)
+        while g0 < int(s * SR) and env[g0] > 0.02 * peak:
+            g0 += int(0.005 * SR)
+        g1 = int(s * SR)
+        while g1 > g0 and env[g1 - 1] > 0.02 * peak:
+            g1 -= int(0.005 * SR)
+        gap = (g1 - g0) / SR
+        if gap > MAX_GAP:
+            rm = gap - MAX_GAP
+            # centre the removal on the quietest point of the pause (keeps decays and in-breath onsets intact)
+            m0, m1 = g0 + int(0.04 * SR), g1 - int(0.04 * SR)
+            c = (m0 + int(np.argmin(env[m0:m1]))) / SR if m1 > m0 + 10 else (g0 + g1) / 2 / SR
+            x0 = max(g0 / SR + 0.03, min(c - rm / 2, g1 / SR - 0.03 - rm))
+            cuts.append((x0, x0 + rm))
+    # splice the run with 8 ms crossfades at every removal
+    xf = int(0.008 * SR)
+    seg, cur = [], int(r0 * SR)
+    for x0, x1 in cuts:
+        seg.append(a[cur:int(x0 * SR)].copy()); cur = int(x1 * SR)
+    seg.append(a[cur:int(r1 * SR)].copy())
+    out = seg[0]
+    for p in seg[1:]:
+        if len(out) > xf and len(p) > xf:
+            ramp = np.linspace(0, 1, xf)
+            out = np.concatenate([out[:-xf], out[-xf:] * (1 - ramp) + p[:xf] * ramp, p[xf:]])
         else:
-            quiet = 0
-        if env[i] > max(3 * lo, 0.05 * peak) and i > i_end + int(0.04 * SR):  # a new sound is starting: cut before it
-            i -= hop * 2
-            break
-        i += hop
-    a1 = max(ce[last] + 0.02, i / SR)
-    seg = a[int(a0 * SR): int(a1 * SR)].copy()
-    seg[: int(0.015 * SR)] *= np.linspace(0, 1, int(0.015 * SR))
-    ft = min(len(seg) // 3, int(0.04 * SR))
-    seg[-ft:] *= np.linspace(1, 0, ft)
-    # words from the character alignment (text sent == clean(sent), so indices line up)
-    raw_words = sent.split()
-    pos = 0
-    text = clean(sent)
-    sw = []
-    for w in raw_words:
-        cw = clean(w)
-        i0 = text.index(cw, pos)
-        i1 = i0 + len(cw) - 1
-        pos = i1 + 1
-        sw.append({"w": cw, "key": w.startswith("*") or w.startswith("^"), **({"hot": True} if w.startswith("^") else {}), "beat": bi, "sent": f"{bi}.{si}",
-                   "s": round(t + cs[i0] - a0, 3), "e": round(t + ce[i1] - a0, 3)})
-    words += sw
-    sentences.append({"id": f"{bi}.{si}", "beat": bi, "s": sw[0]["s"], "e": sw[-1]["e"], "text": " ".join(x["w"] for x in sw), **({"tag": tags[n]} if n in tags else {})})
-    if si == 0:
-        beat_spans.append([t, 0])
-    parts.append(seg)
-    t += len(seg) / SR
-    beat_spans[-1][1] = t
-    if n < len(flat) - 1:
-        gap = pauses.get(n + 1, E.get("beat_gap", 0.65) if flat[n + 1][0] != bi else E.get("sent_gap", 0.3))
-        parts.append(np.zeros(int(gap * SR)))
-        t += gap
-    print(f"{sw[0]['s']:6.2f}-{sw[-1]['e']:6.2f}  {sentences[-1]['text']}")
+            out = np.concatenate([out, p])
+    out[: int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
+    out[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
+    # time map: original run time -> output time
+    def tm(x):
+        y = x - r0
+        for x0, x1 in cuts:
+            if x >= x1:
+                y -= (x1 - x0) + xf / SR
+            elif x > x0:
+                y -= (x - x0)
+        return t + y
+    for k, n in enumerate(run):
+        f = flat[n]
+        i0, _ = spans[k]
+        sw, wpos = [], 0
+        for w in f["raw"].split():
+            cw = clean(w)
+            j0 = f["text"].index(cw, wpos); j1 = j0 + len(cw) - 1; wpos = j1 + 1
+            lt = letters(i0 + j0, i0 + j1) or [i0 + j0]
+            sw.append({"w": cw, "key": w.startswith(("*", "^")), **({"hot": True} if w.startswith("^") else {}), "beat": f["bi"], "sent": f"{f['bi']}.{f['si']}",
+                       "s": round(tm(cs[lt[0]]), 3), "e": round(tm(ce[lt[-1]]), 3)})
+        words += sw
+        sentences.append({"id": f"{f['bi']}.{f['si']}", "beat": f["bi"], "s": sw[0]["s"], "e": sw[-1]["e"], "text": " ".join(x["w"] for x in sw), **({"tag": f["tag"]} if f["tag"] else {})})
+        print(f"{sw[0]['s']:6.2f}-{sw[-1]['e']:6.2f}  {sentences[-1]['text']}")
+    parts.append(out)
+    t += len(out) / SR
+    if ri + 1 < len(runs):
+        p = flat[runs[ri + 1][0]]["pause"]
+        parts.append(np.zeros(int(p * SR))); t += p
 
 vo = np.concatenate(parts + [np.zeros(int(0.3 * SR))])
 vo = vo / (np.abs(vo).max() + 1e-9) * 0.9
 sf.write(os.path.join(HERE, film, "vo.wav"), vo, SR)
-json.dump({"duration": round(len(vo) / SR, 3), "beats": [{"s": round(a, 3), "e": round(b, 3)} for a, b in beat_spans], "sentences": sentences, "words": words},
+beats = {}
+for s in sentences:
+    beats.setdefault(s["beat"], [s["s"], s["e"]])[1] = s["e"]
+json.dump({"duration": round(len(vo) / SR, 3), "beats": [{"s": a, "e": b} for a, b in beats.values()], "sentences": sentences, "words": words},
           open(os.path.join(HERE, film, "words.json"), "w"), indent=1)
 wc = len(words)
-print(f"voice: {len(vo) / SR:.2f}s, {wc} words, {wc / (len(vo) / SR) * 60:.0f} wpm, {len(sentences)} sentences")
+dur = len(vo) / SR
+print(f"voice: {dur:.2f}s, {wc} words, {wc / dur * 60:.0f} wpm, {len(sentences)} sentences in {len(runs)} runs")
 
-# ---- automatic checks (pass/fail), so nobody has to measure by hand
+# ---- automatic checks
 films = json.load(open(os.path.join(HERE, "..", "films.json"))) if os.path.exists(os.path.join(HERE, "..", "films.json")) else {}
 fc = films.get(film, {})
 tail = fc.get("tail", 0.8)
-total = len(vo) / SR + tail
-wpm = wc / (len(vo) / SR) * 60
-gap_db = []
-for a_, b_ in zip(sentences, sentences[1:]):
-    g0, g1 = a_["e"] + 0.3, b_["s"] - 0.05
-    if g1 - g0 > 0.03:
-        seg_ = vo[int(g0 * SR):int(g1 * SR)]
-        gap_db.append(20 * np.log10(np.sqrt(np.mean(seg_ ** 2)) + 1e-9))
-loud_gap = max(gap_db) if gap_db else -200
+total = dur + tail
 ok = lambda c: "PASS" if c else "FAIL"
+envv = envelope(vo, 0.02)
+thr = envv.max() * 10 ** (-35 / 20)
+quiet = envv < thr
+gaps, run_len = [], 0
+for q in quiet[int(0.15 * SR):int((dur - 0.35) * SR)]:
+    if q:
+        run_len += 1
+    elif run_len:
+        if run_len > 0.08 * SR:
+            gaps.append(run_len / SR)
+        run_len = 0
+long_gaps = [g for g in gaps if g > MAX_GAP + 0.12]
+written = sum(1 for f in flat if f["pause"] is not None)
 print("---- voice checks")
 if fc.get("short", True):
     print(f"{ok(total <= 59.0)}  length {total:.2f} s incl. {tail} s tail (Shorts: <= 59 s)")
-print(f"{ok(135 <= wpm <= 155)}  pace {wpm:.0f} wpm (target 140-150)")
-print(f"{ok(loud_gap < -50)}  gaps between lines are silent (loudest {loud_gap:.0f} dBFS)")
+print(f"{ok(140 <= wc / dur * 60 <= 165)}  pace {wc / dur * 60:.0f} wpm (target 140-165, flowing)")
+print(f"{ok(not cutoff)}  no line is cut off" + ("" if not cutoff else ": " + "; ".join(cutoff)))
+print(f"{ok(len(long_gaps) <= written)}  pauses: {len(gaps)} gaps, median {np.median(gaps) if gaps else 0:.2f} s, "
+      f"{len(long_gaps)} longer than {MAX_GAP + 0.12:.2f} s ({written} written pauses allowed)")
 named = [x for x in sentences if "tag" in x]
 print(f"INFO  {len(named)} named lines: " + ", ".join(f"{{{x['tag']}}}" for x in named))
-

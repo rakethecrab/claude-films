@@ -2,12 +2,11 @@
  "eleven": {
   "voice_id": "FSZ4QLofSALZxepAyq63",
   "model": "eleven_multilingual_v2",
-  "speed": 1.18,
-  "stability": 0.28,
+  "speed": 0.98,
+  "stability": 0.33,
   "similarity": 0.8,
-  "style": 0.6,
-  "sent_gap": 0.1,
-  "beat_gap": 0.24
+  "style": 0.5,
+  "max_gap": 0.3
  },
  "beats": [
   "{hook} You're under the ice. {stopped} And your heart has ^stopped^.",
@@ -15,10 +14,10 @@
   "{danger} By a waterfall, you ^fall^. {through} Head first, through the *ice*. {stuck} Stuck between ice and *rock*.",
   "{skis} Your friends grab your *skis*. {hold} But they can't pull you ^out^.",
   "{wait} You find a tiny pocket of *air*. {cold} The water is ^freezing^.",
-  "{forty} *Forty* minutes. {dark} You stop ^moving^. {flat} Your heart ^stops^.",
+  "[0.4] {forty} *Forty* minutes. {dark} You stop ^moving^. [0.5] {flat} Your heart ^stops^.",
   "{rescue} Rescuers come with a saw. {fail} It can't ^free^ you. {hole} So they cut a hole *downstream*, and pull you out.",
   "{eighty} *Eighty* minutes under. {waitend} Your friends start *CPR*.",
-  "{heli} An hour by helicopter. {nobeat} ^No^ heartbeat. {whole} The whole way.",
+  "{heli} An hour by helicopter. [0.4] {nobeat} ^No^ heartbeat. {whole} The whole way.",
   "{temp} Your body is *thirteen* *point* *seven* degrees. {machine} A *machine* warms your blood. {slow} Slowly.",
   "{reach} Everyone watches the screen. [1.3] {grab} Your heart *beats*.",
   "{wake} Ten days later, you wake up. {para} ^Paralysed^. [0.4] {payoff} Five months later, you're back at the hospital. [0.4] {home} As a *doctor*."

@@ -2,12 +2,11 @@
  "eleven": {
   "voice_id": "FSZ4QLofSALZxepAyq63",
   "model": "eleven_multilingual_v2",
-  "speed": 1.05,
-  "stability": 0.35,
+  "speed": 0.98,
+  "stability": 0.33,
   "similarity": 0.8,
-  "style": 0.4,
-  "sent_gap": 0.1,
-  "beat_gap": 0.24
+  "style": 0.5,
+  "max_gap": 0.3
  },
  "beats": [
   "{hook} The worst moment, first. *Right* now. How?",
