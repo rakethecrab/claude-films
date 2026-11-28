@@ -1,10 +1,10 @@
 {
  "film": "undertheice",
  "fps": 60,
- "duration": 3246,
+ "duration": 3429,
  "marks": {
-  "DURATION": 3246,
-  "FLIP_FRAME": 2708,
+  "DURATION": 3429,
+  "FLIP_FRAME": 2820,
   "FPS": 60
  },
  "scenes": null,
@@ -27,36 +27,32 @@
   },
   {
    "name": "tick",
-   "frame": 1416
+   "frame": 1364
   },
   {
    "name": "scrape",
-   "frame": 1592
+   "frame": 1567
   },
   {
    "name": "air",
-   "frame": 2015
+   "frame": 2035
   },
   {
    "name": "air",
-   "frame": 2170
+   "frame": 2270
   },
   {
    "name": "riser",
-   "frame": 2604,
+   "frame": 2715,
    "dur": 1.2666666666666666
   },
   {
-   "name": "tick",
-   "frame": 2687
-  },
-  {
    "name": "thump",
-   "frame": 2689
+   "frame": 2800
   },
   {
    "name": "air",
-   "frame": 2799
+   "frame": 2883
   }
  ]
 }

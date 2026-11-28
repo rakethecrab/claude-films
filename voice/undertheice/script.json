@@ -13,14 +13,14 @@
   "{hook} You're under the ice. {stopped} And your heart has ^stopped^.",
   "{backstory} Norway, *nineteen* *ninety-nine*. You're Anna, a *doctor*. Skiing with two friends.",
   "{danger} By a waterfall, you ^fall^. {through} Head first, through the *ice*. {stuck} Stuck between ice and *rock*.",
-  "{skis} Your friends grab your *skis*. {hold} They don't let go.",
+  "{skis} Your friends grab your *skis*. {hold} But they can't pull you ^out^.",
   "{wait} You find a tiny pocket of *air*. {cold} The water is ^freezing^.",
   "{forty} *Forty* minutes. {dark} You stop ^moving^. {flat} Your heart ^stops^.",
-  "{rescue} Rescuers arrive. {fail} Their saw can't ^free^ you. {hole} So they cut a hole *downstream*, and pull you out.",
+  "{rescue} Rescuers come with a saw. {fail} It can't ^free^ you. {hole} So they cut a hole *downstream*, and pull you out.",
   "{eighty} *Eighty* minutes under. {waitend} Your friends start *CPR*.",
-  "{heli} An hour by helicopter. {nobeat} ^No^ heartbeat.",
+  "{heli} An hour by helicopter. {nobeat} ^No^ heartbeat. {whole} The whole way.",
   "{temp} Your body is *thirteen* *point* *seven* degrees. {machine} A *machine* warms your blood. {slow} Slowly.",
   "{reach} Everyone watches the screen. [1.3] {grab} Your heart *beats*.",
-  "{wake} Ten days later, you wake up. [0.4] {payoff} Five months later, you're back at the hospital. [0.4] {home} As a *doctor*."
+  "{wake} Ten days later, you wake up. {para} ^Paralysed^. [0.4] {payoff} Five months later, you're back at the hospital. [0.4] {home} As a *doctor*."
  ]
 }

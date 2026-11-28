@@ -203,17 +203,17 @@ const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
     ? fig("ski1", abs, { x: 452, y: SURF, mode: "kneel", lean: 18, brow: act === "hold" ? 9 : 6, browArch: 0.5, mouth: -0.5, mouthOpen: act === "skis" ? 0.4 : 0, look: 0.4, headTilt: 14,
       hands: [[TIPS[0][0] - 452 + grip, TIPS[0][1] - SURF], [TIPS[0][0] - 452 - 6, TIPS[0][1] - SURF + 28]] })
     : act === "cpr"
-      ? fig("ski1", abs, { x: 1470, y: SURF, mode: "kneel", facing: -1, lean: 30, brow: 7, browArch: 0.6, mouth: -0.4, look: 0.6, headTilt: 20,
-        hands: (() => { const c = Math.max(0, Math.sin(T * Math.PI * 2 * 1.8)) * 14; return [[96, -40 + c], [100, -44 + c]] as [number, number][]; })() })
+      ? fig("ski1", abs, { x: 1290, y: SURF, mode: "kneel", lean: 30, brow: 7, browArch: 0.6, mouth: -0.4, look: 0.6, headTilt: 20,
+        hands: (() => { const c = Math.max(0, Math.sin(T * Math.PI * 2 * 1.8)) * 14; return [[92, -40 + c], [96, -44 + c]] as [number, number][]; })() })
       : act === "out"
-        ? fig("ski1", abs, { x: 1500, y: SURF, mode: "kneel", facing: -1, lean: 16, brow: 8, browArch: 0.5, mouth: -0.4, look: 0.5, headTilt: 16, hands: [[70, -60], [90, -50]] })
+        ? fig("ski1", abs, { x: 1290, y: SURF, mode: "kneel", lean: 16, brow: 8, browArch: 0.5, mouth: -0.4, look: 0.5, headTilt: 16, hands: [[70, -60], [90, -50]] })
         : fig("ski1", abs, { x: act === "wide" || act === "friends" || act === "anna" ? 760 : 820, y: SURF, curve: 0.25, hipShift: -6, lean: act === "fall" ? 12 : 4,
           brow: act === "fall" ? 6 : 0, browArch: act === "fall" ? 1.5 : 1, mouthOpen: act === "fall" ? 0.6 : 0, mouth: 0.4, facing: act === "fall" ? -1 : 1, hands: [[-40, -150], [60, -150]] });
   const ski2: Partial<Pose> = holding
     ? fig("ski2", abs, { x: 668, y: SURF, mode: "kneel", facing: -1, lean: 18, brow: act === "hold" ? 9 : 6, browArch: 0.5, mouth: -0.5, look: 0.4, headTilt: 14,
       hands: [[668 - TIPS[1][0] - grip, TIPS[1][1] - SURF], [668 - TIPS[1][0] + 6, TIPS[1][1] - SURF + 30]] })
     : act === "cpr" || act === "out"
-      ? fig("ski2", abs, { x: 1190, y: SURF, mode: "kneel", lean: 10, brow: 9, browArch: 0.5, mouth: -0.5, look: 0.5, headTilt: 10, hands: [[50, -90], [70, -80]] })
+      ? fig("ski2", abs, { x: 1590, y: SURF, mode: "kneel", facing: -1, lean: 10, brow: 9, browArch: 0.5, mouth: -0.5, look: 0.5, headTilt: 10, hands: [[50, -90], [70, -80]] })
       : fig("ski2", abs, { x: act === "wide" || act === "friends" || act === "anna" ? 960 : 1010, y: SURF, curve: 0.2, hipShift: 6, lean: 2, brow: act === "fall" ? 6 : 0, browArch: act === "fall" ? 1.5 : 1,
         mouthOpen: act === "fall" ? 0.5 : 0, mouth: 0.3, facing: act === "fall" ? -1 : 1, hands: [[-30, -150], [50, -150]] });
   // ---- rescuers
@@ -229,7 +229,7 @@ const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
           facing: -1, curve: 0.3, brow: 6, browArch: 0.6, mouth: -0.3, lean: act === "rescue" ? 6 : 0 });
   const res2: Partial<Pose> = act === "pull"
     ? fig("rescuer", abs + 70, { x: 1450, y: SURF, mode: "kneel", facing: -1, lean: 22, brow: 8, browArch: 0.5, mouth: -0.5, look: 0.6, headTilt: 20, hands: [[100, -22], [116, -30]] })
-    : fig("rescuer", abs + 70, { x: act === "rescue" ? 1450 + walk * 200 : act === "cpr" || act === "out" ? 1640 : act === "saw" || act === "fail" ? 1150 : 1440, y: SURF, stride: act === "rescue" && walk > 0.02 ? 34 : 0, phase: T * 9 + 1.5,
+    : fig("rescuer", abs + 70, { x: act === "rescue" ? 1450 + walk * 200 : act === "cpr" || act === "out" ? 1700 : act === "saw" || act === "fail" ? 1150 : 1440, y: SURF, stride: act === "rescue" && walk > 0.02 ? 34 : 0, phase: T * 9 + 1.5,
       armSwing: act === "rescue" && walk > 0.02 ? 22 : 0, facing: -1, curve: 0.3, hipShift: -6, brow: 6, browArch: 0.6, mouth: -0.3 });
   const pipFace: Pt = pip ? worldPoint(pip, skeleton(pip).head) : [LIE[0] + 118, LIE[1] - 34];
   const sawX = act === "saw" ? Math.sin(T * 14) * 26 : Math.sin(T * 30) * 3;
@@ -494,7 +494,9 @@ const Hospital: React.FC<SetProps> = ({ act, t, abs }) => {
 // ================================================================ THE WARD (ten days later) and THE CORRIDOR (five months later)
 const Ward: React.FC<SetProps> = ({ act, t, abs }) => {
   const open = act === "wake" ? ease(t, 0.5, 1.1, 0.08, 1) : 1;
-  const pip = fig("pip", abs, { x: 900, y: 600, mode: "lie", rotate: -14, headTilt: -10 + open * 10, eyeOpen: open, brow: 2 - open * 2, browArch: 1 + open * 0.6, mouth: open * 0.3, look: open * 0.4,
+  const para = act === "para";
+  const pip = fig("pip", abs, { x: 900, y: 600, mode: "lie", rotate: -8, headTilt: para ? -6 : -10 + open * 10, eyeOpen: open, brow: para ? 9 : 2 - open * 2, browArch: para ? 0.45 : 1 + open * 0.6,
+    mouth: para ? -0.5 : open * 0.3, look: para ? -0.5 : open * 0.4,
     hands: [[40, -11], [100, -11]] });
   return (
     <>
@@ -512,7 +514,7 @@ const Ward: React.FC<SetProps> = ({ act, t, abs }) => {
         <rect x={640} y={600} width={560} height={40} rx={12} fill="#C9D3E6" />
         <rect x={640} y={640} width={560} height={30} fill="#6B7898" />
         {[660, 1170].map((x) => <rect key={x} x={x} y={670} width={14} height={FLOOR - 670} fill="#6B7898" />)}
-        <path d="M 1040 560 L 1180 520 L 1200 600 L 1060 600 Z" fill="#E3E8F3" />
+        <path d="M 1050 582 Q 1120 556 1190 566 L 1196 600 L 1056 600 Z" fill="#E3E8F3" />
         <Figure pose={pip} />
         <path d="M 640 600 Q 760 560 900 590 L 1010 600 L 640 610 Z" fill="#7F93BF" />
         <Monitor x={300} y={300} w={300} h={170} t={t + 10} abs={abs} beat={0.01} temp={false} />
@@ -533,7 +535,7 @@ const Corridor: React.FC<SetProps> = ({ act, t, abs }) => {
   const sk = skeleton(pip);
   const nk = worldPoint(pip, sk.neck);
   const T = abs / 60;
-  const far = fig("doc", abs, { x: 1500 - T * 20 % 200, y: FLOOR - 120, scale: 0.6, facing: -1, stride: 24, phase: abs / 7, armSwing: 12 });
+  const far = fig("doc", abs, { x: 1380 - (T * 20) % 160, y: FLOOR - 120, scale: 0.6, facing: -1, stride: 24, phase: abs / 7, armSwing: 12 });
   return (
     <>
       <Fixed><AbsoluteFill style={{ background: "#2B3352" }} /></Fixed>
@@ -551,8 +553,19 @@ const Corridor: React.FC<SetProps> = ({ act, t, abs }) => {
         {[[180, 260, 300, 560], [1580, 260, 300, 560], [560, 350, 90, 260], [1350, 350, 90, 260]].map(([x, y, w, h], i) => (
           <rect key={i} x={x} y={y} width={w} height={h} fill="#425283" stroke="rgba(255,255,255,0.18)" strokeWidth={3} />
         ))}
+        {/* door windows, wall signs, a gurney, chairs, a plant, hand rails (quiet props) */}
+        {[[230, 330], [1630, 330]].map(([x, y], i) => <rect key={i} x={x + 70} y={y} width={160} height={110} rx={6} fill="#5E7AA6" stroke="rgba(255,255,255,0.3)" strokeWidth={3} />)}
+        <rect x={420} y={200} width={160} height={46} rx={6} fill="#3F7E6A" /><text x={500} y={232} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={26} fill="#E9EFF8">ICU</text>
+        <rect x={1380} y={200} width={170} height={46} rx={6} fill="#4A5A82" /><text x={1465} y={232} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={26} fill="#E9EFF8">WARD 4</text>
+        <line x1={-900} y1={640} x2={560} y2={640} stroke="#55658E" strokeWidth={10} /><line x1={1440} y1={640} x2={2900} y2={640} stroke="#55658E" strokeWidth={10} />
+        <g transform={`translate(1450 ${FLOOR})`}>
+          <rect x={-150} y={-120} width={300} height={26} rx={8} fill="#C9D3E6" /><rect x={-150} y={-94} width={300} height={14} fill="#6B7898" />
+          {[-130, 120].map((x) => <g key={x}><line x1={x} y1={-80} x2={x} y2={-14} stroke="#6B7898" strokeWidth={8} /><circle cx={x} cy={-8} r={8} fill="#4A5A82" /></g>)}
+        </g>
+        {[300, 380].map((x) => <g key={x}><rect x={x} y={FLOOR - 90} width={60} height={14} rx={4} fill="#5E7AA6" /><rect x={x + 48} y={FLOOR - 150} width={12} height={74} fill="#5E7AA6" /><line x1={x + 6} y1={FLOOR - 76} x2={x + 6} y2={FLOOR} stroke="#4A5A82" strokeWidth={6} /></g>)}
+        <g transform={`translate(1710 ${FLOOR})`}><path d="M -30 0 L -24 -60 L 24 -60 L 30 0 Z" fill="#5E7AA6" />{[-40, -10, 20, 45].map((a, i) => <ellipse key={i} cx={Math.sin(a / 30) * 40} cy={-90 - i * 14} rx={14} ry={40} transform={`rotate(${a} 0 -60)`} fill="#4E7A62" />)}</g>
         <Pool x={pip.x!} y={FLOOR - 160} rx={420} ry={300} color="255,217,160" o={0.28} />
-        <Figure pose={far} />
+        {act !== "doctor" && <Figure pose={far} />}
         <Figure pose={pip} />
         {/* the doctor's stethoscope + ID badge */}
         <path d={`M ${nk[0] - 18} ${nk[1] + 4} Q ${nk[0] - 22} ${nk[1] + 60} ${nk[0] + 4} ${nk[1] + 74} Q ${nk[0] + 26} ${nk[1] + 60} ${nk[0] + 18} ${nk[1] + 4}`} stroke="#4A5A82" strokeWidth={6} fill="none" />
