@@ -166,9 +166,9 @@ const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
     pip = fig("pip", abs, { x: 520, y: SURF, curve: 0.3, hipShift: 8, lean: 6, brow: 1, mouth: act === "anna" ? 0.5 : 0.3, look: act === "friends" ? -0.6 : 0, headTilt: act === "friends" ? 6 : 0,
       hands: [[-44, -150], [56, -140]] });
   } else if (act === "fall") {
-    const u = ease(t, 0.25, 0.75, 0, 1);
-    pip = fig("pip", abs, { x: 540 + u * 80, y: SURF - 4 + u * 40, rotate: u * 168, curve: 0.3 + u * 0.3, brow: 2 + u * 6, browArch: 1.4, mouthOpen: u > 0.1 ? 0.6 : 0, eyeOpen: 1,
-      hands: [[-60 - u * 40, -200 - u * 60], [60 + u * 30, -210 - u * 60]] });
+    const u = ease(t, 0.8, 1.3, 0, 1); // the ice cracks first (close-up), then you drop
+    pip = fig("pip", abs, { x: 540 + u * 80, y: SURF - 4 + u * 40, rotate: u * 168, curve: 0.3 + u * 0.3, brow: t > 0.3 ? 6 + u * 2 : 1, browArch: 1.4, mouthOpen: u > 0.1 ? 0.6 : 0, eyeOpen: 1,
+      hands: u > 0 ? [[-60 - u * 40, -200 - u * 60], [60 + u * 30, -210 - u * 60]] : [[-44, -150], [56, -140]] });
     under = u > 0.6;
   } else if (act === "through") {
     const u = ease(t, 0, 1.0, 0, 1);
@@ -238,7 +238,10 @@ const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
     return { x: CUT + (rand(i + 40) - 0.5) * 120 + u * (rand(i) - 0.5) * 200, y: SURF - Math.sin(u * Math.PI) * 120 * rand(i + 9), o: u > 0 && u < 1 ? 1 : 0, r: 8 + rand(i + 3) * 10 };
   }) : [];
   const flow = (k: number) => ((T * 60 + k * 330) % 2600) - 500;
-  const holeW = 120;
+  // the hole by the waterfall: no hole before the fall; in the fall the ice cracks (t 0.1..0.65) then gives way
+  const before = ["wide", "anna", "friends"].includes(act);
+  const holeW = before ? 0 : act === "fall" ? snap(t, 0.68, 0, 120, 0.1) : 120;
+  const crack = act === "fall" ? interpolate(t, [0.1, 0.65], [0, 1], clamp) : 0;
   const cutW = 150 * cut;
   return (
     <>
@@ -281,7 +284,7 @@ const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
         {act === "through" && <Bubbles x={640} y={560} t={T} n={18} spread={140} rise={180} seed={8} />}
         {/* the ice sheet (gaps at the holes) */}
         {(() => {
-          const segs: [number, number][] = [[-900, HOLE - holeW / 2], [HOLE + holeW / 2, CUT - cutW / 2], [CUT + cutW / 2, 2800]];
+          const segs: [number, number][] = holeW > 1 ? [[-900, HOLE - holeW / 2], [HOLE + holeW / 2, CUT - cutW / 2], [CUT + cutW / 2, 2800]] : [[-900, CUT - cutW / 2], [CUT + cutW / 2, 2800]];
           return segs.filter(([a, b]) => b > a + 1).map(([a, b], i) => (
             <g key={i}>
               <rect x={a} y={ICE0} width={b - a} height={ICE1 - ICE0} fill={PAL.iceMid} opacity={0.92} />
@@ -300,7 +303,15 @@ const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
         <path d={`M ${LIE[0] + 52} ${ICE1 - 2} Q ${LIE[0] + 118} ${ICE1 + 4 + Math.sin(T * 3) * 2} ${LIE[0] + 188} ${ICE1 - 2}`} stroke="rgba(210,230,255,0.8)" strokeWidth={3} fill="none" />
         </g>}
         {/* dark water in the holes */}
-        <rect x={HOLE - holeW / 2} y={SURF + 8} width={holeW} height={ICE1 - SURF - 6} fill="#1E3658" />
+        {holeW > 1 && <rect x={HOLE - holeW / 2} y={SURF + 8} width={holeW} height={ICE1 - SURF - 6} fill="#1E3658" />}
+        {/* the crack spreading under your skis */}
+        {crack > 0 && holeW < 100 && new Array(9).fill(0).map((_, i) => {
+          const a = (i / 9) * Math.PI * 2 + rand(i + 60);
+          const L = (60 + rand(i + 61) * 140) * crack;
+          const mid: Pt = [HOLE + Math.cos(a) * L * 0.5 + (rand(i) - 0.5) * 14, SURF + 4 + Math.sin(a) * L * 0.12];
+          return <path key={i} d={`M ${HOLE} ${SURF + 4} L ${mid[0]} ${mid[1]} L ${HOLE + Math.cos(a) * L} ${SURF + 4 + Math.sin(a) * L * 0.2}`} stroke="#16294A" strokeWidth={7} fill="none" strokeLinecap="round" />;
+        })}
+        {crack > 0 && holeW < 100 && <path d={`M ${HOLE - 60 * crack} ${SURF + 2} L ${HOLE - 20} ${SURF + 30} L ${HOLE + 10} ${SURF + 12} L ${HOLE + 40} ${ICE1} `} stroke="#1E3658" strokeWidth={3} fill="none" />}
         {cutW > 2 && <rect x={CUT - cutW / 2} y={SURF + 8} width={cutW} height={ICE1 - SURF - 6} fill="#1E3658" />}
         {/* the cliff and frozen waterfall upstream */}
         <path d={path([[-900, 40], [180, 40], [230, 120], [250, SURF + 10], [-900, SURF + 10]])} fill="#2F3858" />

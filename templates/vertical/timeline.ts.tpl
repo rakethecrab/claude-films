@@ -8,14 +8,14 @@ export type SetId = "stage";
 export type Spec = BaseSpec & { set: SetId };
 
 // one entry per narrated sentence, in order. While drafting, missing entries repeat the last one.
-// Use `whip: "left" | "right" | "up" | "down"` on about 1 cut in 3 (fast whip-pan in, with motion blur).
+// Give every shot a `to:` move and chain the shots of a scene; `whip:` brings in a new place; `insert:` = a cut to a new detail.
 // Add `say: "First words"` to any entry to make the build fail if the shot list drifts from the script.
 export const SPECS: Spec[] = [
   { set: "stage", act: "hook", cam: C(960, 540, 1.6) },
 ];
 
-// faster cuts (channel rule): any sentence longer than 1.6 s gets a second, re-framed cut
-const tl = buildTimeline(words, SPECS, 0.8, { splitLongerThan: 1.6 });
+// cut only when the picture changes: use `insert:` for new details and `to:` moves (chained per scene) otherwise
+const tl = buildTimeline(words, SPECS, 0.8);
 export const { SENTS, WORDS, SHOTS, CUTS, KEY_COLORS, DURATION } = tl;
 if (tl.missing > 0) console.warn(`__FILM__: ${tl.missing} shots still use a placeholder spec`);
 

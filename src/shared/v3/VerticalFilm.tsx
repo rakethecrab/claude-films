@@ -22,7 +22,16 @@ const ShotView: React.FC<{ shot: Shot<BaseSpec>; sets: Record<string, React.FC<S
   // camera: an explicit move (spec.to) wins; otherwise, with motion on, the camera is never still: a slow push-in
   // with a small drift across the whole cut, plus an optional whip-pan in from one side.
   let keys: CamKey[];
-  if (spec.to) keys = [{ f: 0, ...spec.cam }, { f: Math.round((spec.moveSecs ?? 1) * FPS), ...spec.to }];
+  // an explicit move: with motion on it spans the whole cut by default, so consecutive shots can chain one long
+  // camera move (shot B starts where shot A's `to` ended) instead of cutting to re-frame the same thing
+  if (spec.to) {
+    const ease = { in: Easing.in(Easing.quad), out: Easing.out(Easing.quad), linear: (u: number) => u, inout: undefined }[spec.ease ?? "inout"];
+    keys = [{ f: 0, ...spec.cam }, { f: Math.max(2, Math.round(spec.moveSecs !== undefined ? spec.moveSecs * FPS : motion ? len : FPS)), ...spec.to, ease }];
+    if (spec.whip && motion) {
+      const off = { left: [-420, 0], right: [420, 0], up: [0, -300], down: [0, 300] }[spec.whip];
+      keys = [{ f: 0, x: spec.cam.x + off[0] / spec.cam.z, y: spec.cam.y + off[1] / spec.cam.z, z: spec.cam.z }, { f: WHIP, ...spec.cam }, { ...keys[1], f: Math.max(WHIP + 2, keys[1].f) }];
+    }
+  }
   else if (motion) {
     const dir = shot.i % 2 ? 1 : -1;
     const end = { x: spec.cam.x + dir * 40, y: spec.cam.y - 10, z: spec.cam.z * 1.09 };

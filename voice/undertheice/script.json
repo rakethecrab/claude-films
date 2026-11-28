@@ -2,10 +2,10 @@
  "eleven": {
   "voice_id": "FSZ4QLofSALZxepAyq63",
   "model": "eleven_multilingual_v2",
-  "speed": 1.12,
-  "stability": 0.35,
+  "speed": 1.18,
+  "stability": 0.28,
   "similarity": 0.8,
-  "style": 0.4,
+  "style": 0.6,
   "sent_gap": 0.1,
   "beat_gap": 0.24
  },

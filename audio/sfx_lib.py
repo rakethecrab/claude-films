@@ -428,3 +428,67 @@ def pressure_riser(r, dur=1.3):
 
 
 REGISTRY.update({"riser": (lambda r, e: pressure_riser(r, e.get("dur", 1.3)), -19.0, 0.05)})
+
+
+# ---------------------------------------------------------------- UNDER THE ICE: story sounds the user asked for
+def monitor_beeps(r, dur=3.0, period=0.95):
+    """patient-monitor beeps: short soft 960 Hz sine pings, one per heartbeat (period s), for `dur` s"""
+    n = ns(dur)
+    y = np.zeros(n)
+    t = tt(0.11)
+    ping = np.sin(TAU * 960 * t) * np.minimum(1, t / 0.004) * np.exp(-np.maximum(t - 0.07, 0) / 0.012)
+    k = 0.0
+    while k < dur - 0.1:
+        a = ns(k)
+        y[a:a + len(ping)] += ping[: n - a]
+        k += period
+    return fades(y, 0.001, 0.02)
+
+
+def flatline(r, dur=1.5):
+    """the flatline: one steady, quiet 960 Hz tone with soft edges"""
+    t = tt(max(0.3, dur))
+    y = np.sin(TAU * 960 * t) + 0.08 * np.sin(TAU * 1920 * t)
+    return fades(y, 0.03, 0.08)
+
+
+def rotor(r, dur=2.0):
+    """helicopter rotor chop heard from inside: ~5.5 blade passes per second of filtered noise + a low thump"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    ph = (t * 5.5) % 1
+    env = np.exp(-ph / 0.06)
+    y = bp(colored(n, r, 0.5), 200, 1200, 2) * env + np.sin(TAU * 70 * t) * env * 0.6
+    y += lp(colored(n, r, 0.8), 400, 2) * 0.15
+    return fades(hp(y, 120), 0.25, 0.25)
+
+
+def sawing(r, dur=1.0):
+    """a hand saw on ice: rasping strokes, back and forth ~3.5 per second"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    env = np.abs(np.sin(np.pi * 3.5 * t)) ** 1.5
+    y = bp(colored(n, r, 0.2), 1500, 5500, 2) * env + bp(_grains(dur, r, 900, 2000, 6000, 0.002)[:n], 2000, 7000, 2) * env * 0.6
+    return fades(y, 0.02, 0.05)
+
+
+def chops(r, dur=1.0, n_hits=3):
+    """a shovel chopping through ice: a few hard hits (crack + thud) spread across `dur`"""
+    y = np.zeros(ns(dur) + SR)
+    for i in range(n_hits):
+        h = ice_crack(r) * 0.8
+        t = tt(0.3)
+        h2 = lp(r.standard_normal(len(t)), 300, 2) * np.exp(-t / 0.04) * 0.9
+        a = ns(i * dur / n_hits)
+        y[a:a + len(h)] += h
+        y[a:a + len(h2)] += h2
+    return hp(y, 120)
+
+
+REGISTRY.update({
+    "beeps": (lambda r, e: monitor_beeps(r, e.get("dur", 3.0), e.get("period", 0.95)), -21.0, 0.05),
+    "flatline": (lambda r, e: flatline(r, e.get("dur", 1.5)), -29.0, 0.05),
+    "rotor": (lambda r, e: rotor(r, e.get("dur", 2.0)), -19.0, 0.05),
+    "sawing": (lambda r, e: sawing(r, e.get("dur", 1.0)), -19.0, 0.1),
+    "chops": (lambda r, e: chops(r, e.get("dur", 1.0)), -15.0, 0.1),
+})

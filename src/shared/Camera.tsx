@@ -6,7 +6,7 @@ import { HEIGHT, WIDTH } from "./theme";
 // roll r. Between keys it glides with a smootherstep ease; set `cut: true` on a key to jump there instantly.
 // Wrap each depth layer in <CamLayer depth={...}>: depth 1 = the action plane, < 1 = far background (moves and
 // zooms less = parallax), > 1 = foreground near the lens (moves and zooms more).
-export type CamKey = { f: number; x: number; y: number; z: number; r?: number; cut?: boolean };
+export type CamKey = { f: number; x: number; y: number; z: number; r?: number; cut?: boolean; ease?: (u: number) => number };
 export type CamState = { x: number; y: number; z: number; r: number };
 
 const smoother = Easing.bezier(0.45, 0, 0.25, 1);
@@ -24,7 +24,7 @@ export const camAt = (keys: CamKey[], frame: number, creep = 0.0006): CamState =
   if (k1 === k0 || k1.cut) {
     s = { x: k0.x, y: k0.y, z: k0.z, r: k0.r ?? 0 };
   } else {
-    const u = interpolate(frame, [k0.f, k1.f], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: smoother });
+    const u = interpolate(frame, [k0.f, k1.f], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: k1.ease ?? smoother });
     s = { x: k0.x + (k1.x - k0.x) * u, y: k0.y + (k1.y - k0.y) * u, z: k0.z + (k1.z - k0.z) * u, r: (k0.r ?? 0) + ((k1.r ?? 0) - (k0.r ?? 0)) * u };
   }
   // a hold is never frozen: always a gentle creep in

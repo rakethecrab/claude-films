@@ -7,9 +7,5 @@
  "sfx_reverb": 0.1,
  "music_hall": 0.12,
  "voice_chain": "light",
- "breaths": false,
- "silence": [
-  "reach",
-  "grab"
- ]
+ "breaths": false
 }

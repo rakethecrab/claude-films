@@ -17,10 +17,16 @@ export type BaseSpec = {
   say?: string;
   /** whip-pan into this shot: a fast slide from that side with motion blur (about 1 cut in 3) */
   whip?: "left" | "right" | "up" | "down";
+  /** easing of the `to:` move. Chain a long move over several sentences with "in" → "linear" → "out" (default in-out) */
+  ease?: "in" | "out" | "linear" | "inout";
   /** a building camera shake (seconds into the shot; ramps from 0 at `from` to `amp` px at `to`, default the shot end) */
   rumble?: { from: number; to?: number; amp: number };
   /** hand-drawn annotations in WORLD coordinates (they move with the camera): dashed circles and curved arrows */
   marks?: ShotMark[];
+  /** an INSERT: a second cut inside this sentence that shows something new (a close-up of the crack, the hands, the
+   * monitor), `at` seconds after the cut. Same set; optional own act, camera move, marks, shake. Use instead of
+   * splitLongerThan (user: never cut just to re-frame the same thing; move the camera instead). */
+  insert?: { at: number; cam: Cam; to?: Cam; moveSecs?: number; ease?: BaseSpec["ease"]; act?: string; marks?: ShotMark[]; whip?: BaseSpec["whip"]; rumble?: BaseSpec["rumble"] };
 };
 export type Sentence = { id: string; beat: number; s: number; e: number; text: string; tag?: string };
 export type Word = { w: string; s: number; e: number; key: boolean; hot?: boolean; sent: string; beat: number };
@@ -56,6 +62,14 @@ export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], 
   const CUTS: Shot<S>[] = [];
   SHOTS.forEach((sh, k) => {
     const len = (sh.to - sh.from) / FPS;
+    const ins = sh.spec.insert;
+    if (ins) {
+      const at = Math.min(sh.to - 6, sh.from + Math.round(ins.at * FPS));
+      CUTS.push({ ...sh, to: at, popUntil: sh.to });
+      CUTS.push({ ...sh, spec: { ...sh.spec, act: ins.act ?? sh.spec.act, cam: ins.cam, to: ins.to, moveSecs: ins.moveSecs, ease: ins.ease, whip: ins.whip, rumble: ins.rumble, hit: undefined, marks: ins.marks, insert: undefined },
+        from: at, tOffset: (at - sh.from) / FPS, popUntil: sh.to, popAt: sh.popAt });
+      return;
+    }
     if (!opts.splitLongerThan || len <= opts.splitLongerThan || sh.spec.to) { CUTS.push({ ...sh, popUntil: sh.to }); return; }
     const mid = sh.from + Math.round((sh.to - sh.from) / 2);
     const c = sh.spec.cam;
@@ -92,4 +106,4 @@ export const roll = (frame: number, pts: [number, number][]) => {
   for (let i = 1; i < pts.length; i++) if (frame <= pts[i][0]) return pts[i - 1][1] + ((frame - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0])) * (pts[i][1] - pts[i - 1][1]);
   return pts[pts.length - 1][1];
 };
-export type SoundEvent = { name: string; frame: number; x?: number; id?: string; dur?: number };
+export type SoundEvent = { name: string; frame: number; x?: number; id?: string; dur?: number; period?: number };

@@ -226,7 +226,7 @@ def main(film):
         f"{ok(abs(integrated(out) - TARGET_LUFS) <= 0.5)}  loudness {integrated(out):.1f} LUFS (target {TARGET_LUFS})",
         f"{ok(true_peak(out) <= CEIL_DBTP + 0.05)}  true peak {true_peak(out):.1f} dBTP (<= {CEIL_DBTP})",
         f"{ok(-20 * np.log10(g.min()) <= 3.0)}  limiter {-20 * np.log10(g.min()):.1f} dB (<= 3)",
-        f"{ok(per_min <= 12.5)}  sound effects {n_sfx} = {per_min:.1f}/min (<= 12)",
+        f"{ok(per_min <= 16.5)}  sound effects {n_sfx} = {per_min:.1f}/min (<= 16)",
     ]
     sil = mixcfg.get("silence")
     T = {}
