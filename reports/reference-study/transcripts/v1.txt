@@ -1,0 +1,51 @@
+# v1: phrase-level transcript (ASR: parakeet-tdt-0.6b-v2; phrases split at silences >=0.15 s). Columns: start-end s | syl/s | phrase median F0 (st re file median 164 Hz) | pause after (s) | text
+  0.0-  0.7 |  4.3 |  +2.1 | 0.43 | You're 16.
+  1.1-  2.5 |  4.9 |  -3.0 | 0.34 | Mom wants you out of your room
+  2.9-  4.0 |  4.4 |  +3.9 | 0.46 | until you come out.
+  4.5-  6.9 |  5.3 |  -1.6 | 0.44 | Every time you do, it's a chore or a comment.
+  7.4-  7.8 |  6.5 |  +nan | 0.50 | 6.40.
+  8.3-  8.6 |  6.7 |  +nan | 0.50 | Water.
+  9.1-  9.5 |  5.4 |  +2.1 | 0.43 | Oh good.
+  9.9- 10.4 |  4.4 |  -0.3 | 0.35 | You're up.
+ 10.7- 11.0 |  6.5 |  +nan | 0.57 | Dishes.
+ 11.6- 12.1 |  7.3 |  -1.7 | 0.41 | 7.30.
+ 12.6- 13.0 |  4.2 |  +nan | 0.56 | The couch.
+ 13.6- 14.2 |  4.9 |  -4.2 | 0.27 | Must be nice.
+ 14.5- 15.2 |  5.3 |  -0.7 | 0.28 | No homework?
+ 15.5- 15.7 |  6.2 |  +nan | 0.56 | 8.
+ 16.2- 16.5 |  8.0 |  +nan | 0.63 | Dinner.
+ 17.1- 17.9 |  6.2 |  -0.2 | 0.47 | Your phone's face down.
+ 18.4- 19.3 |  5.6 |  +2.7 | 0.30 | Put that thing away.
+ 19.6- 20.4 |  6.3 |  +1.7 | 0.56 | It wasn't even on.
+ 21.0- 21.9 |  6.1 |  -4.2 | 0.45 | You head back to your room.
+ 22.4- 23.1 |  5.8 |  -1.0 | 0.43 | Antisocial?
+ 23.5- 24.3 |  7.8 |  -0.3 | 0.43 | So you try something.
+ 24.7- 25.9 |  7.3 |  +0.3 | 0.37 | Homework at the kitchen table.
+ 26.3- 26.4 |  6.7 |  +nan | 0.16 | Just
+ 26.6- 27.1 |  7.3 |  +0.1 | 0.41 | to be with them.
+ 27.5- 28.4 |  6.5 |  +7.0 | 0.36 | Why are you doing that here?
+ 28.8- 29.4 |  7.1 |  +9.6 | 0.32 | You have a desk?
+ 29.7- 30.7 |  7.6 |  -1.9 | 0.47 | I just wanted to sit with you.
+ 31.2- 32.4 |  5.1 |  -4.6 | 0.35 | Oh, so now it's my fault?
+ 32.7- 33.2 |  6.4 |  -1.7 | 0.57 | You pack up.
+ 33.8- 34.4 |  4.5 |  -0.9 | 0.30 | Behind you.
+ 34.7- 35.1 |  2.7 |  +nan | 0.27 | Sure.
+ 35.4- 36.0 |  6.0 |  +0.2 | 0.61 | See you next year.
+ 36.6- 37.4 |  7.0 |  +0.9 | 0.49 | Times you came out?
+ 37.8- 38.3 |  2.1 |  +nan | 0.16 | Four.
+ 38.5- 38.9 |  7.3 |  -3.4 | 0.15 | Times you
+ 39.0- 39.3 |  7.7 |  -4.4 | 0.54 | said hi?
+ 39.8- 40.1 |  9.1 |  +nan | 0.66 | Zero.
+ 40.7- 41.2 |  4.3 |  +1.5 | 0.17 | And no,
+ 41.4- 41.4 |  6.7 |  +nan | 0.15 | you're
+ 41.6- 42.4 |  6.1 |  -1.4 | 0.54 | not antisocial.
+ 43.0- 45.6 |  4.9 |  +0.1 | 0.25 | Researchers beeped 483 kids at random
+ 45.8- 46.2 |  8.8 |  +1.6 | 0.54 | for a week.
+ 46.7- 48.4 |  3.6 |  -0.0 | 0.43 | Alone, teens didn't feel great.
+ 48.8- 50.1 |  5.3 |  +3.9 | 0.36 | But right after being alone,
+ 50.5- 51.2 |  5.9 |  -0.7 | 0.60 | their mood went up.
+ 51.8- 53.8 |  4.4 |  +0.5 | 0.42 | So your room isn't where you hide from her.
+ 54.2- 55.8 |  5.0 |  +2.4 | 0.33 | It's where you recover from her.
+ 56.2- 56.7 |  5.3 |  -1.1 | 0.39 | 9.30.
+ 57.1- 58.3 |  3.3 |  -4.6 | 0.24 | Mom through the door.
+ 58.6- 60.0 |  4.9 |  +6.6 | 0.00 | Why don't you ever come out?

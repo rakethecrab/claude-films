@@ -1,0 +1,430 @@
+# The channel's sound-effect library: every sound is synthesized here from maths (numpy/scipy), so it is 100% original
+# and safe for YouTube. Built on dsp.py / instruments.py (MIT, from mromidev/claude-animated-shorts).
+# Every function returns a mono numpy array at dsp.SR (48 kHz) unless it says stereo. `r` is a seeded RNG, so each call
+# with a different seed gives a natural variation (no two footsteps identical).
+import numpy as np
+from dsp import SR, TAU, tt, ns, lp, hp, bp, peq, reson, colored, smooth_noise, fades, modal, phase, widen
+import instruments as I
+
+
+def _grains(dur, r, rate, lo, hi, decay):
+    """crunchy granular noise: many tiny clicks (snow crystals breaking)"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    k = int(rate * dur)
+    for _ in range(k):
+        i = int(r.uniform(0, 1) ** 1.6 * n)
+        x[i] += r.uniform(0.3, 1.0) * (1 if r.uniform() > 0.5 else -1)
+    x = bp(x, lo, hi, 2)
+    return x * np.exp(-t / decay)
+
+
+def snow_step(r, run=False):
+    """footstep in snow: heel thump + crunch grains + soft squeak of packed snow"""
+    dur = 0.22 if run else 0.26
+    t = tt(dur)
+    thump = lp(r.standard_normal(len(t)), 220, 2) * np.exp(-t / 0.025) * (1.4 if run else 1.0)
+    crunch = _grains(dur, r, 2600 if run else 1800, 700, 6000, 0.06 if run else 0.075)
+    squeak = np.sin(phase(np.full(len(t), r.uniform(900, 1300)))) * np.exp(-((t - 0.03) / 0.02) ** 2) * 0.06
+    return fades(0.8 * thump + crunch * 1.3 + squeak, 0.001, 0.03)
+
+
+def wind_bed(dur, r):
+    """stereo night wind: low rumble + breathy mid gusts + a faint high whistle, all drifting slowly"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    gust = 0.55 + 0.45 * smooth_noise(n, r, 0.25)
+    low = lp(colored(n, r, 2.0), 400, 2) * 0.9
+    mid = bp(colored(n, r, 1.0), 350, 1400, 2) * (0.3 + 0.7 * gust)
+    wf = 700 + 260 * smooth_noise(n, r, 0.3)
+    whistle = np.sin(phase(wf)) * 0.012 * np.clip(smooth_noise(n, r, 0.2), 0, 1)
+    mono = (low * 0.6 + mid + whistle) * gust
+    L = mono + 0.35 * bp(colored(n, r, 1.0), 300, 1200, 1) * gust
+    R = mono + 0.35 * bp(colored(n, r, 1.0), 300, 1200, 1) * gust
+    return fades(np.stack([L, R]), 0.5, 0.5)
+
+
+def switch_click(r):
+    """mechanical toggle: two clicks + a tiny metal ring"""
+    t = tt(0.25)
+    a = hp(r.standard_normal(len(t)), 2000) * np.exp(-t / 0.002)
+    b = np.zeros(len(t))
+    k = ns(0.028)
+    b[k:] = hp(r.standard_normal(len(t) - k), 1500) * np.exp(-t[: len(t) - k] / 0.003) * 0.7
+    ring = modal(0.25, [(2840, 0.15, 0.05), (4710, 0.08, 0.03)], r)
+    return fades(a + b + ring, 0.0003, 0.02)
+
+
+def lamp_hum(dur, r):
+    """warm electric hum with a crackly turn-on and a slow flicker"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    h = sum(a * np.sin(TAU * f * t) for f, a in [(60, 0.5), (120, 0.35), (180, 0.15), (240, 0.08)])
+    buzz = bp(r.standard_normal(n), 800, 3000, 2) * 0.04 * (0.6 + 0.4 * np.sin(TAU * 120 * t))
+    crackle = bp(r.standard_normal(n), 1500, 7000) * (r.uniform(0, 1, n) > 0.997) * 2.0 * np.exp(-t / 0.15)
+    flick = 0.9 + 0.1 * smooth_noise(n, r, 3)
+    return fades((h + buzz) * flick + crackle, 0.03, 0.3)
+
+
+def pop(r, pitch=1.0):
+    """bubbly label pop: fast upward sweep through a little resonant body"""
+    t = tt(0.18)
+    f = (380 + 900 * (1 - np.exp(-t * 40))) * pitch
+    y = np.sin(phase(f)) * np.minimum(1, t * 400) * np.exp(-t * 26)
+    y += reson(hp(r.standard_normal(len(t)), 1000) * np.exp(-t / 0.003), 1800 * pitch, 8) * 0.3
+    return fades(y, 0.0005, 0.02)
+
+
+def whoosh(r, dur=0.7):
+    """stereo whoosh that sweeps up in pitch and across the stereo field (left -> right)"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    u = t / dur
+    env = np.sin(np.pi * np.clip(u, 0, 1)) ** 2
+    x = colored(n, r, 0.8)
+    lo = bp(x, 250, 900, 2)
+    hi = bp(x, 900, 3500, 2)
+    mono = (lo * (1 - u) + hi * u) * env
+    th = (u * 1.4 - 0.7 + 1) * np.pi / 4
+    return np.stack([mono * np.cos(th), mono * np.sin(th)]) * 1.4
+
+
+def big_hit(r):
+    """cartoon collision with the snowmobile: sub boom + body thud + metal clank + snow burst"""
+    dur = 1.4
+    t = tt(dur)
+    f = 40 + 120 * np.exp(-t * 16)
+    boom = np.sin(phase(f)) * np.exp(-t / 0.22)
+    thud = lp(r.standard_normal(len(t)), 900, 2) * np.exp(-t / 0.04)
+    clank = modal(dur, [(412, 0.6, 0.35), (1063, 0.45, 0.22), (1789, 0.3, 0.16), (2711, 0.2, 0.1), (3990, 0.1, 0.06)], r)
+    snow = _grains(0.6, r, 9000, 500, 7000, 0.12)
+    snow = np.pad(snow, (ns(0.01), len(t) - len(snow) - ns(0.01)))
+    y = np.tanh((boom * 1.2 + thud * 0.9) * 1.8) + clank * 0.55 + snow * 0.9
+    return fades(y, 0.0005, 0.2)
+
+
+def flop(r):
+    """body landing flat in soft snow"""
+    t = tt(0.4)
+    y = lp(r.standard_normal(len(t)), 500, 2) * np.exp(-t / 0.05) + _grains(0.4, r, 3000, 600, 5000, 0.08) * 0.7
+    return fades(y, 0.001, 0.05)
+
+
+def twinkle_stars(r, dur=0.8):
+    """little dizzy-star sparkles: quick high glock notes"""
+    out = np.zeros(ns(dur + 0.8))
+    for i, m in enumerate([96, 100, 103, 100, 108]):
+        x = I.glock(I.m2f(m), vel=0.35, r=r, dur=0.6)
+        k = ns(i * dur / 5)
+        out[k:k + len(x)] += x
+    return out
+
+
+def boing(r):
+    """springy bounce for squash-and-stretch moments"""
+    t = tt(0.5)
+    f = 170 + 150 * np.sin(t * 38) * np.exp(-t * 6) + 140 * t
+    y = np.sin(phase(f)) * np.exp(-t * 6) * np.minimum(1, t * 300)
+    y += np.sin(phase(2 * f)) * np.exp(-t * 9) * 0.2
+    return fades(y, 0.0005, 0.04)
+
+
+def hop(r):
+    """little surprised jump: quick rising 'bwip'"""
+    t = tt(0.16)
+    y = np.sin(phase(300 + 900 * t / 0.16)) * np.exp(-t * 14) * np.minimum(1, t * 500)
+    return fades(y * 0.8, 0.0005, 0.02)
+
+
+def type_key(r):
+    """typewriter key: sharp click + small body"""
+    t = tt(0.12)
+    y = bp(r.standard_normal(len(t)), 1200, 6000) * np.exp(-t / 0.004)
+    y += modal(0.12, [(r.uniform(190, 240), 0.4, 0.03), (1450, 0.12, 0.01)], r)
+    return fades(y, 0.0003, 0.02)
+
+
+def chime(r):
+    """soft bell for the title card"""
+    y = I.glock(I.m2f(84), vel=0.6, r=r, dur=2.5) + I.triangle(vel=0.5, r=r, dur=2.5, f=1568) * 0.6
+    return fades(y, 0.0005, 0.3)
+
+
+# name used in the film's timeline -> (generator(r, event), base level dB, reverb send)
+REGISTRY = {
+    "step": (lambda r, e: snow_step(r, False), -15.0, 0.10),
+    "step_run": (lambda r, e: snow_step(r, True), -11.0, 0.10),
+    "pop": (lambda r, e: pop(r), -14.0, 0.15),
+    "click": (lambda r, e: switch_click(r), -10.0, 0.25),
+    "hum": (lambda r, e: lamp_hum(e.get("dur", 90) / 30.0, r), -26.0, 0.2),
+    "hop": (lambda r, e: hop(r), -16.0, 0.15),
+    "whoosh": (lambda r, e: whoosh(r), -10.0, 0.2),
+    "hit": (lambda r, e: big_hit(r), -5.0, 0.3),
+    "flop": (lambda r, e: flop(r), -10.0, 0.2),
+    "stars": (lambda r, e: twinkle_stars(r), -18.0, 0.35),
+    "boing": (lambda r, e: boing(r), -12.0, 0.2),
+    "type": (lambda r, e: type_key(r), -13.0, 0.2),
+    "chime": (lambda r, e: chime(r), -12.0, 0.45),
+}
+
+
+# ---------------------------------------------------------------- ROPE film additions
+def rope_creak(r):
+    """taut nylon rope creaking under load: slow stick-slip friction pulses through a woody resonance"""
+    dur = 1.2
+    n = ns(dur)
+    t = np.arange(n) / SR
+    pulses = np.zeros(n)
+    tm = 0.05
+    while tm < dur - 0.1:
+        pulses[ns(tm)] = r.uniform(0.5, 1.0)
+        tm += r.uniform(0.012, 0.03) * (1 + 2 * (tm / dur))
+    y = reson(pulses, r.uniform(380, 460), 14) + reson(pulses, r.uniform(900, 1100), 10) * 0.5
+    return fades(y * np.sin(np.pi * t / dur) ** 0.6, 0.01, 0.1)
+
+
+def knife_draw(r):
+    """metal blade sliding: bright filtered noise sweep + a ringing tail"""
+    dur = 0.9
+    t = tt(dur)
+    sweep = bp(colored(len(t), r, 0.5), 2500, 9000, 2) * np.exp(-((t - 0.18) / 0.12) ** 2)
+    ring = modal(dur, [(3150, 0.5, 0.35), (4870, 0.3, 0.25), (6620, 0.15, 0.15)], r) * (t > 0.2)
+    return fades(sweep + ring * 0.6, 0.002, 0.1)
+
+
+def snow_crumble(r):
+    """chunks of snow breaking off and sliding away"""
+    dur = 0.9
+    y = _grains(dur, r, 5000, 300, 4000, 0.3)
+    t = tt(dur)
+    y += lp(r.standard_normal(len(t)), 300, 2) * np.exp(-t / 0.08) * 0.8
+    return fades(y, 0.002, 0.1)
+
+
+def bone_crack(r):
+    """a sharp dry crack with a low body hit (kept short, cartoon-safe)"""
+    t = tt(0.35)
+    crack = hp(r.standard_normal(len(t)), 1800) * np.exp(-t / 0.006)
+    crack += hp(r.standard_normal(len(t)), 2500) * np.exp(-np.maximum(t - 0.012, 0) / 0.004) * (t > 0.012) * 0.7
+    body = np.sin(phase(90 + 80 * np.exp(-t * 30))) * np.exp(-t / 0.06)
+    return fades(crack + body * 0.6, 0.0003, 0.05)
+
+
+def rope_zip(r):
+    """rope running fast through hands / over snow"""
+    dur = 0.6
+    t = tt(dur)
+    y = bp(colored(len(t), r, 0.6), 600, 3000, 2) * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * t))
+    return fades(y * np.sin(np.pi * t / dur), 0.01, 0.05)
+
+
+def rope_fray(r):
+    """single fibres snapping one by one"""
+    dur = 2.4
+    n = ns(dur)
+    out = np.zeros(n)
+    tm = 0.05
+    while tm < dur - 0.1:
+        x = hp(r.standard_normal(ns(0.02)), 3000) * np.exp(-np.arange(ns(0.02)) / SR / 0.002)
+        k = ns(tm)
+        out[k:k + len(x)] += x * r.uniform(0.4, 1.0)
+        tm += r.uniform(0.04, 0.16) * (1.3 - tm / dur)
+    return out
+
+
+def rope_snap(r):
+    """rope parting under load: a crack + a twangy whip"""
+    t = tt(0.8)
+    crack = hp(r.standard_normal(len(t)), 1200) * np.exp(-t / 0.01)
+    twang = np.sin(phase(220 * np.exp(-t * 3) + 60)) * np.exp(-t / 0.18)
+    whip = bp(r.standard_normal(len(t)), 800, 4000) * np.exp(-((t - 0.08) / 0.05) ** 2)
+    return fades(crack * 1.2 + twang * 0.5 + whip * 0.6, 0.0003, 0.1)
+
+
+def fall_whoosh(r):
+    """long falling rush of air, rising in pitch"""
+    dur = 1.4
+    n = ns(dur)
+    t = np.arange(n) / SR
+    x = colored(n, r, 0.7)
+    lo, hi = bp(x, 200, 800, 2), bp(x, 800, 3000, 2)
+    u = t / dur
+    return fades((lo * (1 - u) + hi * u) * np.minimum(1, t / 0.2), 0.01, 0.05)
+
+
+def drip(r):
+    """water drop in an ice cave"""
+    t = tt(0.4)
+    y = np.sin(phase(1400 * np.exp(-t * 25) + 700)) * np.exp(-t / 0.04)
+    return fades(y, 0.0005, 0.05)
+
+
+def crawl_drag(r):
+    """body dragged a short way through snow"""
+    dur = 0.5
+    t = tt(dur)
+    y = _grains(dur, r, 2500, 400, 3000, 0.25) + bp(colored(len(t), r, 1.0), 200, 900) * np.sin(np.pi * t / dur) * 0.5
+    return fades(y, 0.01, 0.05)
+
+
+REGISTRY.update({
+    "creak": (lambda r, e: rope_creak(r), -16.0, 0.15),
+    "knife": (lambda r, e: knife_draw(r), -12.0, 0.2),
+    "crumble": (lambda r, e: snow_crumble(r), -13.0, 0.2),
+    "bone": (lambda r, e: bone_crack(r), -9.0, 0.15),
+    "ropezip": (lambda r, e: rope_zip(r), -15.0, 0.15),
+    "slip": (lambda r, e: rope_zip(r) * 0.8, -15.0, 0.2),
+    "fray": (lambda r, e: rope_fray(r), -15.0, 0.1),
+    "snap": (lambda r, e: rope_snap(r), -7.0, 0.3),
+    "fallwhoosh": (lambda r, e: fall_whoosh(r), -9.0, 0.2),
+    "drip": (lambda r, e: drip(r), -19.0, 0.8),
+    "drag": (lambda r, e: crawl_drag(r), -17.0, 0.1),
+})
+
+
+def slash(r):
+    """one fast blade swipe: a bright noise sweep upward"""
+    dur = 0.28
+    n = ns(dur)
+    t = np.arange(n) / SR
+    x = colored(n, r, 0.3)
+    lo, hi = bp(x, 1500, 5000, 2), bp(x, 4000, 12000, 2)
+    u = t / dur
+    return fades((lo * (1 - u) + hi * u) * np.sin(np.pi * u) ** 1.5, 0.002, 0.02)
+
+
+def far_thud(r):
+    """a body landing far below: muffled low thump with a cave tail"""
+    t = tt(1.2)
+    y = lp(r.standard_normal(len(t)), 250, 2) * np.exp(-t / 0.06) + np.sin(phase(70 * np.exp(-t * 4) + 30)) * np.exp(-t / 0.2) * 0.6
+    return fades(y, 0.002, 0.2)
+
+
+def ice_scrape(r):
+    """jacket scraping along an ice wall"""
+    dur = 0.8
+    t = tt(dur)
+    y = bp(colored(len(t), r, 0.4), 1200, 6000, 2) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 7 * t)))
+    return fades(y * np.sin(np.pi * t / dur), 0.01, 0.05)
+
+
+REGISTRY.update({
+    "slash": (lambda r, e: slash(r), -8.0, 0.2),
+    "farthud": (lambda r, e: far_thud(r), -12.0, 0.7),
+    "scrape": (lambda r, e: ice_scrape(r), -17.0, 0.4),
+})
+
+
+# ---------------------------------------------------------------- v2 sparse set (reference-style): air, ticks, 3 accents
+def air_whoosh(r, dur=0.6):
+    """bright 'air' whoosh for scene changes: 6-16 kHz band sweeping up, stereo sweep +-0.3"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    u = t / dur
+    x = colored(n, r, 0.3)
+    lo = bp(x, 5000, 10000, 2)
+    hi = bp(x, 8000, 15000, 2)
+    env = np.clip(np.where(u < 0.7, u / 0.7, (1 - u) / 0.3), 0, 1) ** 1.6
+    mono = (lo * (1 - u) + hi * u) * env
+    th = (u * 0.6 - 0.3 + 1) * np.pi / 4
+    return np.stack([mono * np.cos(th), mono * np.sin(th)]) * 1.4
+
+
+def tick(r):
+    """tiny UI tick for counters: 3 ms click + 2.4 kHz ping, ~30 ms"""
+    t = tt(0.04)
+    y = hp(r.standard_normal(len(t)), 3000) * np.exp(-t / 0.0015) * 0.6 + np.sin(TAU * 2400 * t) * np.exp(-t / 0.012)
+    return fades(y, 0.0002, 0.005)
+
+
+def ice_crack(r):
+    """ice snapping: sharp high crack, no sub"""
+    t = tt(0.45)
+    y = hp(r.standard_normal(len(t)), 1500) * np.exp(-t / 0.012)
+    y += modal(0.45, [(1830, 0.4, 0.08), (2950, 0.25, 0.05)], r)
+    y += hp(r.standard_normal(len(t)), 2500) * np.exp(-np.maximum(t - 0.04, 0) / 0.02) * (t > 0.04) * 0.5
+    return fades(hp(y, 150), 0.0003, 0.05)
+
+
+def rope_snap2(r):
+    """rope parting: crack + short twang, high-passed (no boom)"""
+    t = tt(0.5)
+    y = hp(r.standard_normal(len(t)), 1200) * np.exp(-t / 0.008) * 1.2 + np.sin(phase(330 * np.exp(-t * 3) + 120)) * np.exp(-t / 0.12) * 0.4
+    return fades(hp(y, 150), 0.0003, 0.05)
+
+
+def soft_thump(r):
+    """landing on snow: soft body thump, high-passed at 120 Hz"""
+    t = tt(0.3)
+    y = lp(r.standard_normal(len(t)), 900, 2) * np.exp(-t / 0.04) + _grains(0.3, r, 2500, 600, 5000, 0.06) * 0.6
+    return fades(hp(y, 120), 0.001, 0.05)
+
+
+REGISTRY.update({
+    "air": (lambda r, e: air_whoosh(r), -20.0, 0.05),
+    "tick": (lambda r, e: tick(r), -24.0, 0.0),
+    "crack": (lambda r, e: ice_crack(r), -14.0, 0.08),
+    "snap2": (lambda r, e: rope_snap2(r), -12.0, 0.08),
+    "thump": (lambda r, e: soft_thump(r), -16.0, 0.05),
+})
+
+
+# ---------------------------------------------------------------- AIR POCKET accents
+def water_splash(r):
+    """a boat crashing over into the sea: broadband wash with a body, plus scattered droplets (high-passed)"""
+    t = tt(1.4)
+    wash = bp(colored(len(t), r, 0.8), 250, 6000, 2) * (np.minimum(1, t / 0.03) * np.exp(-t / 0.35))
+    drops = np.zeros(len(t))
+    for _ in range(40):
+        at = r.uniform(0.05, 1.1)
+        f0 = r.uniform(900, 3000)
+        d = tt(0.05)
+        blip = np.sin(phase(f0 * (1 + 2.5 * d / 0.05))) * np.exp(-d / 0.012)
+        i = int(at * SR)
+        drops[i:i + len(blip)] += blip[: len(drops) - i] * r.uniform(0.05, 0.2) * np.exp(-at / 0.6)
+    return fades(hp(wash + drops, 120), 0.002, 0.2)
+
+
+def hull_clang(r):
+    """a steel hull settling on the seabed: dull inharmonic metal ring + muffled thud, filtered as if underwater"""
+    t = tt(2.0)
+    ring = modal(2.0, [(147, 1.0, 0.9), (231, 0.7, 0.7), (389, 0.5, 0.5), (612, 0.3, 0.35), (877, 0.15, 0.25)], r)
+    thud = lp(r.standard_normal(len(t)), 500, 2) * np.exp(-t / 0.08)
+    return fades(hp(lp(ring * 0.8 + thud, 1800, 2), 120), 0.002, 0.3)
+
+
+REGISTRY.update({
+    "splash": (lambda r, e: water_splash(r), -12.0, 0.08),
+    "clang": (lambda r, e: hull_clang(r), -13.0, 0.1),
+})
+
+
+def hour_tick(r):
+    """the clock in the dark: a heavy, low metallic tick (like knocking on the hull), high-passed"""
+    t = tt(0.7)
+    y = modal(0.7, [(520, 1.0, 0.22), (1310, 0.45, 0.12), (2210, 0.2, 0.06)], r)
+    y += hp(r.standard_normal(len(t)), 2000) * np.exp(-t / 0.003) * 0.8
+    return fades(hp(y, 150), 0.0005, 0.1)
+
+
+REGISTRY.update({"hourtick": (lambda r, e: hour_tick(r), -17.0, 0.12)})
+
+
+def pressure_riser(r, dur=1.3):
+    """a soft pressure swell for the one silent beat: a low, warm chord (no hiss, no tremolo) that slowly rises a
+    few semitones and grows, then is cut dead where the payoff line begins. Gentle on purpose (the first, harsher
+    version annoyed the user). High-passed."""
+    dur = max(0.4, float(dur))
+    t = tt(dur)
+    u = t / dur
+    glide = 2 ** (3 * u / 12)                     # up 3 semitones
+    y = np.zeros(len(t))
+    for f, a in ((146.8, 1.0), (220.0, 0.6), (293.7, 0.35)):
+        y += a * np.sin(phase(f * glide))
+    y = lp(y, 1800, 2) * (u ** 2.2)
+    y[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
+    return hp(y, 130)
+
+
+REGISTRY.update({"riser": (lambda r, e: pressure_riser(r, e.get("dur", 1.3)), -19.0, 0.05)})

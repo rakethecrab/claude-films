@@ -10,6 +10,9 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "@remotion/noise": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.547"
@@ -26,7 +29,8 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "sound": "sh -c 'node scripts/export-timeline.mjs $0 && python3 audio/build.py $0'"
   },
   "allowScripts": {
     "esbuild": false

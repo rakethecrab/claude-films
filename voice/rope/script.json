@@ -1,0 +1,62 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "s01",
+   "text": "This rope is the only thing keeping you alive."
+  },
+  {
+   "id": "s02",
+   "text": "Peru, nineteen eighty-five. You and your friend Simon just climbed the west face of Syoola Grahnday. Nobody has ever done it before."
+  },
+  {
+   "id": "s03",
+   "text": "Now you just have to get down."
+  },
+  {
+   "id": "s04",
+   "text": "The ice gives way. You land hard. Your leg is broken."
+  },
+  {
+   "id": "s05",
+   "text": "Up here, a broken leg is a death sentence. But Simon doesn't leave you."
+  },
+  {
+   "id": "s06",
+   "text": "He lowers you down the mountain on the rope, one length at a time."
+  },
+  {
+   "id": "s07",
+   "text": "But this time, you go over a cliff. You're hanging in the dark. You can't climb up. And Simon can't see you."
+  },
+  {
+   "id": "s08",
+   "text": "For over an hour, Simon holds on. He's slipping too. If he waits, you both fall. So he cuts the rope."
+  },
+  {
+   "id": "s09",
+   "text": "You fall."
+  },
+  {
+   "id": "s10",
+   "text": "You land on a ledge inside a crevasse. There's no way up. So you do the bravest thing you can. You go down."
+  },
+  {
+   "id": "s11",
+   "text": "And down there, you find a way out."
+  },
+  {
+   "id": "s12",
+   "text": "Simon has already come back to camp. He's sure you're dead."
+  },
+  {
+   "id": "s13",
+   "text": "Five miles to camp. No food. Almost no water. You can't walk, so you crawl. One rock at a time. For three days."
+  },
+  {
+   "id": "s14",
+   "text": "You reach camp just a few hours before he plans to leave."
+  }
+ ]
+}

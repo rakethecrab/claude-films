@@ -1,0 +1,53 @@
+{
+ "description": "A young American man in his mid-twenties, a light tenor voice. An energetic, lively storyteller with a wide, expressive pitch range, warm and friendly like an older brother telling a gripping story to a friend. Conversational and slightly wry, clear diction, confident pacing with dramatic pauses. Close-mic studio recording, dry, no reverb, no background noise.",
+ "previews": [
+  {
+   "n": 1,
+   "generated_voice_id": "uiXzaXJlIE69uWMUbodP"
+  },
+  {
+   "n": 2,
+   "generated_voice_id": "2r1Uz4IPWY1k2lfVEImQ"
+  },
+  {
+   "n": 3,
+   "generated_voice_id": "njzO3YurJgkJxSODDaeu"
+  },
+  {
+   "n": 4,
+   "generated_voice_id": "u53ArP1So1WrFAvxzCQh",
+   "description": "A young American guy, about 22, with a noticeably HIGH-pitched, bright, light voice (a high tenor, not deep). Very animated and excitable storyteller: big rises and falls in pitch, punchy emphasis on key words, playful and a little wry, like a fun older brother telling a wild true story. Fast, lively delivery with sudden dramatic pauses. Clear and crisp. Close-mic studio recording, dry, no reverb.",
+   "guidance": 5
+  },
+  {
+   "n": 5,
+   "generated_voice_id": "fK55B1dFDD6xWqBWvYWH",
+   "description": "A young American guy, about 22, with a noticeably HIGH-pitched, bright, light voice (a high tenor, not deep). Very animated and excitable storyteller: big rises and falls in pitch, punchy emphasis on key words, playful and a little wry, like a fun older brother telling a wild true story. Fast, lively delivery with sudden dramatic pauses. Clear and crisp. Close-mic studio recording, dry, no reverb.",
+   "guidance": 5
+  },
+  {
+   "n": 6,
+   "generated_voice_id": "Lw3bGwHsa583qqFqRk7p",
+   "description": "A young American guy, about 22, with a noticeably HIGH-pitched, bright, light voice (a high tenor, not deep). Very animated and excitable storyteller: big rises and falls in pitch, punchy emphasis on key words, playful and a little wry, like a fun older brother telling a wild true story. Fast, lively delivery with sudden dramatic pauses. Clear and crisp. Close-mic studio recording, dry, no reverb.",
+   "guidance": 5
+  },
+  {
+   "n": 7,
+   "generated_voice_id": "nGISMr9fYnoQDTafwMNu",
+   "description": "A young American guy, about 22, with a noticeably HIGH-pitched, bright, light voice (a high tenor, not deep). Very animated and excitable storyteller: big rises and falls in pitch, punchy emphasis on key words, playful and a little wry, like a fun older brother telling a wild true story. Fast, lively delivery with sudden dramatic pauses. Clear and crisp. Close-mic studio recording, dry, no reverb.",
+   "guidance": 8
+  },
+  {
+   "n": 8,
+   "generated_voice_id": "iK3i1aNv3134UVkgCsgW",
+   "description": "A young American guy, about 22, with a noticeably HIGH-pitched, bright, light voice (a high tenor, not deep). Very animated and excitable storyteller: big rises and falls in pitch, punchy emphasis on key words, playful and a little wry, like a fun older brother telling a wild true story. Fast, lively delivery with sudden dramatic pauses. Clear and crisp. Close-mic studio recording, dry, no reverb.",
+   "guidance": 8
+  },
+  {
+   "n": 9,
+   "generated_voice_id": "7LntZfRE7k6uTobiGF7G",
+   "description": "A young American guy, about 22, with a noticeably HIGH-pitched, bright, light voice (a high tenor, not deep). Very animated and excitable storyteller: big rises and falls in pitch, punchy emphasis on key words, playful and a little wry, like a fun older brother telling a wild true story. Fast, lively delivery with sudden dramatic pauses. Clear and crisp. Close-mic studio recording, dry, no reverb.",
+   "guidance": 8
+  }
+ ]
+}

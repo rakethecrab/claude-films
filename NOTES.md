@@ -1,0 +1,61 @@
+# Project notes (handoff): read with CLAUDE.md at the start of a new session
+
+## Status (end of the first long session)
+- Approved films: **AIR POCKET** (`out/air-pocket-v5.mp4`, Liam voice, new rules) and **THE MAILBOX** (`out/mailbox-liam3.mp4`).
+- Channel voice: **Liam** (`FSZ4QLofSALZxepAyq63`, ElevenLabs library). Key = network secret for api.elevenlabs.io.
+- Every rule the user set is in `CLAUDE.md` (title = exactly 2 short lines at eye level, deep red line 2, red/amber
+  caption words, circles/arrows, subtle shake + soft riser on the one silent beat, <= 59 s, concise answers).
+- Next: pick a new story (ideas already pitched are listed at the bottom; list 3 is the newest, unused except Apollo 13).
+- New film in 4 commands: `scripts/new_film.py` -> `voice/tts_eleven.py` -> `scripts/review.py` -> `scripts/finish.py`.
+- If the workspace is fresh: `npm install`, then `pip install numpy scipy soundfile` (plus `kokoro-onnx sherpa-onnx` only
+  for the Kokoro fallback); full ffmpeg via `pip install imageio-ffmpeg` and link its binary to /usr/local/bin/ffmpeg.
+
+## The standard: AIR POCKET (approved by the user: "looks great")
+Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s, 1080x1920, 60 fps).
+- Code: `src/films/airpocket/` = `timeline.ts` (one `Spec` per sentence, counters, sound events), `sets.tsx` (all sets),
+  `AirPocket.tsx` (composition `AirPocket`). Shared: `src/shared/v3/Vertical.tsx` (tall panel, header, counters),
+  `src/shared/v2/Frame.tsx` (captions, keyword pops, colours), `src/shared/v2/Figure.tsx` (character + diver helmet),
+  `src/shared/v2/Set.tsx` (sky, moon/sun, pools), `src/shared/Camera.tsx`.
+- Voice: `voice/airpocket/script.json` -> `python3 voice/tts_eleven.py airpocket` (ElevenLabs, voice `gWaDC0oXAheKoZfljzuI`,
+  key saved as a network secret for api.elevenlabs.io; cached in `voice/airpocket/eleven_cache/`).
+  Older takes are kept: `script_long.json` (1:33 cut), `vo_kokoro.wav`, `vo_voice1.wav` (+ matching words files).
+- Sound: `audio/airpocket/music.py` + `mix.json` -> `npm run sound -- airpocket` (report in `audio/airpocket/report.md`).
+
+### Recipe (what the user asked for along the way, all in CLAUDE.md)
+1. Vertical 1080x1920, **under 60 s**. Tall picture (1080x1370) fills ~70 % of the screen; small 2-line title above
+   (**line 2 in deep red** `#D0202E` from now on), 3 counters below. No big black areas.
+2. Sets are drawn in 1920x1080 stage space but must extend from about y -800 to 1800 (the tall panel shows y -316..1396).
+3. **No zoom on cuts** (locked camera). Hard cut on every sentence. 1-3 deliberate moves only.
+4. Cold open on the character at the worst moment, backstory in ~5 s, danger by ~0:10, then a clock.
+5. Rolling counters (hours roll, depth climbs back slowly), a new clock for a new ordeal; never contradict the voice.
+6. Pressure lines ("Barely."), no reassurance; one true music silence before the payoff line; the groove closes
+   (low-pass) during the long wait; heavy metallic tick on each hour mark; SFX <= 12/min.
+7. ElevenLabs: speed ~1.0-1.05, stability 0.35, style 0.4, short gaps, dramatic pauses written as `[0.5]` in the script;
+   clips trimmed tightly (no leaked next-line sounds, no in-breaths). No breathing motion on the characters.
+8. Pops on the left (Shorts buttons are on the right); caption keyword colour = its pop colour; first word at frame 0.
+9. Review: render, then the 3-agent review (bored teen / graphic designer / pressure-seeker), fix, re-render.
+10. Things the user rejected: the meme key (removed), the "roll" capsize (they preferred the simple tilt), the zoom-out
+    settle after cuts, synthetic/visible breathing, the first ElevenLabs voice, too much empty black space.
+
+## Tools (built after AIR POCKET to save time and usage)
+- `scripts/new_film.py`: start a film from the AIR POCKET template (`templates/vertical/`).
+- `voice/tts_eleven.py`: voice + `{tag}` named lines + PASS/FAIL checks (length, pace, silent gaps).
+- `src/shared/v3/timeline.ts` + `src/shared/v3/VerticalFilm.tsx`: shared shot-list builder and film component.
+- `audio/marks.py`: find lines by tag in Python (music cues). `audio/build.py` prints PASS/FAIL checks.
+- `scripts/review.py`: labelled contact sheets of every shot. `scripts/finish.py`: sound → render → checks → zip.
+- `films.json`: per-film composition id, output name, Shorts flag, end tail.
+- AIR POCKET was rebuilt with these tools and matches the approved version exactly (same timings, sound events and soundtrack).
+
+## Older films
+- ROPE v2 (horizontal 1920x1080): `src/films/rope2/`, `out/rope-v2.mp4`. Kokoro voice via `voice/tts2.py`.
+- Legacy v1 (kept so old films render): films `test` and `rope`, components `Pip.tsx`, `Scenery.tsx`, `Ice.tsx`, `Props.tsx`.
+- Model files for the Kokoro fallback (not in the zip): `voice/models/kokoro-v1.0.int8.onnx`, `voices-v1.0.bin`
+  (github.com/thewh1teagle/kokoro-onnx releases), `voice/models/parakeet/`
+  (sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 from github.com/k2-fsa/sherpa-onnx releases).
+
+## Story ideas already pitched (don't repeat)
+- List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
+- List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
+  Steven Callahan, Yossi Ghinsberg, Lincoln Hall, Eric LeMarque, Tami Oldham Ashcraft.
+- List 3: the 33 Chilean miners, Apollo 13, the Thai cave rescue, Anna Bågenholm, William Rankin, USS Indianapolis,
+  Shackleton's James Caird, Amanda Eller, Charles Joughin (Titanic baker), Rizal Shahputra.

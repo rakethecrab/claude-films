@@ -1,0 +1,1504 @@
+{
+ "duration": 57.297,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 4.22
+  },
+  {
+   "s": 4.5,
+   "e": 9.105
+  },
+  {
+   "s": 9.385,
+   "e": 14.112
+  },
+  {
+   "s": 14.392,
+   "e": 18.789
+  },
+  {
+   "s": 19.069,
+   "e": 25.664
+  },
+  {
+   "s": 25.944,
+   "e": 28.31
+  },
+  {
+   "s": 28.59,
+   "e": 36.798
+  },
+  {
+   "s": 37.078,
+   "e": 42.481
+  },
+  {
+   "s": 42.761,
+   "e": 47.698
+  },
+  {
+   "s": 47.978,
+   "e": 52.933
+  },
+  {
+   "s": 53.213,
+   "e": 56.997
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 0.863,
+   "text": "The sea floor."
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 0.999,
+   "e": 2.021,
+   "text": "Thirty meters down."
+  },
+  {
+   "id": "0.2",
+   "beat": 0,
+   "s": 2.165,
+   "e": 3.28,
+   "text": "And you're breathing."
+  },
+  {
+   "id": "0.3",
+   "beat": 0,
+   "s": 3.409,
+   "e": 4.198,
+   "text": "How?"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 4.5,
+   "e": 6.45,
+   "text": "Nigeria, twenty thirteen.",
+   "tag": "flashback"
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 6.58,
+   "e": 8.02,
+   "text": "You're the cook on a tugboat."
+  },
+  {
+   "id": "1.2",
+   "beat": 1,
+   "s": 8.164,
+   "e": 9.093,
+   "text": "Twelve men on board."
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 9.385,
+   "e": 10.453,
+   "text": "Five in the morning."
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 10.578,
+   "e": 11.785,
+   "text": "The waves are huge.",
+   "tag": "huge"
+  },
+  {
+   "id": "2.2",
+   "beat": 2,
+   "s": 11.926,
+   "e": 12.715,
+   "text": "The boat leans."
+  },
+  {
+   "id": "2.3",
+   "beat": 2,
+   "s": 12.857,
+   "e": 14.111,
+   "text": "And flips.",
+   "tag": "flip"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 14.392,
+   "e": 15.228,
+   "text": "Water floods in."
+  },
+  {
+   "id": "3.1",
+   "beat": 3,
+   "s": 15.349,
+   "e": 17.16,
+   "text": "It sweeps you into a tiny toilet."
+  },
+  {
+   "id": "3.2",
+   "beat": 3,
+   "s": 17.299,
+   "e": 18.785,
+   "text": "Then the boat hits the bottom.",
+   "tag": "bottom"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 19.069,
+   "e": 20.276,
+   "text": "Pitch black.",
+   "tag": "dark"
+  },
+  {
+   "id": "4.1",
+   "beat": 4,
+   "s": 20.418,
+   "e": 21.811,
+   "text": "Your head is above the water."
+  },
+  {
+   "id": "4.2",
+   "beat": 4,
+   "s": 22.129,
+   "e": 22.918,
+   "text": "Barely."
+  },
+  {
+   "id": "4.3",
+   "beat": 4,
+   "s": 23.06,
+   "e": 24.732,
+   "text": "Air is trapped in the corner."
+  },
+  {
+   "id": "4.4",
+   "beat": 4,
+   "s": 24.853,
+   "e": 25.642,
+   "text": "A bubble."
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 25.944,
+   "e": 26.733,
+   "text": "You call out.",
+   "tag": "callout"
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 27.055,
+   "e": 28.309,
+   "text": "Nobody answers."
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 28.59,
+   "e": 29.937,
+   "text": "So you wait.",
+   "tag": "wait"
+  },
+  {
+   "id": "6.1",
+   "beat": 6,
+   "s": 30.069,
+   "e": 30.998,
+   "text": "Hour ten.",
+   "tag": "h10"
+  },
+  {
+   "id": "6.2",
+   "beat": 6,
+   "s": 31.131,
+   "e": 32.153,
+   "text": "Hour twenty-four.",
+   "tag": "h24"
+  },
+  {
+   "id": "6.3",
+   "beat": 6,
+   "s": 32.297,
+   "e": 33.737,
+   "text": "The water keeps rising."
+  },
+  {
+   "id": "6.4",
+   "beat": 6,
+   "s": 33.881,
+   "e": 35.181,
+   "text": "Hour forty-eight.",
+   "tag": "h48"
+  },
+  {
+   "id": "6.5",
+   "beat": 6,
+   "s": 35.308,
+   "e": 36.794,
+   "text": "Every breath uses up the air."
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 37.078,
+   "e": 37.96,
+   "text": "Hour sixty.",
+   "tag": "h60"
+  },
+  {
+   "id": "7.1",
+   "beat": 7,
+   "s": 38.267,
+   "e": 38.917,
+   "text": "A light."
+  },
+  {
+   "id": "7.2",
+   "beat": 7,
+   "s": 39.041,
+   "e": 40.666,
+   "text": "A diver.",
+   "tag": "diver"
+  },
+  {
+   "id": "7.3",
+   "beat": 7,
+   "s": 40.808,
+   "e": 42.48,
+   "text": "But he's here to bring up bodies."
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 42.761,
+   "e": 44.665,
+   "text": "He reaches for what he thinks is a body.",
+   "tag": "reach"
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 45.869,
+   "e": 47.68,
+   "text": "And the hand grabs him back.",
+   "tag": "grab"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 47.978,
+   "e": 50.904,
+   "text": "Then sixty more hours, in a steel chamber.",
+   "tag": "chamber"
+  },
+  {
+   "id": "9.1",
+   "beat": 9,
+   "s": 51.025,
+   "e": 52.929,
+   "text": "Going straight up would kill you.",
+   "tag": "up"
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 53.213,
+   "e": 54.653,
+   "text": "Twelve went down with that boat.",
+   "tag": "gone"
+  },
+  {
+   "id": "10.1",
+   "beat": 10,
+   "s": 55.027,
+   "e": 56.002,
+   "text": "One came back.",
+   "tag": "one"
+  },
+  {
+   "id": "10.2",
+   "beat": 10,
+   "s": 56.421,
+   "e": 56.978,
+   "text": "You."
+  }
+ ],
+ "words": [
+  {
+   "w": "The",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.271
+  },
+  {
+   "w": "sea",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.317,
+   "e": 0.445
+  },
+  {
+   "w": "floor.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.503,
+   "e": 0.863
+  },
+  {
+   "w": "Thirty",
+   "key": true,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 0.999,
+   "e": 1.278
+  },
+  {
+   "w": "meters",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 1.324,
+   "e": 1.556
+  },
+  {
+   "w": "down.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 1.591,
+   "e": 2.021
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 2.165,
+   "e": 2.293
+  },
+  {
+   "w": "you're",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 2.328,
+   "e": 2.502
+  },
+  {
+   "w": "breathing.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 2.525,
+   "e": 3.28
+  },
+  {
+   "w": "How?",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 3.409,
+   "e": 4.198
+  },
+  {
+   "w": "Nigeria,",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.5,
+   "e": 5.208
+  },
+  {
+   "w": "twenty",
+   "key": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.289,
+   "e": 5.533
+  },
+  {
+   "w": "thirteen.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.568,
+   "e": 6.45
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.58,
+   "e": 6.847
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.882,
+   "e": 6.952
+  },
+  {
+   "w": "cook",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.986,
+   "e": 7.126
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.16,
+   "e": 7.23
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.265,
+   "e": 7.288
+  },
+  {
+   "w": "tugboat.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.323,
+   "e": 8.02
+  },
+  {
+   "w": "Twelve",
+   "key": true,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 8.164,
+   "e": 8.501
+  },
+  {
+   "w": "men",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 8.536,
+   "e": 8.64
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 8.686,
+   "e": 8.756
+  },
+  {
+   "w": "board.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 8.803,
+   "e": 9.093
+  },
+  {
+   "w": "Five",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.385,
+   "e": 9.664
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.698,
+   "e": 9.745
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.768,
+   "e": 9.838
+  },
+  {
+   "w": "morning.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.873,
+   "e": 10.453
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 10.578,
+   "e": 10.729
+  },
+  {
+   "w": "waves",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 10.775,
+   "e": 11.019
+  },
+  {
+   "w": "are",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.042,
+   "e": 11.135
+  },
+  {
+   "w": "huge.",
+   "key": true,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.17,
+   "e": 11.785
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 11.926,
+   "e": 12.042
+  },
+  {
+   "w": "boat",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 12.077,
+   "e": 12.239
+  },
+  {
+   "w": "leans.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 12.298,
+   "e": 12.715
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 2,
+   "sent": "2.3",
+   "s": 12.857,
+   "e": 13.054
+  },
+  {
+   "w": "flips.",
+   "key": true,
+   "hot": true,
+   "beat": 2,
+   "sent": "2.3",
+   "s": 13.112,
+   "e": 14.111
+  },
+  {
+   "w": "Water",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.392,
+   "e": 14.694
+  },
+  {
+   "w": "floods",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.729,
+   "e": 14.961
+  },
+  {
+   "w": "in.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.007,
+   "e": 15.228
+  },
+  {
+   "w": "It",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 15.349,
+   "e": 15.465
+  },
+  {
+   "w": "sweeps",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 15.5,
+   "e": 15.755
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 15.79,
+   "e": 15.871
+  },
+  {
+   "w": "into",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 15.906,
+   "e": 16.022
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.08,
+   "e": 16.104
+  },
+  {
+   "w": "tiny",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.138,
+   "e": 16.336
+  },
+  {
+   "w": "toilet.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.371,
+   "e": 17.16
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 17.299,
+   "e": 17.52
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 17.566,
+   "e": 17.636
+  },
+  {
+   "w": "boat",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 17.671,
+   "e": 17.833
+  },
+  {
+   "w": "hits",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 17.868,
+   "e": 18.019
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 18.054,
+   "e": 18.123
+  },
+  {
+   "w": "bottom.",
+   "key": true,
+   "hot": true,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 18.158,
+   "e": 18.785
+  },
+  {
+   "w": "Pitch",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.069,
+   "e": 19.324
+  },
+  {
+   "w": "black.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.359,
+   "e": 20.276
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.418,
+   "e": 20.615
+  },
+  {
+   "w": "head",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.662,
+   "e": 20.813
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.848,
+   "e": 20.917
+  },
+  {
+   "w": "above",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.964,
+   "e": 21.207
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 21.242,
+   "e": 21.312
+  },
+  {
+   "w": "water.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 21.347,
+   "e": 21.811
+  },
+  {
+   "w": "Barely.",
+   "key": true,
+   "hot": true,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 22.129,
+   "e": 22.918
+  },
+  {
+   "w": "Air",
+   "key": false,
+   "beat": 4,
+   "sent": "4.3",
+   "s": 23.06,
+   "e": 23.35
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 4,
+   "sent": "4.3",
+   "s": 23.408,
+   "e": 23.478
+  },
+  {
+   "w": "trapped",
+   "key": false,
+   "beat": 4,
+   "sent": "4.3",
+   "s": 23.524,
+   "e": 23.768
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 4,
+   "sent": "4.3",
+   "s": 23.791,
+   "e": 23.838
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.3",
+   "s": 23.873,
+   "e": 23.942
+  },
+  {
+   "w": "corner.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.3",
+   "s": 23.977,
+   "e": 24.732
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 4,
+   "sent": "4.4",
+   "s": 24.853,
+   "e": 24.969
+  },
+  {
+   "w": "bubble.",
+   "key": true,
+   "beat": 4,
+   "sent": "4.4",
+   "s": 25.027,
+   "e": 25.642
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 25.944,
+   "e": 26.107
+  },
+  {
+   "w": "call",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 26.165,
+   "e": 26.339
+  },
+  {
+   "w": "out.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 26.397,
+   "e": 26.733
+  },
+  {
+   "w": "Nobody",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 27.055,
+   "e": 27.392
+  },
+  {
+   "w": "answers.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 27.438,
+   "e": 28.309
+  },
+  {
+   "w": "So",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.59,
+   "e": 28.787
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.857,
+   "e": 28.95
+  },
+  {
+   "w": "wait.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.996,
+   "e": 29.937
+  },
+  {
+   "w": "Hour",
+   "key": true,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 30.069,
+   "e": 30.324
+  },
+  {
+   "w": "ten.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 30.382,
+   "e": 30.998
+  },
+  {
+   "w": "Hour",
+   "key": true,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 31.131,
+   "e": 31.363
+  },
+  {
+   "w": "twenty-four.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 31.421,
+   "e": 32.153
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 32.297,
+   "e": 32.436
+  },
+  {
+   "w": "water",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 32.471,
+   "e": 32.645
+  },
+  {
+   "w": "keeps",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 32.68,
+   "e": 32.877
+  },
+  {
+   "w": "rising.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 32.924,
+   "e": 33.737
+  },
+  {
+   "w": "Hour",
+   "key": true,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 33.881,
+   "e": 34.113
+  },
+  {
+   "w": "forty-eight.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 34.183,
+   "e": 35.181
+  },
+  {
+   "w": "Every",
+   "key": false,
+   "beat": 6,
+   "sent": "6.5",
+   "s": 35.308,
+   "e": 35.563
+  },
+  {
+   "w": "breath",
+   "key": false,
+   "beat": 6,
+   "sent": "6.5",
+   "s": 35.61,
+   "e": 35.807
+  },
+  {
+   "w": "uses",
+   "key": false,
+   "beat": 6,
+   "sent": "6.5",
+   "s": 35.865,
+   "e": 36.097
+  },
+  {
+   "w": "up",
+   "key": false,
+   "beat": 6,
+   "sent": "6.5",
+   "s": 36.132,
+   "e": 36.202
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.5",
+   "s": 36.237,
+   "e": 36.306
+  },
+  {
+   "w": "air.",
+   "key": true,
+   "hot": true,
+   "beat": 6,
+   "sent": "6.5",
+   "s": 36.376,
+   "e": 36.794
+  },
+  {
+   "w": "Hour",
+   "key": true,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 37.078,
+   "e": 37.368
+  },
+  {
+   "w": "sixty.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 37.438,
+   "e": 37.96
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 38.267,
+   "e": 38.371
+  },
+  {
+   "w": "light.",
+   "key": true,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 38.453,
+   "e": 38.917
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 39.041,
+   "e": 39.134
+  },
+  {
+   "w": "diver.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 39.204,
+   "e": 40.666
+  },
+  {
+   "w": "But",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 40.808,
+   "e": 40.982
+  },
+  {
+   "w": "he's",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.017,
+   "e": 41.145
+  },
+  {
+   "w": "here",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.18,
+   "e": 41.319
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.342,
+   "e": 41.388
+  },
+  {
+   "w": "bring",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.423,
+   "e": 41.586
+  },
+  {
+   "w": "up",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.632,
+   "e": 41.702
+  },
+  {
+   "w": "bodies.",
+   "key": true,
+   "hot": true,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.748,
+   "e": 42.48
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 42.761,
+   "e": 42.9
+  },
+  {
+   "w": "reaches",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 42.947,
+   "e": 43.202
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.237,
+   "e": 43.341
+  },
+  {
+   "w": "what",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.376,
+   "e": 43.492
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.527,
+   "e": 43.585
+  },
+  {
+   "w": "thinks",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.655,
+   "e": 43.864
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.899,
+   "e": 43.968
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 44.003,
+   "e": 44.026
+  },
+  {
+   "w": "body.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 44.061,
+   "e": 44.665
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 45.869,
+   "e": 46.02
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 46.055,
+   "e": 46.124
+  },
+  {
+   "w": "hand",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 46.171,
+   "e": 46.345
+  },
+  {
+   "w": "grabs",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 46.403,
+   "e": 46.635
+  },
+  {
+   "w": "him",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 46.67,
+   "e": 46.763
+  },
+  {
+   "w": "back.",
+   "key": true,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 46.798,
+   "e": 47.68
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 47.978,
+   "e": 48.21
+  },
+  {
+   "w": "sixty",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 48.303,
+   "e": 48.628
+  },
+  {
+   "w": "more",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 48.686,
+   "e": 48.849
+  },
+  {
+   "w": "hours,",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 48.884,
+   "e": 49.278
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 49.371,
+   "e": 49.476
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 49.511,
+   "e": 49.534
+  },
+  {
+   "w": "steel",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 49.569,
+   "e": 49.812
+  },
+  {
+   "w": "chamber.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 49.859,
+   "e": 50.904
+  },
+  {
+   "w": "Going",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 51.025,
+   "e": 51.304
+  },
+  {
+   "w": "straight",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 51.35,
+   "e": 51.617
+  },
+  {
+   "w": "up",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 51.652,
+   "e": 51.722
+  },
+  {
+   "w": "would",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 51.756,
+   "e": 51.896
+  },
+  {
+   "w": "kill",
+   "key": true,
+   "hot": true,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 51.931,
+   "e": 52.082
+  },
+  {
+   "w": "you.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 52.128,
+   "e": 52.929
+  },
+  {
+   "w": "Twelve",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 53.213,
+   "e": 53.515
+  },
+  {
+   "w": "went",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 53.55,
+   "e": 53.677
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 53.712,
+   "e": 53.852
+  },
+  {
+   "w": "with",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 53.875,
+   "e": 53.991
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 54.026,
+   "e": 54.153
+  },
+  {
+   "w": "boat.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 54.211,
+   "e": 54.653
+  },
+  {
+   "w": "One",
+   "key": true,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 55.027,
+   "e": 55.224
+  },
+  {
+   "w": "came",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 55.259,
+   "e": 55.433
+  },
+  {
+   "w": "back.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 55.468,
+   "e": 56.002
+  },
+  {
+   "w": "You.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 56.421,
+   "e": 56.978
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+# Channel Rules (v3): read before every film
+
+I am the director and animator of this animated YouTube channel. Every film follows these rules. The style was rebuilt from a measured study of reference videos the user targets (`reports/STYLE-GAP-REPORT.md`, details in `reports/reference-study/`). We adopt their **format, pacing, light, sound and voice craft**, but keep **our own identity**: our characters, our accessories, our true survival stories, our colours and header wording. Never copy another creator's characters, scripts or shots.
+
+Use the Remotion skills in `.claude/skills` (start with `remotion-best-practices`) when writing code.
+These rules may evolve: whenever a change makes the films look or sound better, update this file (the user approved this).
+**Reference implementation:** `src/films/airpocket/` (vertical, + `src/shared/v3/Vertical.tsx` and `src/shared/v2/`). `src/films/rope2/` is the horizontal version of the same system. Older films (`test`, `rope`) use the legacy v1 components (`Pip.tsx`, `Scenery.tsx`, `Ice.tsx`), which are kept only so those films still render.
+
+**Talking to the user: be concise.** Short answers, straight to the point: what changed, what needs their decision. No long recaps or explanations unless asked.
+
+**The #1 rule: hold attention.** A cut on every sentence, a word on screen from the first frame, no dead air, no empty frames.
+
+## FORMAT (vertical, the default since AIR POCKET)
+- **1080x1920, 60 fps** (`src/shared/v3/Vertical.tsx`), on pure black. **The picture is the star** (user's request, twice): a tall panel fills ~60 % of the screen, with a BIG 2-line title above it at eye level and the counters below. No big empty black areas.
+  - **Hook title**: **EXACTLY 2 lines, never wrapped**, big for mobile and **at eye level** (block centred at y ~430, the upper middle of the phone): line 1 the setup in **bright near-white** (`TITLE_WHITE` `#ECEFF5`, ~66 px), **line 2 the punch in DEEP RED** (`ACCENT.deepRed` `#D0202E`, ~80 px, red glow). Keep the words SHORT so they stay big: **line 1 ≤ 24 characters, line 2 ≤ 20** (e.g. "200,000 MILES FROM HOME." / "YOUR AIR IS POISON."). `Header` throws if it isn't 2 lines and only shrinks a line that is too long. It may flip **once** at the payoff (line 2 → amber, e.g. "AND YOU MAKE IT HOME.").
+  - **Panel** (middle): **1080x1140 at y 580** (portrait), full bleed. Scenes are authored in the 1920x1080 "stage" space around the camera centre (960, 540), but the panel shows the stage region **x 285..1635, y -172..1252** (scale 0.8), so **every set must extend far above and below the old frame** (walls, ceilings, floors, sky, sea: draw y from about -800 to 1800; screen-fixed backdrops via the film's `Fixed` wrapper, which is oversized). Keep faces, pops and key action inside x 340..1600 (`popX` ≥ 340). `PanelGrade` adds the vignette and the top/floor fades.
+  - **Counters** (below): one per line, mono 38 px, pitch 48, from y 1738, light-grey labels and cream values (`Counters`), readable on a phone. **Clocks ROLL** (count continuously, e.g. hours underwater) instead of sitting frozen; discrete values change with a 1-frame flash. In a cold open, show the counters as they are at the climax (e.g. DEPTH 30 M, CREW ALIVE "?"), then reset them when the flashback starts. Counters must never contradict the narration (e.g. "slowly" = a slow countdown). A new clock may appear for a new ordeal (e.g. HOURS IN CHAMBER).
+  - Captions inside the panel near its bottom: `Captions top={1110} size={76}` (stage space). Keep pops off faces and off the caption strip.
+- **Length: under 60 s (59 s max)** so it counts as a Short. Tighten the script to fit (cut setup and explanations first, keep the hook, the clock, the turn and the payoff), then adjust speed/pauses. `DURATION = voice + 0.8 s`.
+- Horizontal long-form (`src/shared/v2/Frame.tsx`, 1920x1080 with black bars, see `rope2`) stays available if the user asks for it.
+- Narrated in the **second person** ("You land hard."), Pip is "you".
+- Everything is drawn in code (SVG/CSS). No AI video, stock footage or photos.
+
+## LOOK
+- **Mid-key indigo night, never black.** Sky `#1A2238 → #2B3352 → #3B4668 → #445276`, ground `#232B45`. Pure black only in the bars.
+- **The characters are the brightest thing in every frame.** Snow is muted (`#C9D3E6`, ~80 % L); ice is quiet (`#2E4566 / #3E5A80 / #5F7EA6`, edge `#8FA9CC`).
+- **Clean geometry**: no wobbly outlines. Props are flat shapes with **light edge lines** (`rgba(255,255,255,0.22)`), 1–3 faint interior lines, snow caps.
+- **One warm practical light** per scene (headlamp, lantern) with soft light pools; moon small and in a corner.
+- **Grade** (`Grade`): radial vignette (edges ≈ 55 % of centre), faint cool haze, soft fade at the panel's top/bottom edges.
+- Every prop sits **flush** on the ground (`yOn`, snow drifts at the base). Icicles only hang from ceilings/ledges or grow sideways out of walls. Terrain extends far below the frame.
+- **Never an empty frame**: 6–10 low-contrast objects per wide (seracs, blocks, rocks, crystal clusters, tents) + 1–2 hero props (rope, lantern, tent).
+- Daytime in the mountains stays **white and cold** (`Sky2 day`), never warm yellow.
+
+## CHARACTERS (`src/shared/v2/Figure.tsx`)
+- **One figure for everyone**: thick round-capped tubes (limbs 22 px, torso 40 px curved stroke), round head (r 34) sitting on the body, no neck, no fingers.
+- **One pale material**: front `#F2F3F7`, back limbs `#CFCFD8`, **soft three-layer white glow** (warm glow near lanterns). No outlines, no dark parts.
+- **Face**: oval eyes with a white highlight, curved brows (most emotion), one-line mouth or an open-mouth oval. Face offset toward the facing side (3/4 view).
+- **Identity by accessory only**: **Pip = teal beanie with pompom**, Simon = purple hood, Diver = amber diving helmet (new characters get their own silhouette accessory). Story items stay visible (e.g. the cut rope end).
+- **No "breathing" body motion** (the user found the pulsing squash disturbing); keep figures still between gestures apart from blinks and story actions. No gasping mouth loops either.
+- **Acting**: curved spine and weight on one leg (never symmetric); gestures **snap in ~0.15 s then hold 0.5–1 s**; blinks every 2.5–4.5 s. Poses: stand/walk/run, sit, hang, crawl, lie, kneel, plus `hands` overrides. IK keeps hands/feet above the floor. Never spin a 2D figure; swing it.
+- Check new poses on the `FigureSheet` composition.
+
+## EDITING & CAMERA
+- **A hard cut on every narrated sentence**, landing **4 frames before the first word** (median shot ≈ 1.3–2 s). Re-frame the same set between sentences: wide → medium → close-up; cut to inserts (a leg, a bottle, hands on a rope).
+- **No zoom on cuts**: the user found the "settle" zoom-out after every cut annoying, so every shot simply holds a **locked camera** (`settleAt={[]}`). No constant creep, no long glides.
+- Allowed moves (1–3 per film): a **reveal** pull-out (~0.9 s), a short **follow**. Impact kicks only on 2–3 real hits.
+- **No dips to black, no white-flash transitions** (one flash is allowed as part of a story action, like the rope slash).
+- **Open hot**: a lit scene with a word on screen within 0.3 s. **End on the last word** (short fade); no title card.
+- Each film: `timeline.ts` maps every sentence to a `Spec` (set, act, camera, optional keyword pop); `sets.tsx` holds the sets.
+
+## TEXT
+- **Captions**: word by word, 1–3 words at a time, each word appearing ~2 frames before it's spoken (blur-in), Inter 800, white. **Two highlight colours**: `*word*` = amber highlight (or its pop's colour), `^word^` = **red danger word** ("^poison^", "^bang^", "^round^"). Aim for 1–2 coloured words in most sentences. The first word is on screen from frame 0. They clear at the sentence end.
+- **Keyword pops**: one big glowing word (Inter 900, caps, tight tracking) on the key word of about every 3rd sentence ("1985", "WRONG.", "CUT", "DAY 2"). Amber `#FFB23F` for highlights, red `#FF5B4F` for danger, white for numbers. Blur-in 0.13 s, no bounce, held until the cut. **Place it in empty space, never over a face or a key prop** (`popX`/`popY`); prefer the left side (the right edge is where Shorts puts its buttons).
+- **Camera shake** (`rumble:` on a Spec): subtle only (amp ≈ 6 px), building through a tense beat.
+- **Marks** (`marks:` on a Spec, `src/shared/v3/Marks.tsx`, world coordinates): glowing **dashed circles** that ring the object that matters (amber; red for danger) and **dashed curved arrows** that draw on toward it. About every 3rd shot; never over a face (point an arrow at it instead); check them in `review.py --at 0.9`.
+- Fonts are bundled in `public/fonts/` (Inter, JetBrains Mono, SIL OFL).
+
+## SOUND (`audio/build.py` + `audio/<film>/mix.json`)
+- **Everything synthesized in code** (numpy/scipy): YouTube-safe, no samples, no copyrighted music.
+- **Music**: ONE steady, quiet, pulsed groove from frame 0 to the end (`audio/<film>/music.py`): plucks/marimba on 8ths, soft sine bass on quarters, short chord stabs. 90–110 BPM; minor for drama, lifts to major at the payoff. It runs the whole film; at an emotional beat thin it (drop bass, quarters) for ~4 s. **One true silence is allowed per film** (≈1–1.5 s, the pause right before the payoff line, e.g. before "And the hand grabs him back"), with the groove returning on the payoff word. During a long ordeal the groove may slowly **close** (blend toward a low-passed copy) to build pressure, reopening at the turn. Drop sparkle/glock once the danger starts. No drones, timpani or swells.
+- **Mix**: music **15–19 LU under the voice**, ducking ≤ 1.5 dB, **no ambience bed** (no wind), near-mono (pan ≤ ±0.35, music side ×0.5), music high-passed at 60 Hz.
+- **SFX ≤ 12 per minute** (the approved 59 s AIR POCKET has 12; the sound report checks this): an **air whoosh** on scene changes, a tiny **tick** on counter changes, **1–3 story accents** (ice crack, rope snap, landing), all high-passed at 120 Hz. Text pops are silent.
+- Master: -14 LUFS integrated, true peak ≤ -1 dBTP, limiter ≤ 3 dB.
+
+## VOICE (default: ElevenLabs, `voice/tts_eleven.py`)
+- **The user's ElevenLabs voice**: **Liam** from the ElevenLabs library, voice id **`FSZ4QLofSALZxepAyq63`** (young, energetic, ~168 Hz; chosen for THE MAILBOX; earlier: `gWaDC0oXAheKoZfljzuI`, `zfc8CJQpe8Kqyl0vvCzo`), model `eleven_multilingual_v2`, on the user's paid Starter plan (required for monetised YouTube). The API key is saved as a network secret on the cloud environment for `api.elevenlabs.io` (the proxy injects it; never put a key in files or chat).
+- Settings in `voice/<film>/script.json` → `"eleven"`: **speed 1.05, stability 0.35, similarity 0.8, style 0.4**, **sent_gap 0.10 s, beat_gap 0.24 s** (the approved 59 s AIR POCKET), plus **dramatic pauses** written into the script as `[0.7]` before a sentence (e.g. "[0.5] *Barely*.", "[1.4] And the hand grabs him back."). Brisk through setup and explanation, slow and heavy at the key moments. Target **~140–150 words per minute** overall; the script prints the wpm.
+- **Clean edges**: each sentence clip is trimmed 30 ms before its first letter (drops in-breaths) and ends when the last word decays, cutting before any new sound (ElevenLabs sometimes starts the next line's breath/onset at the end of a clip, which was heard as a cut-off sound). Gaps between lines must be pure silence; check after generating.
+- Each sentence is generated separately with its neighbours as context (`previous_text`/`next_text`), so the flow stays natural while we control the pauses. ElevenLabs returns per-character timestamps → exact word timings in `voice/<film>/words.json` (drives cuts, captions, pops, counters). Responses are cached in `voice/<film>/eleven_cache/` (keyed by voice id + text + settings), so re-runs and pause changes cost no characters; only changed sentences or a new voice are re-generated.
+- Mix (`mix.json`): `"voice_chain": "light"` (high-pass + 3:1 levelling + a voice peak limiter), `"breaths": false` (the real voice breathes on its own).
+- Fallback: Kokoro (`voice/tts2.py`, free, local; blend 70 % am_fenrir + 30 % am_eric, speed ~1.0) with Parakeet word timing, and the heavier `voice_chain` EQ.
+- Script markup: `*word*` = highlight (amber), `^word^` = danger (red); markup never changes the audio or the cache.
+- **Never clone a real person's voice without their consent** (e.g. the narrator of the reference videos). A voice *like* theirs can be designed from a description with ElevenLabs Voice Design or picked from the licensed library.
+
+## SCRIPT
+- **Fragments**: median sentence ~4 words, many of 1–3 words. Delivered expressively at ~140–150 wpm, with written-in dramatic pauses at the key moments.
+- Hook in the first line, then setting with concrete numbers, escalation, the turn, the payoff.
+- **Open on the character in the worst moment** (cold open), not on scenery; then a ≤ 6 s backstory ("Nigeria, 2013. You're Harrison, the cook. Twelve men on a tugboat.") and get to the danger by ~0:10.
+- **Pressure**: every line in the ordeal should carry a limit or a cost ("Your head is above the water. *Barely*."), never reassurance. Stay inside the confined space; cutaways only when they show the trap from outside. Explanations (e.g. decompression) become one more clock, not a lecture.
+- A small **comment-bait easter egg** is welcome (e.g. our own drawn version of a current meme object floating in a scene), drawn in code, never a copied image or a real person's likeness.
+- Use **questions** ("Hard part's over, right?") and short punch answers ("Wrong."). A **counter/clock spine** runs through the film (days, miles, hours), mirrored in the bottom bar.
+- Never describe what the viewer already sees. Never mention something we don't show.
+- **True stories: verify every fact online** and only state what sources confirm; cite them to the user. Never invent quotes for real people.
+
+## REVIEW
+- After a full render, run a **3-reviewer pass** with agents (the user likes this): a bored teen who swipes in 5 s (hook, pacing, confusion), a graphic designer (framing, collisions, props, continuity, frozen shots), and a pressure-seeker (tension curve, clocks, leaks). Merge their findings, then fix.
+
+## WORKFLOW (use the scripts: they save time and usage, and they check the rules automatically)
+1. Facts → scene/beat list for the user (wait for "go").
+2. **Start the film**: `python3 scripts/new_film.py <film> <CompName> "TITLE LINE 1" "TITLE LINE 2 (deep red)" ["LINE 2 AFTER THE FLIP"]`.
+   It copies the approved AIR POCKET template (`templates/vertical/`), registers the composition in `src/Root.tsx`
+   and the film in `films.json`, and writes placeholders so the project builds immediately.
+3. **Script** `voice/<film>/script.json`: fragments, `*keyword*`, `[0.5]` pauses, and **`{tag}` on every key line**
+   (`{danger}`, `{dark}`, `{wait}`/`{waitend}`, `{reach}`/`{grab}` = the one silence, `{payoff}`, plus any cue the
+   counters/sounds need). → `python3 voice/tts_eleven.py <film>`; it prints PASS/FAIL for length (≤ 59 s incl. tail),
+   pace and silent gaps. Never refer to lines by number in code: use `tl.start("tag")`, `tl.shot("tag")`
+   (TypeScript, `src/shared/v3/timeline.ts`) and `marks.load(film)` (Python, `audio/marks.py`).
+4. `src/films/<film>/timeline.ts` (one `Spec` per sentence, optional `say:` safety check; counters; sound events) +
+   `sets.tsx` (copy pieces from `src/films/airpocket/sets.tsx`). The composition uses `src/shared/v3/VerticalFilm.tsx`.
+5. **Review**: `python3 scripts/review.py <film>` (or `--shots 3,10-14` after a fix) → labelled contact sheets in
+   `out/review/<film>/`. Fix framing, faces covered by arms/text, empty frames, floating props.
+6. **Finish**: `python3 scripts/finish.py <film>` = soundtrack (with PASS/FAIL checks: loudness, true peak, limiter,
+   SFX per minute, the one silence) → render → video checks (1080x1920, 60 fps, audio, < 60 s) → sample frames
+   (`out/review/<film>/final.jpg`) → backup zip. Then the 3-reviewer pass.
+- Manual equivalents (if needed): `npm run sound -- <film>`; `npx remotion render <Comp> out/<name>.mp4 --crf=18 --concurrency=4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` (that flag is needed in this cloud workspace).
+- Python needs numpy, scipy, soundfile, kokoro-onnx, sherpa-onnx. `audio/dsp.py` and `audio/instruments.py` are MIT (mromidev/claude-animated-shorts).

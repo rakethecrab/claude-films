@@ -1,0 +1,14 @@
+{
+ "airpocket": {
+  "comp": "AirPocket",
+  "out": "air-pocket",
+  "short": true,
+  "tail": 0.8
+ },
+ "mailbox": {
+  "comp": "Mailbox",
+  "out": "mailbox",
+  "short": true,
+  "tail": 1.5
+ }
+}

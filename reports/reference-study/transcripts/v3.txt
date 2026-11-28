@@ -1,0 +1,52 @@
+# v3: phrase-level transcript (ASR: parakeet-tdt-0.6b-v2; phrases split at silences >=0.15 s). Columns: start-end s | syl/s | phrase median F0 (st re file median 172 Hz) | pause after (s) | text
+  0.0-  0.7 |  4.5 |  +nan | 0.21 | The front door,
+  0.9-  1.5 |  3.2 |  +nan | 0.42 | dad's home.
+  1.9-  2.5 |  3.7 |  -2.8 | 0.18 | And mom's
+  2.6-  3.6 |  6.3 |  +0.3 | 0.32 | already telling him
+  3.9-  4.8 |  3.3 |  +nan | 0.30 | her version.
+  5.1-  6.3 |  7.4 |  -1.0 | 0.63 | You listen from the top of the stairs.
+  7.0-  7.6 |  6.6 |  +1.7 | 0.43 | He yelled at him,
+  8.0-  8.0 |  6.7 |  +nan | 0.15 | he
+  8.2-  9.1 |  5.1 |  +3.0 | 0.30 | slammed the door on him.
+  9.4- 10.0 |  5.8 |  +3.1 | 0.44 | And tonight,
+ 10.4- 12.0 |  4.5 |  +4.6 | 0.36 | he told him to climb that chair.
+ 12.3- 13.4 |  3.8 |  +2.6 | 0.64 | You shut that door.
+ 14.0- 14.6 |  3.3 |  +3.0 | 0.19 | You didn't
+ 14.8- 15.2 |  5.6 |  +0.9 | 0.36 | slam it.
+ 15.5- 16.3 |  6.0 |  -3.2 | 0.45 | Dad doesn't answer her.
+ 16.8- 17.7 |  6.9 |  +3.4 | 0.33 | He's looking at the floor,
+ 18.0- 18.6 |  5.4 |  -5.8 | 0.56 | at the crumbs.
+ 19.1- 19.7 |  6.5 |  -0.7 | 0.18 | Nobody asks
+ 19.9- 20.8 |  4.6 |  -6.7 | 0.49 | for your version.
+ 21.3- 21.8 |  3.6 |  +3.4 | 0.16 | Scientists
+ 22.0- 22.6 |  3.4 |  -5.7 | 0.21 | filmed kids
+ 22.8- 23.8 |  4.0 |  -1.0 | 0.21 | 8 to 16,
+ 24.0- 25.1 |  4.7 |  -2.0 | 0.37 | all saying the same thing.
+ 25.4- 26.0 |  6.7 |  +1.3 | 0.28 | I didn't do it.
+ 26.3- 27.4 |  5.7 |  -0.1 | 0.15 | Some were telling the truth.
+ 27.5- 28.0 |  6.4 |  -3.4 | 0.57 | Some were lying.
+ 28.6- 30.1 |  3.9 |  +1.2 | 0.32 | Then their own parents watched.
+ 30.4- 32.3 |  5.8 |  -0.6 | 0.35 | They believed their kid almost every time
+ 32.6- 33.4 |  8.3 |  +0.0 | 0.40 | and they were confident.
+ 33.8- 34.5 |  8.0 |  -4.7 | 0.37 | How often were they right?
+ 34.9- 36.1 |  7.1 |  +1.2 | 0.34 | About as often as a coin flip.
+ 36.5- 38.1 |  5.7 |  -5.4 | 0.42 | She didn't believe him because she's mean.
+ 38.5- 39.9 |  6.2 |  -1.6 | 0.38 | She believed him because she's his mom.
+ 40.3- 41.6 |  6.1 |  -4.1 | 0.28 | Next door, 1036.
+ 41.9- 43.5 |  3.8 |  -1.5 | 0.28 | Maya's mom tucks them both in.
+ 43.8- 44.0 |  4.8 |  +nan | 0.19 | So,
+ 44.2- 45.7 |  4.7 |  +5.5 | 0.18 | why'd you knock the lamp over?
+ 45.8- 46.9 |  6.5 |  +4.7 | 0.45 | I was showing her my dance.
+ 47.4- 47.9 |  3.7 |  +nan | 0.18 | They laugh.
+ 48.1- 48.5 |  9.3 |  +5.4 | 0.45 | All three of them.
+ 49.0- 49.4 | 10.4 |  +nan | 0.32 | 1040.
+ 49.8- 50.7 |  5.3 |  +4.3 | 0.17 | Dad picks the chair up.
+ 50.9- 51.7 |  7.1 |  -2.1 | 0.36 | He looks at the laptop.
+ 52.1- 52.7 |  6.0 |  +2.8 | 0.21 | Then he looks up
+ 53.0- 53.0 |  6.7 |  +nan | 0.16 | at
+ 53.2- 53.7 |  5.5 |  +nan | 0.33 | the cookie jar.
+ 54.1- 54.3 |  8.7 |  -4.2 | 0.33 | Open.
+ 54.6- 55.3 |  7.7 |  -5.3 | 0.31 | He doesn't say a word.
+ 55.6- 58.7 |  1.6 |  +nan | 0.94 | Footsteps on the stairs.
+ 59.6- 60.7 |  6.3 |  -0.2 | 0.25 | 1047.
+ 61.0- 61.5 |  3.6 |  -8.7 | 0.00 | A knock.

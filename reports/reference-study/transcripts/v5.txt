@@ -1,0 +1,76 @@
+# v5: phrase-level transcript (ASR: parakeet-tdt-0.6b-v2; phrases split at silences >=0.15 s). Columns: start-end s | syl/s | phrase median F0 (st re file median 183 Hz) | pause after (s) | text
+  0.4-  0.6 |  5.0 |  +nan | 0.20 | You're
+  0.8-  1.4 |  3.6 |  +nan | 0.40 | 16.
+  1.8-  2.6 |  7.5 |  +2.1 | 0.16 | Your little brother just
+  2.7-  4.4 |  4.3 |  -5.7 | 0.28 | snapped your headphones in half
+  4.6-  4.7 |  6.7 |  +nan | 0.20 | and
+  4.9-  6.2 |  4.7 |  +1.7 | 0.47 | you're the one who's grounded.
+  6.6-  7.6 |  4.2 |  -0.8 | 0.17 | You're the oldest.
+  7.8-  8.5 |  6.7 |  -4.6 | 0.29 | You should know better.
+  8.8-  9.3 |  3.9 |  -2.6 | 0.21 | Next door,
+  9.5- 11.4 |  4.3 |  +3.4 | 0.20 | Maya's little brother snaps hers too.
+ 11.6- 12.1 |  3.7 |  -3.0 | 0.26 | Her mom
+ 12.4- 13.2 |  5.1 |  +4.7 | 0.41 | doesn't pick a side.
+ 13.6- 14.3 |  2.7 |  -5.2 | 0.22 | Same street,
+ 14.6- 15.3 |  6.7 |  +3.7 | 0.37 | same little brothers,
+ 15.7- 16.4 |  6.5 |  -1.6 | 0.59 | opposite parents.
+ 17.0- 17.1 |  6.7 |  +nan | 0.27 | And
+ 17.4- 17.9 |  2.0 |  +1.6 | 0.21 | no,
+ 18.1- 19.2 |  4.4 |  +3.9 | 0.30 | you're not the bad guy.
+ 19.5- 20.7 |  5.8 |  +5.3 | 0.40 | A sociologist studied this.
+ 21.1- 21.3 |  6.2 |  -1.6 | 0.32 | Kids,
+ 21.6- 22.2 |  4.8 |  +0.6 | 0.26 | their siblings,
+ 22.5- 22.8 |  7.1 |  +nan | 0.52 | their fights.
+ 23.3- 23.6 |  6.2 |  +4.9 | 0.16 | Parents
+ 23.8- 24.5 |  7.0 |  -1.2 | 0.49 | punished the oldest.
+ 25.0- 25.4 |  6.7 |  +nan | 0.35 | More often,
+ 25.8- 26.3 |  7.4 |  -2.1 | 0.50 | in those houses,
+ 26.8- 27.2 |  4.5 |  -2.1 | 0.52 | more fights,
+ 27.8- 28.2 |  6.4 |  +nan | 0.41 | not fewer.
+ 28.6- 29.0 |  7.9 |  +4.2 | 0.18 | Your parents
+ 29.2- 30.2 |  6.2 |  -0.2 | 0.40 | think they're protecting him,
+ 30.6- 30.7 |  6.7 |  -1.2 | 0.19 | they're
+ 30.9- 31.5 |  4.5 |  -2.7 | 0.53 | arming him.
+ 32.1- 33.1 |  5.0 |  +3.1 | 0.35 | He knows they'll step in,
+ 33.4- 33.6 |  6.7 |  +nan | 0.20 | so
+ 33.8- 34.9 |  5.4 |  +1.1 | 0.40 | he's more willing to fight.
+ 35.3- 35.6 |  6.7 |  +nan | 0.34 | A lake,
+ 35.9- 36.3 |  5.3 |  +nan | 0.50 | not proof.
+ 36.8- 38.1 |  6.1 |  -1.4 | 0.37 | But where parents stayed out of it,
+ 38.5- 38.9 |  6.4 |  +0.7 | 0.65 | fewer fights.
+ 39.6- 39.9 |  7.1 |  +nan | 0.20 | Tonight,
+ 40.1- 41.0 |  6.5 |  -1.4 | 0.51 | we follow both houses,
+ 41.5- 41.7 | 10.5 |  +nan | 0.21 | minute
+ 41.9- 42.3 |  8.8 |  +0.5 | 0.54 | by minute.
+ 42.8- 43.2 |  7.5 |  +nan | 0.32 | 6.40.
+ 43.5- 44.2 |  6.8 |  +nan | 0.47 | He grabs your charger.
+ 44.7- 45.3 |  6.8 |  +2.2 | 0.37 | You grab it back.
+ 45.7- 46.2 |  4.2 |  +0.4 | 0.48 | He screams.
+ 46.6- 47.1 |  4.2 |  +nan | 0.32 | Grounded.
+ 47.4- 47.5 | 13.3 |  +nan | 0.46 | Again.
+ 48.0- 48.6 |  3.2 |  +nan | 0.25 | Next door,
+ 48.9- 49.7 |  3.8 |  +2.1 | 0.18 | same charger.
+ 49.8- 50.5 |  7.1 |  -0.9 | 0.34 | Nobody steps in.
+ 50.9- 51.4 |  7.0 |  +6.8 | 0.47 | They sort it out.
+ 51.9- 52.4 |  8.7 |  -4.0 | 0.34 | 7.15.
+ 52.7- 53.4 |  6.3 |  -2.8 | 0.33 | He barges in.
+ 53.7- 54.2 |  7.5 |  +2.0 | 0.43 | You shut the door.
+ 54.6- 55.2 |  3.8 |  +nan | 0.20 | He cries.
+ 55.4- 55.8 |  4.3 |  -3.2 | 0.42 | Your fault.
+ 56.2- 56.4 | 13.3 |  +nan | 0.41 | Again.
+ 56.8- 57.2 |  5.0 |  +nan | 0.24 | Next door,
+ 57.4- 58.2 |  4.1 |  +2.2 | 0.46 | Maya shuts hers.
+ 58.6- 59.3 |  5.9 |  -5.1 | 0.36 | Nobody cries.
+ 59.7- 60.1 |  7.0 |  -2.7 | 0.37 | 8.30.
+ 60.5- 60.7 |  4.3 |  +1.6 | 0.25 | You,
+ 61.0- 61.1 |  6.7 |  +nan | 0.37 | 3.
+ 61.4- 61.7 |  4.5 |  +2.4 | 0.42 | Him,
+ 62.1- 62.4 |  7.1 |  +nan | 0.44 | 0.
+ 62.8- 64.6 |  6.1 |  -0.5 | 0.51 | The one starting every fight in your house
+ 65.1- 65.9 |  5.4 |  -1.1 | 0.46 | was never you.
+ 66.3- 68.3 |  4.1 |  -1.9 | 0.52 | 9.58. A crash downstairs.
+ 68.8- 69.9 |  4.6 |  -2.1 | 0.52 | He's already crying
+ 70.4- 70.6 |  5.9 |  -5.0 | 0.15 | and
+ 70.7- 71.1 |  5.9 |  -1.3 | 0.22 | pointing
+ 71.3- 71.3 |  6.7 |  +nan | 0.17 | at
+ 71.5- 71.9 |  2.5 |  +nan | 0.00 | you.

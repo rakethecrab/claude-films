@@ -1,9 +1,34 @@
-import { MyComposition } from "./Composition";
+import { Composition } from "remotion";
+import { TEST_DURATION, TestFilm } from "./films/test/TestFilm";
+import { Rope, ROPE_DURATION } from "./films/rope/Rope";
+import { CharacterSheet } from "./films/sheet/CharacterSheet";
+import { FigureSheet } from "./films/sheet/FigureSheet";
+import { Rope2, ROPE2_DURATION } from "./films/rope2/Rope2";
+import { AirPocket, AIRPOCKET_DURATION } from "./films/airpocket/AirPocket";
+
+import { Mailbox, MAILBOX_DURATION } from "./films/mailbox/Mailbox";
+
+import { Avatar, Banner } from "./films/brand/Brand";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <MyComposition />
+      <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={60} width={800} height={800} />
+      <Composition id="Banner" component={Banner} durationInFrames={1} fps={60} width={2560} height={1440} />
+      <Composition id="Mailbox" component={Mailbox} durationInFrames={MAILBOX_DURATION} fps={60} width={1080} height={1920} />
+      <Composition
+        id="TestFilm"
+        component={TestFilm}
+        durationInFrames={TEST_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition id="AirPocket" component={AirPocket} durationInFrames={AIRPOCKET_DURATION} fps={60} width={1080} height={1920} />
+      <Composition id="Rope2" component={Rope2} durationInFrames={ROPE2_DURATION} fps={60} width={1920} height={1080} />
+      <Composition id="FigureSheet" component={FigureSheet} durationInFrames={60} fps={60} width={1920} height={1080} />
+      <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="Rope" component={Rope} durationInFrames={ROPE_DURATION} fps={30} width={1920} height={1080} />
     </>
   );
 };

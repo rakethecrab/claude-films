@@ -1,0 +1,25 @@
+{
+ "eleven": {
+  "voice_id": "gWaDC0oXAheKoZfljzuI",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.05,
+  "stability": 0.35,
+  "similarity": 0.8,
+  "style": 0.4,
+  "sent_gap": 0.16,
+  "beat_gap": 0.34
+ },
+ "beats": [
+  "{hook} Two hundred thousand miles from Earth. Your air is turning to *poison*. And the fix is made of *tape*.",
+  "{backstory} April, *nineteen seventy*. You're Jim Lovell, commander of Apollo *Thirteen*.",
+  "{danger} Then, a *bang*. An oxygen tank explodes. {problem} Houston, we've had a problem.",
+  "{lifeboat} All three of you crawl into the lunar module. Your *lifeboat*. Built for *two*.",
+  "{dark} You shut everything down to save power. It gets *cold*.",
+  "{co2} And with every breath, *carbon dioxide* builds up. The filters can't keep up.",
+  "{spare} There are spare filters. But they're *square*. {round} And the slot is *round*.",
+  "{houston} In Houston, engineers grab only what you have on board. Bags. Cardboard. *Tape*.",
+  "{build} They talk you through it, step by step. {mailbox} It looks like a *mailbox*.",
+  "{reach} You switch it on. [1.0] {grab} And the air starts to *clear*.",
+  "{reentry} Almost four days after the bang, you hit the atmosphere. [0.6] {payoff} *Three* parachutes. [0.5] All three of you made it home."
+ ]
+}

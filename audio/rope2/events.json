@@ -1,0 +1,118 @@
+{
+ "film": "rope2",
+ "fps": 60,
+ "duration": 4262,
+ "marks": {
+  "CUT_FRAME": 2568,
+  "CUT_SENT": 32,
+  "DURATION": 4262,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "air",
+   "frame": 144
+  },
+  {
+   "name": "air",
+   "frame": 249
+  },
+  {
+   "name": "air",
+   "frame": 883
+  },
+  {
+   "name": "air",
+   "frame": 964
+  },
+  {
+   "name": "crack",
+   "frame": 1133
+  },
+  {
+   "name": "air",
+   "frame": 1320
+  },
+  {
+   "name": "air",
+   "frame": 1574
+  },
+  {
+   "name": "air",
+   "frame": 1761
+  },
+  {
+   "name": "air",
+   "frame": 2112
+  },
+  {
+   "name": "snap2",
+   "frame": 2570
+  },
+  {
+   "name": "tick",
+   "frame": 2574
+  },
+  {
+   "name": "air",
+   "frame": 2664
+  },
+  {
+   "name": "air",
+   "frame": 2740
+  },
+  {
+   "name": "thump",
+   "frame": 2749
+  },
+  {
+   "name": "air",
+   "frame": 3220
+  },
+  {
+   "name": "air",
+   "frame": 3398
+  },
+  {
+   "name": "tick",
+   "frame": 3408
+  },
+  {
+   "name": "air",
+   "frame": 3624
+  },
+  {
+   "name": "tick",
+   "frame": 3686
+  },
+  {
+   "name": "tick",
+   "frame": 3739
+  },
+  {
+   "name": "tick",
+   "frame": 3778
+  },
+  {
+   "name": "tick",
+   "frame": 3806
+  },
+  {
+   "name": "tick",
+   "frame": 3869
+  },
+  {
+   "name": "air",
+   "frame": 3916
+  },
+  {
+   "name": "tick",
+   "frame": 3926
+  }
+ ]
+}

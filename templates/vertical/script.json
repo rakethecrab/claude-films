@@ -1,0 +1,20 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.05,
+  "stability": 0.35,
+  "similarity": 0.8,
+  "style": 0.4,
+  "sent_gap": 0.1,
+  "beat_gap": 0.24
+ },
+ "beats": [
+  "{hook} The worst moment, first. *Right* now. How?",
+  "{backstory} Place, *year*. Who you are.",
+  "{danger} Then it goes *wrong*.",
+  "{wait} The clock starts. {waitend} *Hour one*.",
+  "{reach} The turn. [1.0] {grab} The *twist*.",
+  "{payoff} The ending. [0.5] You."
+ ]
+}

@@ -1,0 +1,2393 @@
+{
+ "duration": 70.428,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 3.415
+  },
+  {
+   "s": 3.795,
+   "e": 14.549
+  },
+  {
+   "s": 14.929,
+   "e": 18.129
+  },
+  {
+   "s": 18.509,
+   "e": 21.837
+  },
+  {
+   "s": 22.217,
+   "e": 26.135
+  },
+  {
+   "s": 26.515,
+   "e": 30.313
+  },
+  {
+   "s": 30.693,
+   "e": 36.666
+  },
+  {
+   "s": 37.046,
+   "e": 43.764
+  },
+  {
+   "s": 44.144,
+   "e": 45.474
+  },
+  {
+   "s": 45.854,
+   "e": 51.702
+  },
+  {
+   "s": 52.082,
+   "e": 53.584
+  },
+  {
+   "s": 53.964,
+   "e": 56.487
+  },
+  {
+   "s": 56.867,
+   "e": 62.057
+  },
+  {
+   "s": 62.437,
+   "e": 65.071
+  },
+  {
+   "s": 65.451,
+   "e": 68.937
+  },
+  {
+   "s": 69.317,
+   "e": 70.428
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.16,
+   "e": 2.56,
+   "text": "This rope is the only thing keeping you alive."
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 2.56,
+   "e": 3.68,
+   "text": "Hold that thought."
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 3.68,
+   "e": 4.32,
+   "text": "Peru."
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 4.32,
+   "e": 5.52,
+   "text": "1985."
+  },
+  {
+   "id": "1.2",
+   "beat": 1,
+   "s": 5.52,
+   "e": 6.56,
+   "text": "You're twenty-five."
+  },
+  {
+   "id": "1.3",
+   "beat": 1,
+   "s": 6.56,
+   "e": 8.32,
+   "text": "Your friend Simon is twenty-one."
+  },
+  {
+   "id": "1.4",
+   "beat": 1,
+   "s": 8.32,
+   "e": 10.88,
+   "text": "And you've just done something nobody has ever done."
+  },
+  {
+   "id": "1.5",
+   "beat": 1,
+   "s": 10.88,
+   "e": 12.96,
+   "text": "The west face of Syoola Grahnday."
+  },
+  {
+   "id": "1.6",
+   "beat": 1,
+   "s": 12.96,
+   "e": 14.88,
+   "text": "Almost twenty-one thousand feet."
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 14.88,
+   "e": 16.24,
+   "text": "Hard part's over, right?"
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 16.24,
+   "e": 16.72,
+   "text": "Wrong."
+  },
+  {
+   "id": "2.2",
+   "beat": 2,
+   "s": 16.72,
+   "e": 18.4,
+   "text": "The hard part is getting down."
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 18.4,
+   "e": 20.08,
+   "text": "On the way down, the ice snaps."
+  },
+  {
+   "id": "3.1",
+   "beat": 3,
+   "s": 20.08,
+   "e": 20.8,
+   "text": "You land hard."
+  },
+  {
+   "id": "3.2",
+   "beat": 3,
+   "s": 20.88,
+   "e": 22.16,
+   "text": "Your right leg breaks."
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 22.16,
+   "e": 23.84,
+   "text": "Up here, that's a death sentence."
+  },
+  {
+   "id": "4.1",
+   "beat": 4,
+   "s": 23.84,
+   "e": 25.6,
+   "text": "Simon has every reason to leave."
+  },
+  {
+   "id": "4.2",
+   "beat": 4,
+   "s": 25.68,
+   "e": 26.4,
+   "text": "He doesn't."
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 26.4,
+   "e": 27.92,
+   "text": "He lowers you down the mountain."
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 27.92,
+   "e": 29.52,
+   "text": "One rope length at a time."
+  },
+  {
+   "id": "5.2",
+   "beat": 5,
+   "s": 29.52,
+   "e": 29.76,
+   "text": "Again."
+  },
+  {
+   "id": "5.3",
+   "beat": 5,
+   "s": 29.76,
+   "e": 30.3,
+   "text": "And again."
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 30.64,
+   "e": 32.08,
+   "text": "Then the slope just ends."
+  },
+  {
+   "id": "6.1",
+   "beat": 6,
+   "s": 32.08,
+   "e": 33.12,
+   "text": "You go over a cliff."
+  },
+  {
+   "id": "6.2",
+   "beat": 6,
+   "s": 33.12,
+   "e": 34.4,
+   "text": "Now you're hanging in the dark."
+  },
+  {
+   "id": "6.3",
+   "beat": 6,
+   "s": 34.4,
+   "e": 35.36,
+   "text": "You can't climb up."
+  },
+  {
+   "id": "6.4",
+   "beat": 6,
+   "s": 35.36,
+   "e": 37.04,
+   "text": "And Simon can't see you."
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 37.04,
+   "e": 37.68,
+   "text": "One hour."
+  },
+  {
+   "id": "7.1",
+   "beat": 7,
+   "s": 37.68,
+   "e": 39.12,
+   "text": "Simon is still holding on."
+  },
+  {
+   "id": "7.2",
+   "beat": 7,
+   "s": 39.12,
+   "e": 40.24,
+   "text": "But he's sliding too."
+  },
+  {
+   "id": "7.3",
+   "beat": 7,
+   "s": 40.24,
+   "e": 41.6,
+   "text": "If he waits, you both fall."
+  },
+  {
+   "id": "7.4",
+   "beat": 7,
+   "s": 41.6,
+   "e": 42.8,
+   "text": "So he makes a choice."
+  },
+  {
+   "id": "7.5",
+   "beat": 7,
+   "s": 42.8,
+   "e": 44.08,
+   "text": "He cuts the rope."
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 44.08,
+   "e": 44.56,
+   "text": "You fall."
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 44.56,
+   "e": 45.84,
+   "text": "Into a crevasse."
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 45.84,
+   "e": 46.96,
+   "text": "You land on a ledge."
+  },
+  {
+   "id": "9.1",
+   "beat": 9,
+   "s": 46.96,
+   "e": 48.24,
+   "text": "Above you, no way out."
+  },
+  {
+   "id": "9.2",
+   "beat": 9,
+   "s": 48.24,
+   "e": 49.36,
+   "text": "Below you, darkness."
+  },
+  {
+   "id": "9.3",
+   "beat": 9,
+   "s": 49.36,
+   "e": 51.04,
+   "text": "So you do the bravest thing you can."
+  },
+  {
+   "id": "9.4",
+   "beat": 9,
+   "s": 51.04,
+   "e": 52.0,
+   "text": "You go down."
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 52.0,
+   "e": 52.96,
+   "text": "And down there, light."
+  },
+  {
+   "id": "10.1",
+   "beat": 10,
+   "s": 52.96,
+   "e": 53.84,
+   "text": "A way out."
+  },
+  {
+   "id": "11.0",
+   "beat": 11,
+   "s": 53.84,
+   "e": 55.76,
+   "text": "Meanwhile, Simon is back at camp."
+  },
+  {
+   "id": "11.1",
+   "beat": 11,
+   "s": 55.76,
+   "e": 56.8,
+   "text": "He thinks you're dead."
+  },
+  {
+   "id": "12.0",
+   "beat": 12,
+   "s": 56.8,
+   "e": 58.48,
+   "text": "Camp is five miles away."
+  },
+  {
+   "id": "12.1",
+   "beat": 12,
+   "s": 58.48,
+   "e": 59.6,
+   "text": "You have no food."
+  },
+  {
+   "id": "12.2",
+   "beat": 12,
+   "s": 59.6,
+   "e": 60.56,
+   "text": "Almost no water."
+  },
+  {
+   "id": "12.3",
+   "beat": 12,
+   "s": 60.56,
+   "e": 61.44,
+   "text": "And one good leg."
+  },
+  {
+   "id": "12.4",
+   "beat": 12,
+   "s": 61.44,
+   "e": 62.32,
+   "text": "So you crawl."
+  },
+  {
+   "id": "13.0",
+   "beat": 13,
+   "s": 62.32,
+   "e": 62.96,
+   "text": "Day two."
+  },
+  {
+   "id": "13.1",
+   "beat": 13,
+   "s": 62.96,
+   "e": 63.44,
+   "text": "Day three."
+  },
+  {
+   "id": "13.2",
+   "beat": 13,
+   "s": 63.44,
+   "e": 64.48,
+   "text": "One rock at a time."
+  },
+  {
+   "id": "13.3",
+   "beat": 13,
+   "s": 64.48,
+   "e": 65.44,
+   "text": "Day four."
+  },
+  {
+   "id": "14.0",
+   "beat": 14,
+   "s": 65.44,
+   "e": 66.56,
+   "text": "And then, you reach camp."
+  },
+  {
+   "id": "14.1",
+   "beat": 14,
+   "s": 66.72,
+   "e": 69.2,
+   "text": "A few hours before Simon was going to leave."
+  },
+  {
+   "id": "15.0",
+   "beat": 15,
+   "s": 69.2,
+   "e": 70.4,
+   "text": "Both of you made it home."
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.16,
+   "e": 0.32
+  },
+  {
+   "w": "rope",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.32,
+   "e": 0.64
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.8,
+   "e": 0.96
+  },
+  {
+   "w": "only",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.96,
+   "e": 1.2
+  },
+  {
+   "w": "thing",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.2,
+   "e": 1.44
+  },
+  {
+   "w": "keeping",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "alive.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.92,
+   "e": 2.56
+  },
+  {
+   "w": "Hold",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.56,
+   "e": 2.88
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "thought.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.04,
+   "e": 3.68
+  },
+  {
+   "w": "Peru.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.68,
+   "e": 4.32
+  },
+  {
+   "w": "1985.",
+   "key": true,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 4.32,
+   "e": 5.52
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 5.52,
+   "e": 5.84
+  },
+  {
+   "w": "twenty-five.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 5.84,
+   "e": 6.56
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 1,
+   "sent": "1.3",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "friend",
+   "key": false,
+   "beat": 1,
+   "sent": "1.3",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "Simon",
+   "key": false,
+   "beat": 1,
+   "sent": "1.3",
+   "s": 7.04,
+   "e": 7.52
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 1,
+   "sent": "1.3",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "twenty-one.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.3",
+   "s": 7.76,
+   "e": 8.32
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "you've",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "just",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 8.64,
+   "e": 8.88
+  },
+  {
+   "w": "done",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "something",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 9.12,
+   "e": 9.44
+  },
+  {
+   "w": "nobody",
+   "key": true,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 9.44,
+   "e": 9.84
+  },
+  {
+   "w": "has",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "ever",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 10.08,
+   "e": 10.32
+  },
+  {
+   "w": "done.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.4",
+   "s": 10.32,
+   "e": 10.88
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 1,
+   "sent": "1.5",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "west",
+   "key": false,
+   "beat": 1,
+   "sent": "1.5",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "face",
+   "key": false,
+   "beat": 1,
+   "sent": "1.5",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 1,
+   "sent": "1.5",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "Syoola",
+   "key": false,
+   "beat": 1,
+   "sent": "1.5",
+   "s": 11.6,
+   "e": 12.28
+  },
+  {
+   "w": "Grahnday.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.5",
+   "s": 12.28,
+   "e": 12.96
+  },
+  {
+   "w": "Almost",
+   "key": false,
+   "beat": 1,
+   "sent": "1.6",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "twenty-one",
+   "key": true,
+   "beat": 1,
+   "sent": "1.6",
+   "s": 13.28,
+   "e": 13.76
+  },
+  {
+   "w": "thousand",
+   "key": false,
+   "beat": 1,
+   "sent": "1.6",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "feet.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.6",
+   "s": 14.24,
+   "e": 14.88
+  },
+  {
+   "w": "Hard",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 14.88,
+   "e": 15.12
+  },
+  {
+   "w": "part's",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "over,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 15.52,
+   "e": 15.88
+  },
+  {
+   "w": "right?",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 15.88,
+   "e": 16.24
+  },
+  {
+   "w": "Wrong.",
+   "key": true,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 16.24,
+   "e": 16.72
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "hard",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "part",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 17.04,
+   "e": 17.28
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "getting",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 17.52,
+   "e": 17.76
+  },
+  {
+   "w": "down.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 17.76,
+   "e": 18.4
+  },
+  {
+   "w": "On",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.4,
+   "e": 18.64
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "way",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.72,
+   "e": 18.88
+  },
+  {
+   "w": "down,",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 19.2,
+   "e": 19.36
+  },
+  {
+   "w": "ice",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 19.36,
+   "e": 19.6
+  },
+  {
+   "w": "snaps.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 19.6,
+   "e": 20.08
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 20.08,
+   "e": 20.24
+  },
+  {
+   "w": "land",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 20.24,
+   "e": 20.48
+  },
+  {
+   "w": "hard.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 20.48,
+   "e": 20.8
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 20.88,
+   "e": 21.04
+  },
+  {
+   "w": "right",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "leg",
+   "key": false,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "breaks.",
+   "key": true,
+   "beat": 3,
+   "sent": "3.2",
+   "s": 21.44,
+   "e": 22.16
+  },
+  {
+   "w": "Up",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.16,
+   "e": 22.4
+  },
+  {
+   "w": "here,",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.4,
+   "e": 22.64
+  },
+  {
+   "w": "that's",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.64,
+   "e": 22.88
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "death",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.96,
+   "e": 23.28
+  },
+  {
+   "w": "sentence.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 23.28,
+   "e": 23.84
+  },
+  {
+   "w": "Simon",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 23.84,
+   "e": 24.4
+  },
+  {
+   "w": "has",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "every",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "reason",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 24.8,
+   "e": 25.12
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 25.12,
+   "e": 25.28
+  },
+  {
+   "w": "leave.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 25.28,
+   "e": 25.6
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 25.68,
+   "e": 25.84
+  },
+  {
+   "w": "doesn't.",
+   "key": true,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 25.84,
+   "e": 26.4
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 26.4,
+   "e": 26.56
+  },
+  {
+   "w": "lowers",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 26.56,
+   "e": 26.88
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 26.96,
+   "e": 27.12
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 27.12,
+   "e": 27.28
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 27.28,
+   "e": 27.36
+  },
+  {
+   "w": "mountain.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 27.36,
+   "e": 27.92
+  },
+  {
+   "w": "One",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 27.92,
+   "e": 28.16
+  },
+  {
+   "w": "rope",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "length",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 28.56,
+   "e": 28.8
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 28.88,
+   "e": 29.04
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 29.04,
+   "e": 29.12
+  },
+  {
+   "w": "time.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 29.12,
+   "e": 29.52
+  },
+  {
+   "w": "Again.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.2",
+   "s": 29.52,
+   "e": 29.76
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 5,
+   "sent": "5.3",
+   "s": 29.76,
+   "e": 30.0
+  },
+  {
+   "w": "again.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.3",
+   "s": 30.0,
+   "e": 30.3
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "slope",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 30.96,
+   "e": 31.36
+  },
+  {
+   "w": "just",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 31.36,
+   "e": 31.52
+  },
+  {
+   "w": "ends.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 31.52,
+   "e": 32.08
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 32.08,
+   "e": 32.24
+  },
+  {
+   "w": "go",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 32.24,
+   "e": 32.32
+  },
+  {
+   "w": "over",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 32.32,
+   "e": 32.56
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 32.56,
+   "e": 32.64
+  },
+  {
+   "w": "cliff.",
+   "key": true,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 32.64,
+   "e": 33.12
+  },
+  {
+   "w": "Now",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 33.12,
+   "e": 33.28
+  },
+  {
+   "w": "you're",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 33.28,
+   "e": 33.52
+  },
+  {
+   "w": "hanging",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 33.52,
+   "e": 33.84
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 33.84,
+   "e": 33.92
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 33.92,
+   "e": 34.0
+  },
+  {
+   "w": "dark.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 34.0,
+   "e": 34.4
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 34.4,
+   "e": 34.48
+  },
+  {
+   "w": "can't",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 34.48,
+   "e": 34.72
+  },
+  {
+   "w": "climb",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 34.72,
+   "e": 35.04
+  },
+  {
+   "w": "up.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.3",
+   "s": 35.04,
+   "e": 35.36
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "Simon",
+   "key": false,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 35.52,
+   "e": 36.0
+  },
+  {
+   "w": "can't",
+   "key": false,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 36.0,
+   "e": 36.32
+  },
+  {
+   "w": "see",
+   "key": false,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 36.32,
+   "e": 36.48
+  },
+  {
+   "w": "you.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.4",
+   "s": 36.48,
+   "e": 37.04
+  },
+  {
+   "w": "One",
+   "key": true,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 37.04,
+   "e": 37.28
+  },
+  {
+   "w": "hour.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 37.28,
+   "e": 37.68
+  },
+  {
+   "w": "Simon",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 37.68,
+   "e": 38.16
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 38.16,
+   "e": 38.32
+  },
+  {
+   "w": "still",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 38.32,
+   "e": 38.56
+  },
+  {
+   "w": "holding",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 38.56,
+   "e": 38.88
+  },
+  {
+   "w": "on.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 38.88,
+   "e": 39.12
+  },
+  {
+   "w": "But",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 39.12,
+   "e": 39.28
+  },
+  {
+   "w": "he's",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 39.28,
+   "e": 39.52
+  },
+  {
+   "w": "sliding",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 39.52,
+   "e": 39.92
+  },
+  {
+   "w": "too.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 40.0,
+   "e": 40.24
+  },
+  {
+   "w": "If",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 40.24,
+   "e": 40.4
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 40.4,
+   "e": 40.48
+  },
+  {
+   "w": "waits,",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 40.48,
+   "e": 40.8
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 40.88,
+   "e": 41.04
+  },
+  {
+   "w": "both",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.04,
+   "e": 41.28
+  },
+  {
+   "w": "fall.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.28,
+   "e": 41.6
+  },
+  {
+   "w": "So",
+   "key": false,
+   "beat": 7,
+   "sent": "7.4",
+   "s": 41.6,
+   "e": 41.76
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 7,
+   "sent": "7.4",
+   "s": 41.76,
+   "e": 41.84
+  },
+  {
+   "w": "makes",
+   "key": false,
+   "beat": 7,
+   "sent": "7.4",
+   "s": 41.84,
+   "e": 42.08
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 7,
+   "sent": "7.4",
+   "s": 42.08,
+   "e": 42.16
+  },
+  {
+   "w": "choice.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.4",
+   "s": 42.16,
+   "e": 42.8
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 7,
+   "sent": "7.5",
+   "s": 42.8,
+   "e": 42.96
+  },
+  {
+   "w": "cuts",
+   "key": true,
+   "beat": 7,
+   "sent": "7.5",
+   "s": 42.96,
+   "e": 43.28
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.5",
+   "s": 43.28,
+   "e": 43.44
+  },
+  {
+   "w": "rope.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.5",
+   "s": 43.44,
+   "e": 44.08
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 44.08,
+   "e": 44.32
+  },
+  {
+   "w": "fall.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 44.32,
+   "e": 44.56
+  },
+  {
+   "w": "Into",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 44.56,
+   "e": 44.8
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 44.8,
+   "e": 44.88
+  },
+  {
+   "w": "crevasse.",
+   "key": true,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 44.88,
+   "e": 45.84
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 45.84,
+   "e": 46.0
+  },
+  {
+   "w": "land",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 46.0,
+   "e": 46.24
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 46.24,
+   "e": 46.4
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 46.4,
+   "e": 46.48
+  },
+  {
+   "w": "ledge.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 46.48,
+   "e": 46.96
+  },
+  {
+   "w": "Above",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 46.96,
+   "e": 47.12
+  },
+  {
+   "w": "you,",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 47.2,
+   "e": 47.36
+  },
+  {
+   "w": "no",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 47.44,
+   "e": 47.6
+  },
+  {
+   "w": "way",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 47.6,
+   "e": 47.84
+  },
+  {
+   "w": "out.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 47.84,
+   "e": 48.24
+  },
+  {
+   "w": "Below",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 48.24,
+   "e": 48.56
+  },
+  {
+   "w": "you,",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 48.56,
+   "e": 48.72
+  },
+  {
+   "w": "darkness.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 48.8,
+   "e": 49.36
+  },
+  {
+   "w": "So",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 49.36,
+   "e": 49.44
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 49.52,
+   "e": 49.6
+  },
+  {
+   "w": "do",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 49.6,
+   "e": 49.76
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 49.76,
+   "e": 49.84
+  },
+  {
+   "w": "bravest",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 49.84,
+   "e": 50.24
+  },
+  {
+   "w": "thing",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 50.32,
+   "e": 50.56
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 50.56,
+   "e": 50.64
+  },
+  {
+   "w": "can.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 50.64,
+   "e": 51.04
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 9,
+   "sent": "9.4",
+   "s": 51.04,
+   "e": 51.2
+  },
+  {
+   "w": "go",
+   "key": false,
+   "beat": 9,
+   "sent": "9.4",
+   "s": 51.2,
+   "e": 51.36
+  },
+  {
+   "w": "down.",
+   "key": true,
+   "beat": 9,
+   "sent": "9.4",
+   "s": 51.36,
+   "e": 52.0
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 52.0,
+   "e": 52.16
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 52.16,
+   "e": 52.32
+  },
+  {
+   "w": "there,",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 52.4,
+   "e": 52.56
+  },
+  {
+   "w": "light.",
+   "key": true,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 52.64,
+   "e": 52.96
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 52.96,
+   "e": 53.12
+  },
+  {
+   "w": "way",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 53.12,
+   "e": 53.28
+  },
+  {
+   "w": "out.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 53.28,
+   "e": 53.84
+  },
+  {
+   "w": "Meanwhile,",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 53.84,
+   "e": 54.48
+  },
+  {
+   "w": "Simon",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 54.48,
+   "e": 54.88
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 54.88,
+   "e": 55.04
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 55.04,
+   "e": 55.2
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 55.2,
+   "e": 55.36
+  },
+  {
+   "w": "camp.",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 55.36,
+   "e": 55.76
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 55.76,
+   "e": 55.84
+  },
+  {
+   "w": "thinks",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 55.84,
+   "e": 56.08
+  },
+  {
+   "w": "you're",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 56.08,
+   "e": 56.24
+  },
+  {
+   "w": "dead.",
+   "key": true,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 56.24,
+   "e": 56.8
+  },
+  {
+   "w": "Camp",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 56.8,
+   "e": 57.2
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 57.2,
+   "e": 57.36
+  },
+  {
+   "w": "five",
+   "key": true,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 57.36,
+   "e": 57.68
+  },
+  {
+   "w": "miles",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 57.68,
+   "e": 58.0
+  },
+  {
+   "w": "away.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 58.0,
+   "e": 58.48
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 58.48,
+   "e": 58.64
+  },
+  {
+   "w": "have",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 58.64,
+   "e": 58.8
+  },
+  {
+   "w": "no",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 58.8,
+   "e": 59.04
+  },
+  {
+   "w": "food.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 59.04,
+   "e": 59.6
+  },
+  {
+   "w": "Almost",
+   "key": false,
+   "beat": 12,
+   "sent": "12.2",
+   "s": 59.6,
+   "e": 59.92
+  },
+  {
+   "w": "no",
+   "key": false,
+   "beat": 12,
+   "sent": "12.2",
+   "s": 59.92,
+   "e": 60.08
+  },
+  {
+   "w": "water.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.2",
+   "s": 60.24,
+   "e": 60.56
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 12,
+   "sent": "12.3",
+   "s": 60.56,
+   "e": 60.72
+  },
+  {
+   "w": "one",
+   "key": false,
+   "beat": 12,
+   "sent": "12.3",
+   "s": 60.72,
+   "e": 60.88
+  },
+  {
+   "w": "good",
+   "key": false,
+   "beat": 12,
+   "sent": "12.3",
+   "s": 60.88,
+   "e": 61.12
+  },
+  {
+   "w": "leg.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.3",
+   "s": 61.12,
+   "e": 61.44
+  },
+  {
+   "w": "So",
+   "key": false,
+   "beat": 12,
+   "sent": "12.4",
+   "s": 61.44,
+   "e": 61.6
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 12,
+   "sent": "12.4",
+   "s": 61.6,
+   "e": 61.76
+  },
+  {
+   "w": "crawl.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.4",
+   "s": 61.76,
+   "e": 62.32
+  },
+  {
+   "w": "Day",
+   "key": true,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 62.32,
+   "e": 62.64
+  },
+  {
+   "w": "two.",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 62.64,
+   "e": 62.96
+  },
+  {
+   "w": "Day",
+   "key": true,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 62.96,
+   "e": 63.04
+  },
+  {
+   "w": "three.",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 63.12,
+   "e": 63.44
+  },
+  {
+   "w": "One",
+   "key": false,
+   "beat": 13,
+   "sent": "13.2",
+   "s": 63.44,
+   "e": 63.68
+  },
+  {
+   "w": "rock",
+   "key": false,
+   "beat": 13,
+   "sent": "13.2",
+   "s": 63.68,
+   "e": 64.0
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 13,
+   "sent": "13.2",
+   "s": 64.0,
+   "e": 64.08
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 13,
+   "sent": "13.2",
+   "s": 64.08,
+   "e": 64.16
+  },
+  {
+   "w": "time.",
+   "key": false,
+   "beat": 13,
+   "sent": "13.2",
+   "s": 64.16,
+   "e": 64.48
+  },
+  {
+   "w": "Day",
+   "key": true,
+   "beat": 13,
+   "sent": "13.3",
+   "s": 64.48,
+   "e": 64.64
+  },
+  {
+   "w": "four.",
+   "key": false,
+   "beat": 13,
+   "sent": "13.3",
+   "s": 64.8,
+   "e": 65.44
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 65.44,
+   "e": 65.52
+  },
+  {
+   "w": "then,",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 65.52,
+   "e": 65.76
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 65.76,
+   "e": 65.92
+  },
+  {
+   "w": "reach",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 65.92,
+   "e": 66.24
+  },
+  {
+   "w": "camp.",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 66.24,
+   "e": 66.56
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 66.72,
+   "e": 66.88
+  },
+  {
+   "w": "few",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 66.88,
+   "e": 67.04
+  },
+  {
+   "w": "hours",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 67.04,
+   "e": 67.36
+  },
+  {
+   "w": "before",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 67.36,
+   "e": 67.6
+  },
+  {
+   "w": "Simon",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 67.6,
+   "e": 68.08
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 68.08,
+   "e": 68.24
+  },
+  {
+   "w": "going",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 68.24,
+   "e": 68.48
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 68.48,
+   "e": 68.56
+  },
+  {
+   "w": "leave.",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 68.56,
+   "e": 69.2
+  },
+  {
+   "w": "Both",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 69.2,
+   "e": 69.44
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 69.44,
+   "e": 69.6
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 69.6,
+   "e": 69.76
+  },
+  {
+   "w": "made",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 69.76,
+   "e": 69.92
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 69.92,
+   "e": 70.0
+  },
+  {
+   "w": "home.",
+   "key": true,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 70.0,
+   "e": 70.4
+  }
+ ]
+}

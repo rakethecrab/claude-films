@@ -1,0 +1,168 @@
+{
+ "film": "test",
+ "fps": 30,
+ "duration": 300,
+ "marks": {
+  "CLOSEUP_END": 98,
+  "CLOSEUP_START": 80,
+  "DURATION": 300,
+  "FPS": 30,
+  "HIT": 185,
+  "LABEL_POP": 108,
+  "LIGHT_ON": 84,
+  "RUN_START": 125,
+  "RUN_X": 800,
+  "SNOWMOBILE_START_X": 2150,
+  "STAND_UP": 205,
+  "STOP_X": 741,
+  "TITLE_START": 222
+ },
+ "events": [
+  {
+   "name": "step",
+   "frame": 6,
+   "x": -69
+  },
+  {
+   "name": "step",
+   "frame": 16,
+   "x": 66
+  },
+  {
+   "name": "step",
+   "frame": 26,
+   "x": 201
+  },
+  {
+   "name": "step",
+   "frame": 36,
+   "x": 336
+  },
+  {
+   "name": "step",
+   "frame": 47,
+   "x": 484.5
+  },
+  {
+   "name": "step",
+   "frame": 57,
+   "x": 619.1625
+  },
+  {
+   "name": "step_run",
+   "frame": 127,
+   "x": 743.0977777777778
+  },
+  {
+   "name": "step_run",
+   "frame": 146,
+   "x": 800
+  },
+  {
+   "name": "step_run",
+   "frame": 157,
+   "x": 800
+  },
+  {
+   "name": "step_run",
+   "frame": 165,
+   "x": 800
+  },
+  {
+   "name": "step_run",
+   "frame": 171,
+   "x": 800
+  },
+  {
+   "name": "step_run",
+   "frame": 177,
+   "x": 800
+  },
+  {
+   "name": "step_run",
+   "frame": 182,
+   "x": 800
+  },
+  {
+   "name": "pop",
+   "frame": 3,
+   "x": 200
+  },
+  {
+   "name": "click",
+   "frame": 84,
+   "x": 960
+  },
+  {
+   "name": "hum",
+   "frame": 84,
+   "dur": 141,
+   "x": 1500
+  },
+  {
+   "name": "hop",
+   "frame": 100,
+   "x": 741
+  },
+  {
+   "name": "pop",
+   "frame": 108,
+   "x": 300
+  },
+  {
+   "name": "whoosh",
+   "frame": 121,
+   "x": 800
+  },
+  {
+   "name": "hit",
+   "frame": 185,
+   "x": 840
+  },
+  {
+   "name": "flop",
+   "frame": 195,
+   "x": 470
+  },
+  {
+   "name": "stars",
+   "frame": 191,
+   "x": 650
+  },
+  {
+   "name": "boing",
+   "frame": 205,
+   "x": 650
+  },
+  {
+   "name": "pop",
+   "frame": 206,
+   "x": 300
+  },
+  {
+   "name": "type",
+   "frame": 228,
+   "x": 960
+  },
+  {
+   "name": "type",
+   "frame": 233,
+   "x": 960
+  },
+  {
+   "name": "type",
+   "frame": 238,
+   "x": 960
+  },
+  {
+   "name": "type",
+   "frame": 243,
+   "x": 960
+  },
+  {
+   "name": "chime",
+   "frame": 279,
+   "x": 960
+  }
+ ]
+}

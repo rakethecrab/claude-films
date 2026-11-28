@@ -1,0 +1,67 @@
+{
+ "film": "airpocket",
+ "fps": 60,
+ "duration": 3486,
+ "marks": {
+  "BOTTOM_AT": 1088,
+  "DURATION": 3486,
+  "FLIP_FRAME": 3302,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "air",
+   "frame": 625
+  },
+  {
+   "name": "splash",
+   "frame": 794
+  },
+  {
+   "name": "clang",
+   "frame": 1088
+  },
+  {
+   "name": "hourtick",
+   "frame": 1804
+  },
+  {
+   "name": "hourtick",
+   "frame": 1868
+  },
+  {
+   "name": "hourtick",
+   "frame": 2033
+  },
+  {
+   "name": "hourtick",
+   "frame": 2225
+  },
+  {
+   "name": "air",
+   "frame": 2332
+  },
+  {
+   "name": "riser",
+   "frame": 2683,
+   "dur": 1.15
+  },
+  {
+   "name": "thump",
+   "frame": 2808
+  },
+  {
+   "name": "air",
+   "frame": 2869
+  },
+  {
+   "name": "air",
+   "frame": 3292
+  }
+ ]
+}

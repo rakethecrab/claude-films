@@ -1,0 +1,23 @@
+{
+ "voice": [["am_fenrir", 0.7], ["am_eric", 0.3]],
+ "speed": 1.12,
+ "beat_gap": 0.38,
+ "beats": [
+  "This rope is the only thing keeping you alive. Hold that thought.",
+  "Peru. *1985*. You're twenty-five. Your friend Simon is twenty-one. And you've just done something *nobody* has ever done. The west face of Syoola Grahnday. Almost *twenty-one thousand* feet.",
+  "Hard part's over, right? *Wrong*. The hard part is getting down.",
+  "On the way down, the ice snaps. You land hard. Your right leg *breaks*.",
+  "Up here, that's a death sentence. Simon has every reason to leave. He *doesn't*.",
+  "He lowers you down the mountain. One rope length at a time. Again. And again.",
+  "Then the slope just ends. You go over a *cliff*. Now you're hanging in the dark. You can't climb up. And Simon can't see you.",
+  "*One hour*. Simon is still holding on. But he's sliding too. If he waits, you both fall. So he makes a choice. He *cuts* the rope.",
+  "You fall. Into a *crevasse*.",
+  "You land on a ledge. Above you, no way out. Below you, darkness. So you do the bravest thing you can. You go *down*.",
+  "And down there, *light*. A way out.",
+  "Meanwhile, Simon is back at camp. He thinks you're *dead*.",
+  "Camp is *five miles* away. You have no food. Almost no water. And one good leg. So you crawl.",
+  "*Day two*. *Day three*. One rock at a time. *Day four*.",
+  "And then, you reach camp. A few hours before Simon was going to leave.",
+  "Both of you made it *home*."
+ ]
+}

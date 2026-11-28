@@ -1,0 +1,1398 @@
+{
+ "duration": 57.41,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 6.514
+  },
+  {
+   "s": 6.754,
+   "e": 11.764
+  },
+  {
+   "s": 12.004,
+   "e": 17.353
+  },
+  {
+   "s": 17.593,
+   "e": 21.927
+  },
+  {
+   "s": 22.167,
+   "e": 27.177
+  },
+  {
+   "s": 27.417,
+   "e": 32.064
+  },
+  {
+   "s": 32.304,
+   "e": 37.262
+  },
+  {
+   "s": 37.502,
+   "e": 42.717
+  },
+  {
+   "s": 42.957,
+   "e": 46.325
+  },
+  {
+   "s": 46.565,
+   "e": 50.978
+  },
+  {
+   "s": 51.218,
+   "e": 57.11
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 2.21,
+   "text": "Two hundred thousand miles from Earth.",
+   "tag": "hook"
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 2.311,
+   "e": 4.494,
+   "text": "Your air is turning to poison."
+  },
+  {
+   "id": "0.2",
+   "beat": 0,
+   "s": 4.606,
+   "e": 6.51,
+   "text": "And the fix is made of tape."
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 6.754,
+   "e": 8.704,
+   "text": "April, nineteen seventy.",
+   "tag": "backstory"
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 8.814,
+   "e": 9.882,
+   "text": "You're Jim Lovell."
+  },
+  {
+   "id": "1.2",
+   "beat": 1,
+   "s": 9.987,
+   "e": 11.752,
+   "text": "Apollo Thirteen."
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 12.004,
+   "e": 13.49,
+   "text": "Then, a bang.",
+   "tag": "danger"
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 13.594,
+   "e": 15.87,
+   "text": "An oxygen tank explodes."
+  },
+  {
+   "id": "2.2",
+   "beat": 2,
+   "s": 15.994,
+   "e": 17.341,
+   "text": "Houston, we've had a problem.",
+   "tag": "problem"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 17.593,
+   "e": 20.101,
+   "text": "All three of you crawl into the lunar module.",
+   "tag": "lifeboat"
+  },
+  {
+   "id": "3.1",
+   "beat": 3,
+   "s": 20.202,
+   "e": 21.92,
+   "text": "Built for two.",
+   "tag": "two"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 22.167,
+   "e": 24.257,
+   "text": "You shut everything down to save power.",
+   "tag": "dark"
+  },
+  {
+   "id": "4.1",
+   "beat": 4,
+   "s": 24.358,
+   "e": 25.751,
+   "text": "It gets cold.",
+   "tag": "cold"
+  },
+  {
+   "id": "4.2",
+   "beat": 4,
+   "s": 25.87,
+   "e": 27.17,
+   "text": "Water is rationed.",
+   "tag": "water"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 27.417,
+   "e": 30.296,
+   "text": "And with every breath, carbon dioxide builds up.",
+   "tag": "co2"
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 30.418,
+   "e": 32.043,
+   "text": "The filters can't keep up."
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 32.304,
+   "e": 33.929,
+   "text": "There are spare filters.",
+   "tag": "spare"
+  },
+  {
+   "id": "6.1",
+   "beat": 6,
+   "s": 34.051,
+   "e": 35.258,
+   "text": "But they're square.",
+   "tag": "square"
+  },
+  {
+   "id": "6.2",
+   "beat": 6,
+   "s": 35.38,
+   "e": 37.238,
+   "text": "And the slot is round.",
+   "tag": "round"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 37.502,
+   "e": 40.056,
+   "text": "Houston builds a fix from what's on board.",
+   "tag": "houston"
+  },
+  {
+   "id": "7.1",
+   "beat": 7,
+   "s": 40.163,
+   "e": 40.952,
+   "text": "Bags.",
+   "tag": "bags"
+  },
+  {
+   "id": "7.2",
+   "beat": 7,
+   "s": 41.074,
+   "e": 41.724,
+   "text": "Cardboard."
+  },
+  {
+   "id": "7.3",
+   "beat": 7,
+   "s": 41.828,
+   "e": 42.71,
+   "text": "Tape.",
+   "tag": "tape"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 42.957,
+   "e": 45.14,
+   "text": "They talk you through it, step by step.",
+   "tag": "build"
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 45.253,
+   "e": 46.321,
+   "text": "It looks like a mailbox.",
+   "tag": "mailbox"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 46.565,
+   "e": 47.819,
+   "text": "You switch it on.",
+   "tag": "reach"
+  },
+  {
+   "id": "9.1",
+   "beat": 9,
+   "s": 49.07,
+   "e": 50.974,
+   "text": "And the air starts to clear.",
+   "tag": "grab"
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 51.218,
+   "e": 53.354,
+   "text": "Days later, you hit the atmosphere.",
+   "tag": "reentry"
+  },
+  {
+   "id": "10.1",
+   "beat": 10,
+   "s": 53.861,
+   "e": 55.115,
+   "text": "Three parachutes.",
+   "tag": "payoff"
+  },
+  {
+   "id": "10.2",
+   "beat": 10,
+   "s": 55.516,
+   "e": 57.095,
+   "text": "All three of you made it home.",
+   "tag": "home"
+  }
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.352
+  },
+  {
+   "w": "hundred",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.422,
+   "e": 0.654
+  },
+  {
+   "w": "thousand",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.7,
+   "e": 1.06
+  },
+  {
+   "w": "miles",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.107,
+   "e": 1.351
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.397,
+   "e": 1.525
+  },
+  {
+   "w": "Earth.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.583,
+   "e": 2.21
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.311,
+   "e": 2.543
+  },
+  {
+   "w": "air",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.601,
+   "e": 2.775
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.833,
+   "e": 2.915
+  },
+  {
+   "w": "turning",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.961,
+   "e": 3.24
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.286,
+   "e": 3.344
+  },
+  {
+   "w": "poison.",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.426,
+   "e": 4.494
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 4.606,
+   "e": 4.78
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 4.827,
+   "e": 4.896
+  },
+  {
+   "w": "fix",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 4.966,
+   "e": 5.198
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.268,
+   "e": 5.337
+  },
+  {
+   "w": "made",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.407,
+   "e": 5.558
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.581,
+   "e": 5.628
+  },
+  {
+   "w": "tape.",
+   "key": true,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.686,
+   "e": 6.51
+  },
+  {
+   "w": "April,",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.754,
+   "e": 7.288
+  },
+  {
+   "w": "nineteen",
+   "key": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.404,
+   "e": 7.811
+  },
+  {
+   "w": "seventy.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.892,
+   "e": 8.704
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.814,
+   "e": 9.069
+  },
+  {
+   "w": "Jim",
+   "key": true,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.104,
+   "e": 9.278
+  },
+  {
+   "w": "Lovell.",
+   "key": true,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.348,
+   "e": 9.882
+  },
+  {
+   "w": "Apollo",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 9.987,
+   "e": 10.417
+  },
+  {
+   "w": "Thirteen.",
+   "key": true,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 10.475,
+   "e": 11.752
+  },
+  {
+   "w": "Then,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.004,
+   "e": 12.434
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.468,
+   "e": 12.561
+  },
+  {
+   "w": "bang.",
+   "key": true,
+   "hot": true,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.643,
+   "e": 13.49
+  },
+  {
+   "w": "An",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 13.594,
+   "e": 13.78
+  },
+  {
+   "w": "oxygen",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 13.861,
+   "e": 14.349
+  },
+  {
+   "w": "tank",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 14.395,
+   "e": 14.627
+  },
+  {
+   "w": "explodes.",
+   "key": true,
+   "hot": true,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 14.697,
+   "e": 15.87
+  },
+  {
+   "w": "Houston,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 15.994,
+   "e": 16.447
+  },
+  {
+   "w": "we've",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.47,
+   "e": 16.644
+  },
+  {
+   "w": "had",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.667,
+   "e": 16.76
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.795,
+   "e": 16.818
+  },
+  {
+   "w": "problem.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.865,
+   "e": 17.341
+  },
+  {
+   "w": "All",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 17.593,
+   "e": 17.848
+  },
+  {
+   "w": "three",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 17.895,
+   "e": 18.104
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.139,
+   "e": 18.185
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.232,
+   "e": 18.313
+  },
+  {
+   "w": "crawl",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.382,
+   "e": 18.673
+  },
+  {
+   "w": "into",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.719,
+   "e": 18.847
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.893,
+   "e": 18.963
+  },
+  {
+   "w": "lunar",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 19.021,
+   "e": 19.265
+  },
+  {
+   "w": "module.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 19.311,
+   "e": 20.101
+  },
+  {
+   "w": "Built",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 20.202,
+   "e": 20.504
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 20.562,
+   "e": 20.666
+  },
+  {
+   "w": "two.",
+   "key": true,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 20.713,
+   "e": 21.92
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.167,
+   "e": 22.353
+  },
+  {
+   "w": "shut",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.411,
+   "e": 22.573
+  },
+  {
+   "w": "everything",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.62,
+   "e": 22.933
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 22.991,
+   "e": 23.165
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 23.212,
+   "e": 23.258
+  },
+  {
+   "w": "save",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 23.328,
+   "e": 23.572
+  },
+  {
+   "w": "power.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 23.618,
+   "e": 24.257
+  },
+  {
+   "w": "It",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 24.358,
+   "e": 24.544
+  },
+  {
+   "w": "gets",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 24.59,
+   "e": 24.753
+  },
+  {
+   "w": "cold.",
+   "key": true,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 24.811,
+   "e": 25.751
+  },
+  {
+   "w": "Water",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 25.87,
+   "e": 26.207
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 26.265,
+   "e": 26.346
+  },
+  {
+   "w": "rationed.",
+   "key": true,
+   "hot": true,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 26.427,
+   "e": 27.17
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 27.417,
+   "e": 27.568
+  },
+  {
+   "w": "with",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 27.614,
+   "e": 27.73
+  },
+  {
+   "w": "every",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 27.777,
+   "e": 27.951
+  },
+  {
+   "w": "breath,",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 28.009,
+   "e": 28.299
+  },
+  {
+   "w": "carbon",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 28.346,
+   "e": 28.636
+  },
+  {
+   "w": "dioxide",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 28.694,
+   "e": 29.251
+  },
+  {
+   "w": "builds",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 29.286,
+   "e": 29.542
+  },
+  {
+   "w": "up.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 29.611,
+   "e": 30.296
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 30.418,
+   "e": 30.546
+  },
+  {
+   "w": "filters",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 30.592,
+   "e": 30.917
+  },
+  {
+   "w": "can't",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 30.964,
+   "e": 31.184
+  },
+  {
+   "w": "keep",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 31.231,
+   "e": 31.416
+  },
+  {
+   "w": "up.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 31.498,
+   "e": 32.043
+  },
+  {
+   "w": "There",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 32.304,
+   "e": 32.548
+  },
+  {
+   "w": "are",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 32.583,
+   "e": 32.687
+  },
+  {
+   "w": "spare",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 32.71,
+   "e": 32.989
+  },
+  {
+   "w": "filters.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 33.024,
+   "e": 33.929
+  },
+  {
+   "w": "But",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 34.051,
+   "e": 34.225
+  },
+  {
+   "w": "they're",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 34.248,
+   "e": 34.457
+  },
+  {
+   "w": "square.",
+   "key": true,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 34.492,
+   "e": 35.258
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 35.38,
+   "e": 35.566
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 35.612,
+   "e": 35.682
+  },
+  {
+   "w": "slot",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 35.717,
+   "e": 35.984
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 36.03,
+   "e": 36.088
+  },
+  {
+   "w": "round.",
+   "key": true,
+   "hot": true,
+   "beat": 6,
+   "sent": "6.2",
+   "s": 36.146,
+   "e": 37.238
+  },
+  {
+   "w": "Houston",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 37.502,
+   "e": 37.92
+  },
+  {
+   "w": "builds",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 37.966,
+   "e": 38.21
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 38.245,
+   "e": 38.268
+  },
+  {
+   "w": "fix",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 38.35,
+   "e": 38.593
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 38.64,
+   "e": 38.756
+  },
+  {
+   "w": "what's",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 38.791,
+   "e": 38.976
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 39.035,
+   "e": 39.139
+  },
+  {
+   "w": "board.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 39.209,
+   "e": 40.056
+  },
+  {
+   "w": "Bags.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 40.163,
+   "e": 40.952
+  },
+  {
+   "w": "Cardboard.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.2",
+   "s": 41.074,
+   "e": 41.724
+  },
+  {
+   "w": "Tape.",
+   "key": true,
+   "beat": 7,
+   "sent": "7.3",
+   "s": 41.828,
+   "e": 42.71
+  },
+  {
+   "w": "They",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 42.957,
+   "e": 43.131
+  },
+  {
+   "w": "talk",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.189,
+   "e": 43.398
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.445,
+   "e": 43.526
+  },
+  {
+   "w": "through",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.561,
+   "e": 43.758
+  },
+  {
+   "w": "it,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.793,
+   "e": 43.897
+  },
+  {
+   "w": "step",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 43.921,
+   "e": 44.13
+  },
+  {
+   "w": "by",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 44.176,
+   "e": 44.269
+  },
+  {
+   "w": "step.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 44.339,
+   "e": 45.14
+  },
+  {
+   "w": "It",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 45.253,
+   "e": 45.381
+  },
+  {
+   "w": "looks",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 45.416,
+   "e": 45.566
+  },
+  {
+   "w": "like",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 45.59,
+   "e": 45.694
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 45.717,
+   "e": 45.741
+  },
+  {
+   "w": "mailbox.",
+   "key": true,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 45.787,
+   "e": 46.321
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 46.565,
+   "e": 46.716
+  },
+  {
+   "w": "switch",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 46.786,
+   "e": 47.029
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 47.064,
+   "e": 47.134
+  },
+  {
+   "w": "on.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 47.18,
+   "e": 47.819
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 49.07,
+   "e": 49.256
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 49.302,
+   "e": 49.383
+  },
+  {
+   "w": "air",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 49.442,
+   "e": 49.604
+  },
+  {
+   "w": "starts",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 49.662,
+   "e": 49.906
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 49.964,
+   "e": 50.022
+  },
+  {
+   "w": "clear.",
+   "key": true,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 50.092,
+   "e": 50.974
+  },
+  {
+   "w": "Days",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 51.218,
+   "e": 51.508
+  },
+  {
+   "w": "later,",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 51.555,
+   "e": 51.787
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 51.822,
+   "e": 51.891
+  },
+  {
+   "w": "hit",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 51.961,
+   "e": 52.089
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 52.124,
+   "e": 52.193
+  },
+  {
+   "w": "atmosphere.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 52.263,
+   "e": 53.354
+  },
+  {
+   "w": "Three",
+   "key": true,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 53.861,
+   "e": 54.174
+  },
+  {
+   "w": "parachutes.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 54.221,
+   "e": 55.115
+  },
+  {
+   "w": "All",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 55.516,
+   "e": 55.725
+  },
+  {
+   "w": "three",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 55.771,
+   "e": 55.98
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 56.027,
+   "e": 56.073
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 56.12,
+   "e": 56.201
+  },
+  {
+   "w": "made",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 56.247,
+   "e": 56.398
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 56.422,
+   "e": 56.48
+  },
+  {
+   "w": "home.",
+   "key": true,
+   "beat": 10,
+   "sent": "10.2",
+   "s": 56.514,
+   "e": 57.095
+  }
+ ]
+}

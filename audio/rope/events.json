@@ -1,0 +1,637 @@
+{
+ "film": "rope",
+ "fps": 30,
+ "duration": 2904,
+ "marks": {
+  "ARRIVE_CLOSE": 128,
+  "ARRIVE_COLLAPSE": 70,
+  "ARRIVE_LIGHTS": 78,
+  "CHOICE_LABEL": 30,
+  "CHOICE_SLASH": 200,
+  "CLIFF_CUT": 170,
+  "CRAWL_SHOT": 60,
+  "CREV_DOWN": 200,
+  "DROP_LAND": 92,
+  "DROP_TOPDOWN": 40,
+  "DURATION": 2904,
+  "FACES_DECIDE": 88,
+  "FALL_BREAK": 4,
+  "FALL_IMPACT": 22,
+  "FPS": 30,
+  "LOWER_SHOT": 60,
+  "OPEN_KNIFE": 55,
+  "OUT_CUT": 50,
+  "RIDGE_V": 5,
+  "SUMMIT_CUT": 205,
+  "SUMMIT_LABEL": 212
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "from": 0,
+   "dur": 102,
+   "vo": "s01",
+   "voFrom": 8,
+   "voDur": 83
+  },
+  {
+   "id": "summit",
+   "from": 102,
+   "dur": 289,
+   "vo": "s02",
+   "voFrom": 114,
+   "voDur": 266
+  },
+  {
+   "id": "ridge",
+   "from": 391,
+   "dur": 90,
+   "vo": "s03",
+   "voFrom": 400,
+   "voDur": 56
+  },
+  {
+   "id": "fall",
+   "from": 481,
+   "dur": 172,
+   "vo": "s04",
+   "voFrom": 508,
+   "voDur": 134
+  },
+  {
+   "id": "faces",
+   "from": 653,
+   "dur": 150,
+   "vo": "s05",
+   "voFrom": 659,
+   "voDur": 133
+  },
+  {
+   "id": "lower",
+   "from": 803,
+   "dur": 134,
+   "vo": "s06",
+   "voFrom": 812,
+   "voDur": 115
+  },
+  {
+   "id": "cliff",
+   "from": 937,
+   "dur": 235,
+   "vo": "s07",
+   "voFrom": 949,
+   "voDur": 212
+  },
+  {
+   "id": "choice",
+   "from": 1172,
+   "dur": 233,
+   "vo": "s08",
+   "voFrom": 1181,
+   "voDur": 214
+  },
+  {
+   "id": "drop",
+   "from": 1405,
+   "dur": 102,
+   "vo": "s09",
+   "voFrom": 1444,
+   "voDur": 25
+  },
+  {
+   "id": "crevasse",
+   "from": 1507,
+   "dur": 288,
+   "vo": "s10",
+   "voFrom": 1522,
+   "voDur": 227
+  },
+  {
+   "id": "out",
+   "from": 1795,
+   "dur": 108,
+   "vo": "s11",
+   "voFrom": 1807,
+   "voDur": 63
+  },
+  {
+   "id": "camp",
+   "from": 1903,
+   "dur": 131,
+   "vo": "s12",
+   "voFrom": 1912,
+   "voDur": 112
+  },
+  {
+   "id": "crawl",
+   "from": 2034,
+   "dur": 312,
+   "vo": "s13",
+   "voFrom": 2052,
+   "voDur": 283
+  },
+  {
+   "id": "arrive",
+   "from": 2346,
+   "dur": 198,
+   "vo": "s14",
+   "voFrom": 2358,
+   "voDur": 101
+  },
+  {
+   "id": "title",
+   "from": 2544,
+   "dur": 360,
+   "vo": null,
+   "voFrom": 2544,
+   "voDur": 0
+  }
+ ],
+ "events": [
+  {
+   "name": "vo",
+   "id": "s01",
+   "frame": 8
+  },
+  {
+   "name": "vo",
+   "id": "s02",
+   "frame": 114
+  },
+  {
+   "name": "vo",
+   "id": "s03",
+   "frame": 400
+  },
+  {
+   "name": "vo",
+   "id": "s04",
+   "frame": 508
+  },
+  {
+   "name": "vo",
+   "id": "s05",
+   "frame": 659
+  },
+  {
+   "name": "vo",
+   "id": "s06",
+   "frame": 812
+  },
+  {
+   "name": "vo",
+   "id": "s07",
+   "frame": 949
+  },
+  {
+   "name": "vo",
+   "id": "s08",
+   "frame": 1181
+  },
+  {
+   "name": "vo",
+   "id": "s09",
+   "frame": 1444
+  },
+  {
+   "name": "vo",
+   "id": "s10",
+   "frame": 1522
+  },
+  {
+   "name": "vo",
+   "id": "s11",
+   "frame": 1807
+  },
+  {
+   "name": "vo",
+   "id": "s12",
+   "frame": 1912
+  },
+  {
+   "name": "vo",
+   "id": "s13",
+   "frame": 2052
+  },
+  {
+   "name": "vo",
+   "id": "s14",
+   "frame": 2358
+  },
+  {
+   "name": "creak",
+   "frame": 2,
+   "x": 960
+  },
+  {
+   "name": "knife",
+   "frame": 55,
+   "x": 1200
+  },
+  {
+   "name": "pop",
+   "frame": 314,
+   "x": 300
+  },
+  {
+   "name": "step",
+   "frame": 405,
+   "x": 1100
+  },
+  {
+   "name": "step",
+   "frame": 393,
+   "x": 760
+  },
+  {
+   "name": "step",
+   "frame": 432,
+   "x": 1100
+  },
+  {
+   "name": "step",
+   "frame": 421,
+   "x": 760
+  },
+  {
+   "name": "step",
+   "frame": 460,
+   "x": 1100
+  },
+  {
+   "name": "step",
+   "frame": 449,
+   "x": 760
+  },
+  {
+   "name": "step",
+   "frame": 476,
+   "x": 760
+  },
+  {
+   "name": "crumble",
+   "frame": 485,
+   "x": 1100
+  },
+  {
+   "name": "hit",
+   "frame": 503,
+   "x": 1100
+  },
+  {
+   "name": "bone",
+   "frame": 515,
+   "x": 960
+  },
+  {
+   "name": "pop",
+   "frame": 543,
+   "x": 200
+  },
+  {
+   "name": "whoosh",
+   "frame": 737,
+   "x": 700
+  },
+  {
+   "name": "ropezip",
+   "frame": 807,
+   "x": 960
+  },
+  {
+   "name": "ropezip",
+   "frame": 867,
+   "x": 960
+  },
+  {
+   "name": "slip",
+   "frame": 883,
+   "x": 1200
+  },
+  {
+   "name": "crumble",
+   "frame": 897,
+   "x": 1300
+  },
+  {
+   "name": "slip",
+   "frame": 939,
+   "x": 960
+  },
+  {
+   "name": "creak",
+   "frame": 977,
+   "x": 960
+  },
+  {
+   "name": "pop",
+   "frame": 987,
+   "x": 300
+  },
+  {
+   "name": "crumble",
+   "frame": 1192,
+   "x": 760
+  },
+  {
+   "name": "pop",
+   "frame": 1202,
+   "x": 300
+  },
+  {
+   "name": "crumble",
+   "frame": 1282,
+   "x": 760
+  },
+  {
+   "name": "slash",
+   "frame": 1372,
+   "x": 960
+  },
+  {
+   "name": "snap",
+   "frame": 1374,
+   "x": 960
+  },
+  {
+   "name": "fallwhoosh",
+   "frame": 1405,
+   "x": 960
+  },
+  {
+   "name": "farthud",
+   "frame": 1497,
+   "x": 960
+  },
+  {
+   "name": "pop",
+   "frame": 1527,
+   "x": 200
+  },
+  {
+   "name": "drip",
+   "frame": 1527,
+   "x": 700
+  },
+  {
+   "name": "drip",
+   "frame": 1657,
+   "x": 1250
+  },
+  {
+   "name": "ropezip",
+   "frame": 1555,
+   "x": 1150
+  },
+  {
+   "name": "ropezip",
+   "frame": 1575,
+   "x": 1150
+  },
+  {
+   "name": "ropezip",
+   "frame": 1595,
+   "x": 1150
+  },
+  {
+   "name": "ropezip",
+   "frame": 1615,
+   "x": 1150
+  },
+  {
+   "name": "ropezip",
+   "frame": 1635,
+   "x": 1150
+  },
+  {
+   "name": "ropezip",
+   "frame": 1713,
+   "x": 960
+  },
+  {
+   "name": "scrape",
+   "frame": 1752,
+   "x": 900
+  },
+  {
+   "name": "drag",
+   "frame": 1801,
+   "x": 800
+  },
+  {
+   "name": "drag",
+   "frame": 1817,
+   "x": 920
+  },
+  {
+   "name": "drag",
+   "frame": 1833,
+   "x": 1040
+  },
+  {
+   "name": "crumble",
+   "frame": 1851,
+   "x": 760
+  },
+  {
+   "name": "drag",
+   "frame": 1871,
+   "x": 800
+  },
+  {
+   "name": "flop",
+   "frame": 1885,
+   "x": 860
+  },
+  {
+   "name": "pop",
+   "frame": 1861,
+   "x": 300
+  },
+  {
+   "name": "flop",
+   "frame": 1907,
+   "x": 900
+  },
+  {
+   "name": "drag",
+   "frame": 2040,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2064,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2088,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2112,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2136,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2160,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2184,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2208,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2232,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2256,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2280,
+   "x": 960
+  },
+  {
+   "name": "drag",
+   "frame": 2304,
+   "x": 960
+  },
+  {
+   "name": "pop",
+   "frame": 2154,
+   "x": 200
+  },
+  {
+   "name": "pop",
+   "frame": 2274,
+   "x": 200
+  },
+  {
+   "name": "pop",
+   "frame": 2042,
+   "x": 300
+  },
+  {
+   "name": "pop",
+   "frame": 2102,
+   "x": 300
+  },
+  {
+   "name": "pop",
+   "frame": 2162,
+   "x": 300
+  },
+  {
+   "name": "pop",
+   "frame": 2222,
+   "x": 300
+  },
+  {
+   "name": "pop",
+   "frame": 2282,
+   "x": 300
+  },
+  {
+   "name": "drag",
+   "frame": 2350,
+   "x": 600
+  },
+  {
+   "name": "drag",
+   "frame": 2372,
+   "x": 680
+  },
+  {
+   "name": "drag",
+   "frame": 2394,
+   "x": 760
+  },
+  {
+   "name": "flop",
+   "frame": 2416,
+   "x": 900
+  },
+  {
+   "name": "click",
+   "frame": 2424,
+   "x": 1400
+  },
+  {
+   "name": "step_run",
+   "frame": 2434,
+   "x": 1400
+  },
+  {
+   "name": "step_run",
+   "frame": 2441,
+   "x": 1340
+  },
+  {
+   "name": "step_run",
+   "frame": 2448,
+   "x": 1280
+  },
+  {
+   "name": "step_run",
+   "frame": 2455,
+   "x": 1220
+  },
+  {
+   "name": "step_run",
+   "frame": 2462,
+   "x": 1160
+  },
+  {
+   "name": "step_run",
+   "frame": 2469,
+   "x": 1100
+  },
+  {
+   "name": "pop",
+   "frame": 2418,
+   "x": 300
+  },
+  {
+   "name": "type",
+   "frame": 2550,
+   "x": 960
+  },
+  {
+   "name": "type",
+   "frame": 2555,
+   "x": 960
+  },
+  {
+   "name": "type",
+   "frame": 2560,
+   "x": 960
+  },
+  {
+   "name": "type",
+   "frame": 2565,
+   "x": 960
+  },
+  {
+   "name": "chime",
+   "frame": 2691,
+   "x": 960
+  }
+ ]
+}

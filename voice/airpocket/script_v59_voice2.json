@@ -1,0 +1,39 @@
+{
+ "voice": [
+  [
+   "am_fenrir",
+   0.7
+  ],
+  [
+   "am_eric",
+   0.3
+  ]
+ ],
+ "speed": 0.98,
+ "beat_gap": 0.5,
+ "max_gap": 0.55,
+ "gap_target": 0.45,
+ "beats": [
+  "The sea floor. *Thirty meters* down. And you're breathing. How?",
+  "{flashback} Nigeria, *twenty thirteen*. You're the cook on a tugboat. *Twelve* men on board.",
+  "Five in the morning. {huge} The waves are *huge*. The boat leans. {flip} And *flips*.",
+  "Water floods in. It sweeps you into a tiny toilet. {bottom} Then the boat hits the *bottom*.",
+  "{dark} Pitch black. Your head is above the water. [0.35] *Barely*. Air is trapped in the corner. A *bubble*.",
+  "{callout} You call out. [0.4] *Nobody* answers.",
+  "{wait} So you wait. {h10} *Hour ten*. {h24} *Hour twenty-four*. The water keeps rising. {h48} *Hour forty-eight*. Every breath uses up the air.",
+  "{h60} *Hour sixty*. [0.3] A *light*. {diver} A diver. But he's here to bring up *bodies*.",
+  "{reach} He reaches for what he thinks is a body. [1.05] {grab} And the hand grabs him *back*.",
+  "{chamber} Then sixty more hours, in a steel chamber. {up} Going straight up would *kill* you.",
+  "{gone} Twelve went down with that boat. [0.4] {one} *One* came back. [0.5] You."
+ ],
+ "eleven": {
+  "voice_id": "gWaDC0oXAheKoZfljzuI",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.05,
+  "stability": 0.35,
+  "similarity": 0.8,
+  "style": 0.4,
+  "sent_gap": 0.1,
+  "beat_gap": 0.24
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "film": "mailbox",
+ "fps": 60,
+ "duration": 3535,
+ "marks": {
+  "DURATION": 3535,
+  "END_NOTE_FRAME": 3432,
+  "FLIP_FRAME": 3232,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "air",
+   "frame": 395
+  },
+  {
+   "name": "clang",
+   "frame": 757
+  },
+  {
+   "name": "tick",
+   "frame": 1438
+  },
+  {
+   "name": "tick",
+   "frame": 1645
+  },
+  {
+   "name": "tick",
+   "frame": 2123
+  },
+  {
+   "name": "air",
+   "frame": 2240
+  },
+  {
+   "name": "click",
+   "frame": 2820
+  },
+  {
+   "name": "riser",
+   "frame": 2872,
+   "dur": 1.2
+  },
+  {
+   "name": "tick",
+   "frame": 2944
+  },
+  {
+   "name": "air",
+   "frame": 3063
+  },
+  {
+   "name": "air",
+   "frame": 3222
+  },
+  {
+   "name": "splash",
+   "frame": 3327
+  }
+ ]
+}
