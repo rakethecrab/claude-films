@@ -1,0 +1,567 @@
+import React from "react";
+import { AbsoluteFill, Easing, interpolate } from "remotion";
+import { CamLayer } from "../../shared/Camera";
+import { basePose, CAST, Figure, Pose, worldPoint, skeleton } from "../../shared/v2/Figure";
+import { Layer, PAL, Pool, Rock2, Block2, Sky2, Snow2 } from "../../shared/v2/Set";
+import { rand } from "../../shared/wobble";
+import type { SetId } from "./timeline";
+import { tempAt } from "./timeline";
+
+// UNDER THE ICE sets. Authored in the 1920x1080 stage (the whole stage is visible in the 16:9 panel); sets extend
+// well beyond it because the camera always moves. SAFE AREA (user rule): faces, props and text stay inside
+// x 220..1700, y 90..990.
+type Pt = [number, number];
+export type SetProps = { act: string; t: number; abs: number; dur: number };
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const snap = (t: number, at: number, from: number, to: number, len = 0.15) =>
+  interpolate(t, [at, at + len], [from, to], { ...clamp, easing: Easing.out(Easing.cubic) });
+export const ease = (t: number, a: number, b: number, from: number, to: number) =>
+  interpolate(t, [a, b], [from, to], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+const blink = (abs: number, seed: number) => {
+  const period = 150 + Math.floor(rand(seed) * 120);
+  const ph = (abs + seed * 37) % period;
+  return ph < 8 ? [0.5, 0.15, 0.1, 0.1, 0.1, 0.15, 0.5, 0.8][ph] : 1;
+};
+const SEED: Record<string, number> = { pip: 3, ski1: 11, ski2: 17, rescuer: 23, doc: 29 };
+// no breathing motion (user rule): figures hold still apart from blinks and story actions
+export const fig = (who: keyof typeof CAST, abs: number, p: Partial<Pose>): Partial<Pose> =>
+  ({ ...basePose, who, t: abs, ...p, eyeOpen: (p.eyeOpen ?? 1) * blink(abs, SEED[who] ?? 5) });
+const Fixed: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <CamLayer depth={0}><div style={{ position: "absolute", left: -300, right: -300, top: -500, bottom: -500 }}>{children}</div></CamLayer>
+);
+const W: React.FC<{ children: React.ReactNode; depth?: number }> = ({ children, depth = 1 }) => (
+  <CamLayer depth={depth}><Layer>{children}</Layer></CamLayer>
+);
+const path = (pts: Pt[], close = true) => "M " + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L ") + (close ? " Z" : "");
+const DAY = 0.35; // a pale, cold Arctic evening (May, light all night): white and cold, never warm
+
+// ================================================================ shared props
+/** A pair of skis in the figure's local frame (feet at y ~ -11). */
+const Skis: React.FC<{ x: number; y: number; rot?: number; len?: number }> = ({ x, y, rot = 0, len = 250 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    {[0, 8].map((o, i) => (
+      <path key={i} d={`M ${-len * 0.45} ${-2 + o * 0.3} L ${len * 0.48} ${-2 + o * 0.3} Q ${len * 0.56} ${-4} ${len * 0.58} ${-20}`} stroke={i ? "#B8482F" : "#D9573A"} strokeWidth={9}
+        fill="none" strokeLinecap="round" />
+    ))}
+  </g>
+);
+/** Skis sticking out of a hole: two straight planks from the feet (a) out through the ice (b). */
+const SkiPlanks: React.FC<{ a: Pt; b: Pt }> = ({ a, b }) => (
+  <g>
+    {[0, 14].map((o, i) => (
+      <path key={i} d={`M ${a[0] + o * 0.4} ${a[1] + o * 0.2} L ${b[0] + o} ${b[1] + o * 0.15}`} stroke={i ? "#B8482F" : "#D9573A"} strokeWidth={11} strokeLinecap="round" />
+    ))}
+  </g>
+);
+const Pole: React.FC<{ from: Pt; to: Pt }> = ({ from, to }) => (
+  <g>
+    <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#8693B0" strokeWidth={5} strokeLinecap="round" />
+    <ellipse cx={to[0] - 2} cy={to[1] - 8} rx={11} ry={4} fill="none" stroke="#8693B0" strokeWidth={3} />
+  </g>
+);
+const Spruce: React.FC<{ x: number; y: number; s: number; o?: number }> = ({ x, y, s, o = 1 }) => (
+  <g opacity={o}>
+    <rect x={x - 5 * s} y={y - 30 * s} width={10 * s} height={34 * s} fill="#2A3352" />
+    {[0, 1, 2].map((k) => (
+      <g key={k}>
+        <path d={path([[x - (56 - k * 14) * s, y - (26 + k * 46) * s], [x, y - (110 + k * 46) * s], [x + (56 - k * 14) * s, y - (26 + k * 46) * s]])} fill={k % 2 ? "#2C3A5C" : "#28365A"} />
+        <path d={`M ${x - (40 - k * 12) * s} ${y - (40 + k * 46) * s} Q ${x} ${y - (58 + k * 46) * s} ${x + (40 - k * 12) * s} ${y - (40 + k * 46) * s}`} stroke={PAL.snow} strokeWidth={7 * s} fill="none" strokeLinecap="round" />
+      </g>
+    ))}
+  </g>
+);
+const Bubbles: React.FC<{ x: number; y: number; t: number; n?: number; spread?: number; rise?: number; seed?: number; o?: number }> = ({ x, y, t, n = 10, spread = 40, rise = 200, seed = 1, o = 1 }) => (
+  <g opacity={o}>
+    {new Array(n).fill(0).map((_, i) => {
+      const u = ((t * (0.6 + rand(i + seed) * 0.6) + rand(i + seed * 3)) % 1);
+      const r = 3 + rand(i + seed * 5) * 6;
+      return <circle key={i} cx={x + (rand(i + seed * 7) - 0.5) * spread + Math.sin(u * 9 + i) * 6} cy={y - u * rise} r={r * (0.6 + u * 0.6)}
+        fill="rgba(220,236,255,0.08)" stroke="rgba(220,236,255,0.55)" strokeWidth={2} opacity={1 - u} />;
+    })}
+  </g>
+);
+const Mountains: React.FC<{ scroll?: number; base?: number }> = ({ scroll = 0, base = 120 }) => {
+  const ridge = (seed: number, h: number, step: number, y0: number): Pt[] => {
+    const pts: Pt[] = [];
+    for (let x = -1400; x <= 3400; x += step) pts.push([x, y0 - h * (0.35 + rand(seed + x * 0.013) * 0.65)]);
+    return pts;
+  };
+  const far = ridge(5, 380, 260, base);
+  const near = ridge(9, 260, 200, base + 60);
+  const caps = (pts: Pt[]) => pts.slice(1, -1).map((p, i) => pts[i + 1][1] < pts[i][1] && pts[i + 1][1] < pts[i + 2][1] ? p : null).filter(Boolean) as Pt[];
+  return (
+    <g transform={`translate(${-scroll} 0)`}>
+      <path d={path([...far, [3400, 1800], [-1400, 1800]])} fill="#4A5A82" />
+      {caps(far).map((p, i) => <path key={i} d={path([[p[0] - 70, p[1] + 60], p, [p[0] + 70, p[1] + 60], [p[0] + 20, p[1] + 44], [p[0] - 24, p[1] + 52]])} fill="#8D9CC0" opacity={0.8} />)}
+      <path d={path([...near, [3400, 1800], [-1400, 1800]])} fill="#3A486E" />
+      {caps(near).map((p, i) => <path key={i} d={path([[p[0] - 56, p[1] + 46], p, [p[0] + 56, p[1] + 46], [p[0] + 10, p[1] + 34]])} fill="#7E8DB0" opacity={0.75} />)}
+    </g>
+  );
+};
+
+/** A patient monitor: dark screen, ECG trace (flat or beating), heart rate and core temperature. */
+const Monitor: React.FC<{ x: number; y: number; w: number; h: number; t: number; abs: number; beat?: number; temp?: boolean; label?: boolean; big?: boolean }> = ({ x, y, w, h, t, abs, beat = 0, temp = true, label = true, big }) => {
+  const pts: Pt[] = [];
+  const x0 = x + 20, x1 = x + w - 20, mid = y + h * (big ? 0.62 : 0.42);
+  const speed = 260; // px per second the trace scrolls
+  for (let px = x0; px <= x1; px += 3) {
+    const tt = t - (x1 - px) / speed; // time this point was drawn
+    let v = Math.sin(px * 0.21 + abs * 0.3) * 1.2; // a hair of noise on the flat line
+    if (beat > 0 && tt > beat) {
+      const ph = (tt - beat) % 0.95;
+      v += ph < 0.04 ? -ph * 1800 : ph < 0.08 ? -(0.08 - ph) * 1800 + 18 : ph > 0.3 && ph < 0.42 ? -Math.sin(((ph - 0.3) / 0.12) * Math.PI) * 12 : 0;
+    }
+    pts.push([px, mid + v * (h / 300)]);
+  }
+  const hr = beat > 0 && t > beat ? "38" : "0";
+  return (
+    <g>
+      <rect x={x - 14} y={y - 14} width={w + 28} height={h + 28} rx={18} fill="#3A4566" stroke="rgba(255,255,255,0.25)" strokeWidth={3} />
+      <rect x={x} y={y} width={w} height={h} rx={8} fill="#0E1626" />
+      {[0.25, 0.5, 0.75].map((k) => <line key={k} x1={x + 10} y1={y + h * k} x2={x + w - 10} y2={y + h * k} stroke="rgba(120,170,140,0.12)" strokeWidth={2} />)}
+      <path d={"M " + pts.map((p) => p.join(" ")).join(" L ")} stroke="#6CF0A0" strokeWidth={Math.max(3, h / 70)} fill="none" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 6px rgba(108,240,160,0.8))" }} />
+      {big && (
+        <g fontFamily="JetBrains Mono" fontWeight={700}>
+          <text x={x + w / 2} y={y + h * 0.36} fontSize={h * 0.26} fill="#7FC8FF" textAnchor="middle" style={{ filter: "drop-shadow(0 0 10px rgba(127,200,255,0.7))" }}>{tempAt(abs).toFixed(1)}°C</text>
+          <text x={x + 24} y={y + h * 0.1 + 14} fontSize={h * 0.06} fill="#7FC8FF">CORE TEMP</text>
+        </g>
+      )}
+      {label && !big && (
+        <g fontFamily="JetBrains Mono" fontWeight={700}>
+          <text x={x + 24} y={y + h - 22} fontSize={h * 0.13} fill="#6CF0A0">HR {hr}</text>
+          {temp && <text x={x + w - 24} y={y + h - 22} fontSize={h * 0.13} fill="#7FC8FF" textAnchor="end">{tempAt(abs).toFixed(1)}°C</text>}
+        </g>
+      )}
+    </g>
+  );
+};
+
+// ================================================================ THE STREAM (one world: snow above, the frozen stream in cross-section below)
+const SURF = 360; // top of the snow on the ice
+const ICE0 = 372, ICE1 = 432; // the ice sheet
+const HOLE = 610; // where you went in (upstream, by the waterfall)
+const CUT = 1320; // where the rescuers cut through (downstream)
+// you, wedged under the ice. The figure is flipped (mirrored + 180°) so the head can turn its face UP to the ice
+const LIE: Pt = [830, ICE1 + 36];
+const FEET: Pt = [LIE[0] - 116, LIE[1] + 11];
+const ROCK = LIE[1] + 58; // top of the rock you're stuck on
+const TIPS: [Pt, Pt] = [[548, 300], [574, 292]];
+
+const UNDER = ["hook", "hookClose", "through", "stuck", "pocket", "cold", "forty", "still", "flat", "saw", "fail", "hole", "pull", "underSkis"];
+const STILL = ["hook", "hookClose", "still", "flat", "saw", "fail", "hole"]; // no longer moving
+// "So they cut a hole downstream, and pull you out." is one sentence: the hole opens, then the pull
+const Stream: React.FC<SetProps> = (p) => (p.act === "hole" && p.t > 1.25 ? <StreamInner {...p} act="pull" t={p.t - 1.25} /> : <StreamInner {...p} />);
+const StreamInner: React.FC<SetProps> = ({ act, t, abs }) => {
+  const T = abs / 60;
+  const cut = act === "hole" ? ease(t, 0.15, 0.9, 0, 1) : act === "pull" || act === "out" || act === "cpr" ? 1 : 0;
+  const rescuers = ["rescue", "saw", "fail", "hole", "pull", "out", "cpr"].includes(act);
+  // ---- you
+  let pip: Partial<Pose> | null = null;
+  let skiRot = 0;
+  let skisLocal = true;
+  let under = UNDER.includes(act);
+  const still = STILL.includes(act);
+  const shiver = act === "cold" ? Math.sin(T * 50) * 2 : 0;
+  if (["wide", "anna", "friends"].includes(act)) {
+    pip = fig("pip", abs, { x: 520, y: SURF, curve: 0.3, hipShift: 8, lean: 6, brow: 1, mouth: act === "anna" ? 0.5 : 0.3, look: act === "friends" ? -0.6 : 0, headTilt: act === "friends" ? 6 : 0,
+      hands: [[-44, -150], [56, -140]] });
+  } else if (act === "fall") {
+    const u = ease(t, 0.25, 0.75, 0, 1);
+    pip = fig("pip", abs, { x: 540 + u * 80, y: SURF - 4 + u * 40, rotate: u * 168, curve: 0.3 + u * 0.3, brow: 2 + u * 6, browArch: 1.4, mouthOpen: u > 0.1 ? 0.6 : 0, eyeOpen: 1,
+      hands: [[-60 - u * 40, -200 - u * 60], [60 + u * 30, -210 - u * 60]] });
+    under = u > 0.6;
+  } else if (act === "through") {
+    const u = ease(t, 0, 1.0, 0, 1);
+    pip = fig("pip", abs, { x: 640 + u * 40, y: 330 + u * 90, rotate: 168 - u * 40, curve: 0.5, brow: 8, browArch: 0.6, mouthOpen: 0.15, eyeOpen: 0.6,
+      hands: [[-80, -230], [70, -240]] });
+  } else if (under && act !== "pull") {
+    const face = act === "pocket" ? 1 : 0;
+    pip = fig("pip", abs, { x: LIE[0] + shiver, y: LIE[1], mode: "lie", facing: -1, rotate: 180, headTilt: 84 + face * 6, brow: still ? 2 : 8, browArch: still ? 1 : 0.5, mouth: still ? 0 : -0.4,
+      mouthOpen: act === "pocket" ? 0.3 : 0, eyeOpen: still ? 0.08 : act === "forty" ? 0.55 : 0.9,
+      hands: still ? [[40, -40], [90, -46]] : [[56 + Math.sin(T * 4) * 6, -11], [104 - Math.sin(T * 4) * 6, -11]] });
+    skisLocal = false;
+  } else if (act === "pull") {
+    const ux = ease(t, 0.0, 0.7, 0, 1), uy = ease(t, 0.55, 1.0, 0, 1);
+    under = uy < 0.5;
+    pip = under
+      ? fig("pip", abs, { x: LIE[0] + ux * 380, y: LIE[1] - uy * 60, mode: "lie", facing: -1, rotate: 180, headTilt: 80, eyeOpen: 0.08, hands: [[40, -40], [90, -46]] })
+      : fig("pip", abs, { x: LIE[0] + 380 + uy * 60, y: SURF, mode: "lie", rotate: -(1 - uy) * 30, headTilt: -20, eyeOpen: 0.08, hands: [[40, -11], [100, -11]] });
+    skisLocal = false;
+  } else if (act === "out" || act === "cpr") {
+    pip = fig("pip", abs, { x: 1330, y: SURF, mode: "lie", headTilt: -20, eyeOpen: 0.08, hands: [[40, -11], [100, -11]] });
+    skisLocal = false;
+  } else if (act === "skis") {
+    pip = null; // only the skis show above the ice
+  }
+  if (act === "fall") skiRot = 0;
+  const skiTip: [Pt, Pt] = act === "pull" || act === "out" || act === "cpr" ? [[0, 0], [0, 0]] : TIPS;
+  const showPlanks = ["rescue", "stuck", "skis", "hold", "pocket", "cold", "forty", "still", "flat", "saw", "fail", "hole", "hook", "hookClose", "underSkis"].includes(act);
+  // ---- friends at the hole, holding your skis
+  const holding = showPlanks; // your friends never let go of the skis until you're out
+  const grip = act === "hold" ? Math.sin(T * 9) * 2 : 0;
+  const ski1: Partial<Pose> = holding
+    ? fig("ski1", abs, { x: 452, y: SURF, mode: "kneel", lean: 18, brow: act === "hold" ? 9 : 6, browArch: 0.5, mouth: -0.5, mouthOpen: act === "skis" ? 0.4 : 0, look: 0.4, headTilt: 14,
+      hands: [[TIPS[0][0] - 452 + grip, TIPS[0][1] - SURF], [TIPS[0][0] - 452 - 6, TIPS[0][1] - SURF + 28]] })
+    : act === "cpr"
+      ? fig("ski1", abs, { x: 1470, y: SURF, mode: "kneel", facing: -1, lean: 30, brow: 7, browArch: 0.6, mouth: -0.4, look: 0.6, headTilt: 20,
+        hands: (() => { const c = Math.max(0, Math.sin(T * Math.PI * 2 * 1.8)) * 14; return [[96, -40 + c], [100, -44 + c]] as [number, number][]; })() })
+      : act === "out"
+        ? fig("ski1", abs, { x: 1500, y: SURF, mode: "kneel", facing: -1, lean: 16, brow: 8, browArch: 0.5, mouth: -0.4, look: 0.5, headTilt: 16, hands: [[70, -60], [90, -50]] })
+        : fig("ski1", abs, { x: act === "wide" || act === "friends" || act === "anna" ? 760 : 820, y: SURF, curve: 0.25, hipShift: -6, lean: act === "fall" ? 12 : 4,
+          brow: act === "fall" ? 6 : 0, browArch: act === "fall" ? 1.5 : 1, mouthOpen: act === "fall" ? 0.6 : 0, mouth: 0.4, facing: act === "fall" ? -1 : 1, hands: [[-40, -150], [60, -150]] });
+  const ski2: Partial<Pose> = holding
+    ? fig("ski2", abs, { x: 668, y: SURF, mode: "kneel", facing: -1, lean: 18, brow: act === "hold" ? 9 : 6, browArch: 0.5, mouth: -0.5, look: 0.4, headTilt: 14,
+      hands: [[668 - TIPS[1][0] - grip, TIPS[1][1] - SURF], [668 - TIPS[1][0] + 6, TIPS[1][1] - SURF + 30]] })
+    : act === "cpr" || act === "out"
+      ? fig("ski2", abs, { x: 1190, y: SURF, mode: "kneel", lean: 10, brow: 9, browArch: 0.5, mouth: -0.5, look: 0.5, headTilt: 10, hands: [[50, -90], [70, -80]] })
+      : fig("ski2", abs, { x: act === "wide" || act === "friends" || act === "anna" ? 960 : 1010, y: SURF, curve: 0.2, hipShift: 6, lean: 2, brow: act === "fall" ? 6 : 0, browArch: act === "fall" ? 1.5 : 1,
+        mouthOpen: act === "fall" ? 0.5 : 0, mouth: 0.3, facing: act === "fall" ? -1 : 1, hands: [[-30, -150], [50, -150]] });
+  // ---- rescuers
+  const walk = act === "rescue" ? ease(t, 0, 1.1, 1, 0) : 0;
+  const res1: Partial<Pose> = act === "saw" || act === "fail"
+    ? fig("rescuer", abs, { x: 1010, y: SURF, mode: "kneel", facing: -1, lean: 24, brow: act === "fail" ? 9 : 5, browArch: act === "fail" ? 0.4 : 0.8, mouth: -0.5, look: 0.5, headTilt: 18,
+      hands: (() => { const s = act === "saw" ? Math.sin(T * 14) * 26 : Math.sin(T * 30) * 3; return [[100 + s, -16], [80 + s, -24]] as [number, number][]; })() })
+    : act === "hole"
+      ? fig("rescuer", abs, { x: 1180, y: SURF, lean: 14 + Math.max(0, Math.sin(T * 10)) * 10, curve: 0.5, brow: 7, browArch: 0.5, mouth: -0.4, look: 0.6, headTilt: 16, hands: [[70, -120], [96, -70]] })
+      : act === "pull"
+        ? fig("rescuer", abs, { x: 1200, y: SURF, mode: "kneel", lean: 20, brow: 8, browArch: 0.5, mouthOpen: 0.4, look: 0.6, headTilt: 20, hands: [[110, -20], [120, -30]] })
+        : fig("rescuer", abs, { x: act === "rescue" ? 1250 + walk * 340 : 1640, y: SURF, stride: act === "rescue" && walk > 0.02 ? 34 : 0, phase: T * 9, armSwing: act === "rescue" && walk > 0.02 ? 22 : 0,
+          facing: -1, curve: 0.3, brow: 6, browArch: 0.6, mouth: -0.3, lean: act === "rescue" ? 6 : 0 });
+  const res2: Partial<Pose> = act === "pull"
+    ? fig("rescuer", abs + 70, { x: 1450, y: SURF, mode: "kneel", facing: -1, lean: 22, brow: 8, browArch: 0.5, mouth: -0.5, look: 0.6, headTilt: 20, hands: [[100, -22], [116, -30]] })
+    : fig("rescuer", abs + 70, { x: act === "rescue" ? 1450 + walk * 200 : act === "cpr" || act === "out" ? 1640 : act === "saw" || act === "fail" ? 1150 : 1440, y: SURF, stride: act === "rescue" && walk > 0.02 ? 34 : 0, phase: T * 9 + 1.5,
+      armSwing: act === "rescue" && walk > 0.02 ? 22 : 0, facing: -1, curve: 0.3, hipShift: -6, brow: 6, browArch: 0.6, mouth: -0.3 });
+  const pipFace: Pt = pip ? worldPoint(pip, skeleton(pip).head) : [LIE[0] + 118, LIE[1] - 34];
+  const sawX = act === "saw" ? Math.sin(T * 14) * 26 : Math.sin(T * 30) * 3;
+  const chunks = act === "hole" ? new Array(7).fill(0).map((_, i) => {
+    const u = interpolate(t, [0.2 + i * 0.08, 0.9 + i * 0.08], [0, 1], clamp);
+    return { x: CUT + (rand(i + 40) - 0.5) * 120 + u * (rand(i) - 0.5) * 200, y: SURF - Math.sin(u * Math.PI) * 120 * rand(i + 9), o: u > 0 && u < 1 ? 1 : 0, r: 8 + rand(i + 3) * 10 };
+  }) : [];
+  const flow = (k: number) => ((T * 60 + k * 330) % 2600) - 500;
+  const holeW = 120;
+  const cutW = 150 * cut;
+  return (
+    <>
+      <Fixed><Sky2 day={DAY} t={T} /></Fixed>
+      <W depth={0.35}><Mountains base={160} /></W>
+      <W>
+        {/* far snowfield and the cliff with the waterfall, upstream (left) */}
+        <path d={path([[-900, SURF - 80], [2800, SURF - 80], [2800, SURF + 40], [-900, SURF + 40]])} fill="#8E9BBB" />
+        {[[1500, SURF - 80, 0.7], [1720, SURF - 80, 0.55], [1880, SURF - 80, 0.8], [240, SURF - 80, 0.6]].map(([x, y, s], i) => <Spruce key={i} x={x} y={y} s={s} o={0.6} />)}
+        {/* water body (cross-section) */}
+        <defs>
+          <linearGradient id="uti_w" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2F5580" />
+            <stop offset="35%" stopColor="#223F63" />
+            <stop offset="100%" stopColor="#16253F" />
+          </linearGradient>
+        </defs>
+        <rect x={-900} y={ICE1 - 10} width={3700} height={2000} fill="url(#uti_w)" />
+        {/* current streaks drifting downstream */}
+        {new Array(12).fill(0).map((_, i) => (
+          <line key={i} x1={flow(i)} y1={470 + rand(i + 5) * 220} x2={flow(i) + 80 + rand(i) * 60} y2={470 + rand(i + 5) * 220} stroke="rgba(190,220,255,0.16)" strokeWidth={3} strokeLinecap="round" />
+        ))}
+        {/* the air pocket under the ice at your face */}
+        <path d={`M ${LIE[0] + 30} ${ICE1} Q ${LIE[0] + 118} ${ICE1 - 64} ${LIE[0] + 210} ${ICE1} Q ${LIE[0] + 118} ${ICE1 + 24} ${LIE[0] + 30} ${ICE1} Z`} fill="#6A7FA6" opacity={0.85} />
+        <path d={`M ${LIE[0] + 40} ${ICE1 + 6} Q ${LIE[0] + 118} ${ICE1 + 18 + Math.sin(T * 3) * 2} ${LIE[0] + 200} ${ICE1 + 6}`} stroke="rgba(210,230,255,0.7)" strokeWidth={3} fill="none" />
+        {/* stream bed and rocks */}
+        <path d={path([[-900, 760], [200, 720], [420, 700], [640, 620], [700, ROCK], [1080, ROCK + 4], [1160, 660], [1500, 700], [2000, 730], [2800, 760], [2800, 1900], [-900, 1900]])} fill="#2B3456" />
+        <path d={path([[640, 620], [700, ROCK], [1080, ROCK + 4], [1160, 660]], false)} stroke="rgba(255,255,255,0.2)" strokeWidth={3} fill="none" />
+        {[[260, 712, 1.2], [1260, 660, 0.9], [1620, 704, 1.4], [-60, 742, 1.6], [1900, 725, 1.1]].map(([x, y, s], i) => (
+          <g key={i}>
+            <path d={`M ${x - 60 * s} ${y + 8} Q ${x - 50 * s} ${y - 40 * s} ${x} ${y - 46 * s} Q ${x + 56 * s} ${y - 40 * s} ${x + 64 * s} ${y + 8} Z`} fill="#344068" stroke="rgba(255,255,255,0.14)" strokeWidth={2} />
+          </g>
+        ))}
+        {new Array(16).fill(0).map((_, i) => <circle key={i} cx={-200 + rand(i + 70) * 2600} cy={780 + rand(i + 80) * 500} r={4 + rand(i) * 8} fill="#27304E" />)}
+        {/* you, under the ice */}
+        {pip && under && <Pool x={pipFace[0]} y={pipFace[1]} rx={340} ry={220} color="215,230,255" o={0.22} />}
+        {showPlanks && <SkiPlanks a={FEET} b={TIPS[0]} />}
+        {pip && under && <Figure pose={pip} />}
+        {pip && under && !still && act !== "through" && <Bubbles x={pipFace[0] + 10} y={pipFace[1] + 10} t={T} n={6} spread={30} rise={60} seed={4} o={0.8} />}
+        {act === "through" && <Bubbles x={640} y={560} t={T} n={18} spread={140} rise={180} seed={8} />}
+        {/* the ice sheet (gaps at the holes) */}
+        {(() => {
+          const segs: [number, number][] = [[-900, HOLE - holeW / 2], [HOLE + holeW / 2, CUT - cutW / 2], [CUT + cutW / 2, 2800]];
+          return segs.filter(([a, b]) => b > a + 1).map(([a, b], i) => (
+            <g key={i}>
+              <rect x={a} y={ICE0} width={b - a} height={ICE1 - ICE0} fill={PAL.iceMid} opacity={0.92} />
+              <rect x={a} y={ICE1 - 14} width={b - a} height={14} fill={PAL.iceDark} opacity={0.9} />
+              <line x1={a} y1={ICE1} x2={b} y2={ICE1} stroke={PAL.iceEdge} strokeWidth={3} />
+              <rect x={a} y={SURF} width={b - a} height={ICE0 - SURF + 2} fill={PAL.snow} />
+              <line x1={a} y1={SURF} x2={b} y2={SURF} stroke={PAL.snowEdge} strokeWidth={2} />
+              {[0.3, 0.7].map((k) => <line key={k} x1={a + (b - a) * k - 30} y1={ICE0 + 18} x2={a + (b - a) * k + 40} y2={ICE1 - 18} stroke="rgba(255,255,255,0.12)" strokeWidth={2} />)}
+            </g>
+          ));
+        })()}
+        {/* the air pocket: a dome melted into the underside of the ice, right at your face */}
+        {(under || act === "skis" || act === "hold") && <g>
+        <path d={`M ${LIE[0] + 40} ${ICE1} Q ${LIE[0] + 118} ${ICE1 - 54} ${LIE[0] + 200} ${ICE1} Z`} fill="#7F95BC" />
+        <path d={`M ${LIE[0] + 40} ${ICE1} Q ${LIE[0] + 118} ${ICE1 - 54} ${LIE[0] + 200} ${ICE1}`} stroke={PAL.iceEdge} strokeWidth={3} fill="none" />
+        <path d={`M ${LIE[0] + 52} ${ICE1 - 2} Q ${LIE[0] + 118} ${ICE1 + 4 + Math.sin(T * 3) * 2} ${LIE[0] + 188} ${ICE1 - 2}`} stroke="rgba(210,230,255,0.8)" strokeWidth={3} fill="none" />
+        </g>}
+        {/* dark water in the holes */}
+        <rect x={HOLE - holeW / 2} y={SURF + 8} width={holeW} height={ICE1 - SURF - 6} fill="#1E3658" />
+        {cutW > 2 && <rect x={CUT - cutW / 2} y={SURF + 8} width={cutW} height={ICE1 - SURF - 6} fill="#1E3658" />}
+        {/* the cliff and frozen waterfall upstream */}
+        <path d={path([[-900, 40], [180, 40], [230, 120], [250, SURF + 10], [-900, SURF + 10]])} fill="#2F3858" />
+        <path d={path([[-900, 40], [180, 40]], false)} stroke={PAL.snow} strokeWidth={14} strokeLinecap="round" />
+        <path d={`M 186 46 L 236 120 L 256 ${SURF}`} stroke="rgba(255,255,255,0.22)" strokeWidth={3} fill="none" />
+        {[0, 1, 2, 3].map((k) => (
+          <path key={k} d={`M ${196 + k * 16} 50 Q ${226 + k * 18} 200 ${254 + k * 20} ${SURF + 4}`} stroke={k % 2 ? "#A9BCD9" : "#C9D6EA"} strokeWidth={10} fill="none" opacity={0.75}
+            strokeDasharray="40 22" strokeDashoffset={-T * 260 - k * 30} strokeLinecap="round" />
+        ))}
+        <ellipse cx={300} cy={SURF + 2} rx={70} ry={10} fill="rgba(220,236,255,0.4)" />
+        {/* props on the snow (low contrast) */}
+        <Rock2 x={1590} y={SURF} s={0.8} seed={4} />
+        <Block2 x={1780} y={SURF} s={0.7} seed={7} />
+        <Rock2 x={360} y={SURF} s={0.5} seed={9} />
+        {/* skis + friends above */}
+        {showPlanks && <SkiPlanks a={[HOLE - 20, SURF + 30]} b={TIPS[0]} />}
+        {act !== "skis" && act !== "hold" && act !== "underSkis" && !under && pip && <Pool x={pipFace[0]} y={pipFace[1] + 80} rx={380} ry={240} color="215,230,255" o={0.16} />}
+        {!["out", "cpr"].includes(act) && !holding && <>
+          <Skis x={ski1.x!} y={SURF - 2} />
+          <Skis x={ski2.x!} y={SURF - 2} />
+        </>}
+        <Figure pose={ski1} />
+        <Figure pose={ski2} />
+        {!holding && !["out", "cpr"].includes(act) && <>
+          <Pole from={worldPoint(ski1, skeleton(ski1).arms[1].hand)} to={[ski1.x! + 60 * (ski1.facing ?? 1), SURF]} />
+          <Pole from={worldPoint(ski2, skeleton(ski2).arms[1].hand)} to={[ski2.x! + 50 * (ski2.facing ?? 1), SURF]} />
+        </>}
+        {rescuers && <>
+          <Figure pose={res1} />
+          <Figure pose={res2} />
+        </>}
+        {(act === "saw" || act === "fail") && (
+          <g transform={`translate(${880 + sawX} ${SURF - 18}) rotate(-6)`}>
+            <path d="M -110 0 L 60 0 L 60 18 L -110 18 Z" fill="#A9B4CB" stroke="rgba(255,255,255,0.5)" strokeWidth={2} />
+            {new Array(12).fill(0).map((_, i) => <path key={i} d={`M ${-108 + i * 14} 18 l 7 9 l 7 -9`} fill="#A9B4CB" />)}
+            <rect x={56} y={-14} width={50} height={34} rx={10} fill="#D99A2B" />
+          </g>
+        )}
+        {act === "hole" && (
+          <g transform={`translate(${res1.x! + 96} ${SURF - 70 + Math.max(0, Math.sin(T * 10)) * 30}) rotate(28)`}>
+            <line x1={0} y1={-90} x2={0} y2={40} stroke="#8A6A4A" strokeWidth={9} strokeLinecap="round" />
+            <path d="M -20 40 L 20 40 L 0 90 Z" fill="#A9B4CB" stroke="rgba(255,255,255,0.5)" strokeWidth={2} />
+          </g>
+        )}
+        {chunks.map((c, i) => <rect key={i} x={c.x} y={c.y} width={c.r * 2} height={c.r * 1.4} fill={PAL.iceLit} opacity={c.o} transform={`rotate(${i * 30} ${c.x} ${c.y})`} />)}
+        {pip && !under && <Figure pose={pip} />}
+        {act === "fall" && pip && <Skis x={pip.x!} y={pip.y! - 2} rot={pip.rotate} />}
+        {skisLocal && pip && act !== "fall" && act !== "through" && <Skis x={pip.x!} y={SURF - 2} rot={skiRot} />}
+        {skisLocal && pip && <Pole from={worldPoint(pip, skeleton(pip).arms[1].hand)} to={[pip.x! + 64, SURF]} />}
+        {act === "fall" && <Bubbles x={HOLE} y={SURF} t={T} n={8} spread={100} rise={80} seed={2} o={ease(t, 0.5, 0.7, 0, 1)} />}
+        {void skiTip}
+      </W>
+      {["wide", "anna", "friends", "rescue", "out", "cpr"].includes(act) && <Fixed><AbsoluteFill><svg width={2520} height={2080}><g transform="translate(300 500)"><Snow2 t={T} count={30} wind={0.5} day={DAY} /></g></svg></AbsoluteFill></Fixed>}
+    </>
+  );
+};
+
+// ================================================================ THE HELICOPTER (in flight over the mountains)
+const Heli: React.FC<SetProps> = ({ act, t, abs }) => {
+  const T = abs / 60;
+  const bob = Math.sin(T * 2.2) * 6;
+  const pip = fig("pip", abs, { x: 0, y: 0, mode: "lie", scale: 0.62, headTilt: -10, eyeOpen: 0.08, hands: [[40, -11], [100, -11]] });
+  const c = Math.max(0, Math.sin(T * Math.PI * 2 * 1.8)) * 12;
+  const crew = fig("rescuer", abs, { x: 110, y: 0, mode: "kneel", facing: -1, scale: 0.62, lean: 30, brow: 8, browArch: 0.5, mouth: -0.4, look: 0.5, headTilt: 20, hands: [[90, -40 + c], [94, -44 + c]] });
+  if (act === "monitor") {
+    return (
+      <>
+        <Fixed><AbsoluteFill style={{ background: "#232B45" }} /></Fixed>
+        <W>
+          <rect x={-800} y={-800} width={3600} height={2600} fill="#2A3352" />
+          {new Array(10).fill(0).map((_, i) => <line key={i} x1={-800} y1={-400 + i * 220} x2={2800} y2={-400 + i * 220} stroke="rgba(255,255,255,0.05)" strokeWidth={3} />)}
+          <Pool x={960} y={500} rx={800} ry={420} color="108,240,160" o={0.16} />
+          <Monitor x={520} y={240} w={880} h={470} t={t} abs={abs} temp={false} />
+          {/* the crew's hands keep pumping at the edge of the frame */}
+          <g transform={`translate(1480 ${880 + c * 2})`}>
+            <ellipse cx={0} cy={0} rx={60} ry={30} fill="#F2F3F7" style={{ filter: "drop-shadow(0 0 14px rgba(220,230,255,0.6))" }} />
+          </g>
+        </W>
+      </>
+    );
+  }
+  return (
+    <>
+      <Fixed><Sky2 day={DAY} t={T} /></Fixed>
+      <W depth={0.3}><Mountains base={760} scroll={T * 120} /></W>
+      <W depth={0.6}>
+        <g transform={`translate(${-((T * 420) % 1400)} 0)`}>
+          {[0, 1400].map((o) => (
+            <path key={o} d={path([[-200 + o, 1100], [100 + o, 860], [380 + o, 940], [640 + o, 820], [980 + o, 960], [1300 + o, 880], [1600 + o, 1100]])} fill="#2E3A5E" />
+          ))}
+        </g>
+      </W>
+      <W>
+        <g transform={`translate(960 ${470 + bob}) rotate(-3)`}>
+          {/* rotor */}
+          <line x1={0} y1={-170} x2={0} y2={-140} stroke="#3A4566" strokeWidth={16} />
+          <ellipse cx={0} cy={-172} rx={520} ry={10} fill="rgba(200,210,235,0.35)" />
+          <line x1={-520 * Math.cos(T * 40)} y1={-172} x2={520 * Math.cos(T * 40)} y2={-172} stroke="rgba(230,235,250,0.5)" strokeWidth={8} />
+          {/* tail boom and tail rotor */}
+          <path d="M 200 -60 L 640 -100 L 660 -70 L 230 10 Z" fill="#C9A646" stroke="rgba(255,255,255,0.25)" strokeWidth={3} />
+          <path d="M 620 -100 L 680 -190 L 710 -180 L 670 -80 Z" fill="#B8963C" />
+          <circle cx={690} cy={-120} r={46} fill="rgba(200,210,235,0.25)" />
+          {/* fuselage */}
+          <path d="M -360 40 Q -380 -60 -280 -120 L 180 -140 Q 280 -130 300 -40 L 300 60 Q 280 110 180 110 L -260 110 Q -340 100 -360 40 Z" fill="#D2B04E" stroke="rgba(255,255,255,0.35)" strokeWidth={4} />
+          <path d="M -360 40 Q -372 -10 -330 -70 L -250 -70 L -250 30 Z" fill="#5E7AA6" stroke="rgba(255,255,255,0.4)" strokeWidth={3} />
+          <path d="M -260 104 L 180 104" stroke="#9C8236" strokeWidth={8} />
+          <line x1={-220} y1={140} x2={160} y2={140} stroke="#3A4566" strokeWidth={8} strokeLinecap="round" />
+          {[-160, 100].map((x) => <line key={x} x1={x} y1={110} x2={x - 10} y2={140} stroke="#3A4566" strokeWidth={6} />)}
+          {/* open side door: you on the stretcher, CPR all the way */}
+          <rect x={-200} y={-100} width={360} height={180} rx={14} fill="#1E2740" />
+          <ellipse cx={-20} cy={0} rx={220} ry={110} fill="rgba(255,217,160,0.18)" />
+          <rect x={-170} y={36} width={300} height={16} rx={6} fill="#8693B0" />
+          <g transform="translate(-60 36)">
+            <Figure pose={pip} />
+            <Figure pose={crew} />
+          </g>
+          <circle cx={240} cy={-50} r={14} fill="#FFF3D9" />
+        </g>
+      </W>
+      <Fixed><AbsoluteFill><svg width={2520} height={2080}><g transform="translate(300 500)"><Snow2 t={T * 3} count={20} wind={2.5} day={DAY} /></g></svg></AbsoluteFill></Fixed>
+    </>
+  );
+};
+
+// ================================================================ THE HOSPITAL (operating room: the bypass machine, the screen)
+const FLOOR = 840;
+const TABLE: Pt = [880, 640];
+const Hospital: React.FC<SetProps> = ({ act, t, abs }) => {
+  const T = abs / 60;
+  const beat = act === "beat" ? 0.18 : 0;
+  const watching = act === "watch" || act === "beat";
+  const relief = act === "beat" ? snap(t, 0.3, 0, 1, 0.2) : 0;
+  const pip = fig("pip", abs, { x: TABLE[0] - 20, y: TABLE[1], mode: "lie", headTilt: -26, eyeOpen: 0.08, brow: 2, hands: [[40, -11], [100, -11]] });
+  const look = watching ? -0.9 : 0.4;
+  const doc1 = fig("doc", abs, { x: 760, y: FLOOR, facing: -1, curve: 0.3, hipShift: 6, lean: watching ? -2 : 6, brow: watching ? 8 - relief * 10 : 5, browArch: watching ? 0.6 + relief : 0.8,
+    mouth: relief > 0 ? 0.6 : -0.3, mouthOpen: relief * 0.4, look, headTilt: watching ? -14 : 6, hands: [[30, -170], [50, -160]] });
+  const doc2 = fig("doc", abs + 50, { x: 1180, y: FLOOR, facing: -1, curve: 0.3, hipShift: -6, lean: watching ? 0 : 4, brow: watching ? 8 - relief * 10 : 4, browArch: watching ? 0.5 + relief : 0.8,
+    mouth: relief > 0 ? 0.5 : -0.3, mouthOpen: relief * 0.5, look, headTilt: watching ? -18 : 4, hands: relief > 0 ? [[40, -260 * relief - 120 * (1 - relief)], [70, -150]] : [[36, -150], [60, -160]] });
+  const flowDash = -T * 120;
+  const face = worldPoint(pip, skeleton(pip).head);
+  return (
+    <>
+      <Fixed><AbsoluteFill style={{ background: "#26304D" }} /></Fixed>
+      <W>
+        {/* tiled wall, floor */}
+        <rect x={-900} y={-900} width={3800} height={FLOOR + 900} fill="#2E3A5C" />
+        {new Array(30).fill(0).map((_, i) => <line key={`v${i}`} x1={-900 + i * 130} y1={-900} x2={-900 + i * 130} y2={FLOOR} stroke="rgba(255,255,255,0.05)" strokeWidth={2} />)}
+        {new Array(14).fill(0).map((_, i) => <line key={`h${i}`} x1={-900} y1={-900 + i * 130} x2={2900} y2={-900 + i * 130} stroke="rgba(255,255,255,0.05)" strokeWidth={2} />)}
+        <rect x={-900} y={FLOOR} width={3800} height={1200} fill="#232B45" />
+        <line x1={-900} y1={FLOOR} x2={2900} y2={FLOOR} stroke="rgba(255,255,255,0.22)" strokeWidth={3} />
+        {/* cabinets and shelves (quiet) */}
+        <rect x={1560} y={460} width={300} height={380} fill="#34416A" stroke="rgba(255,255,255,0.18)" strokeWidth={3} />
+        <line x1={1710} y1={460} x2={1710} y2={840} stroke="rgba(255,255,255,0.14)" strokeWidth={3} />
+        <rect x={-300} y={500} width={420} height={340} fill="#34416A" stroke="rgba(255,255,255,0.18)" strokeWidth={3} />
+        {[[-240, 470], [-160, 476], [40, 472]].map(([x, y], i) => <rect key={i} x={x} y={y} width={50} height={30} rx={6} fill="#4A5A82" />)}
+        {/* the surgical lamp: the one warm light */}
+        <line x1={TABLE[0] + 100} y1={-600} x2={TABLE[0] + 100} y2={120} stroke="#4A5A82" strokeWidth={12} />
+        <ellipse cx={TABLE[0] + 100} cy={150} rx={150} ry={42} fill="#8693B0" stroke="rgba(255,255,255,0.3)" strokeWidth={3} />
+        <ellipse cx={TABLE[0] + 100} cy={168} rx={110} ry={16} fill="#FFF0D2" />
+        <Pool x={face[0]} y={TABLE[1]} rx={520} ry={280} color="255,217,160" o={act === "slow" ? 0.3 + ease(t, 0, 1, 0, 0.25) : 0.32} />
+        {/* the screen on its arm, upper left */}
+        <line x1={540} y1={-600} x2={540} y2={200} stroke="#4A5A82" strokeWidth={12} />
+        <Monitor x={300} y={210} w={480} h={270} t={t} abs={abs} beat={beat} big={act === "temp"} />
+        {/* the operating table */}
+        <rect x={TABLE[0] - 200} y={TABLE[1]} width={400} height={30} rx={8} fill="#A9B4CB" stroke="rgba(255,255,255,0.4)" strokeWidth={3} />
+        <rect x={TABLE[0] - 20} y={TABLE[1] + 30} width={40} height={FLOOR - TABLE[1] - 50} fill="#6B7898" />
+        <rect x={TABLE[0] - 120} y={FLOOR - 24} width={240} height={24} rx={8} fill="#6B7898" />
+        {/* the bypass machine: blood goes out, through the pumps and the warmer, and back in */}
+        <rect x={1290} y={560} width={250} height={FLOOR - 560} rx={14} fill="#55658E" stroke="rgba(255,255,255,0.3)" strokeWidth={3} />
+        {[[1350, 630], [1480, 630]].map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={42} fill="#3A4566" stroke="rgba(255,255,255,0.35)" strokeWidth={3} />
+            <line x1={x} y1={y} x2={x + 34 * Math.cos(T * 4 + i)} y2={y + 34 * Math.sin(T * 4 + i)} stroke="#C9D3E6" strokeWidth={7} strokeLinecap="round" />
+          </g>
+        ))}
+        <rect x={1320} y={710} width={190} height={60} rx={10} fill="#3A4566" />
+        <text x={1415} y={750} textAnchor="middle" fontFamily="JetBrains Mono" fontWeight={700} fontSize={30} fill="#FFB23F">{tempAt(abs).toFixed(1)}°</text>
+        <path d={`M 1300 640 C 1200 640 1180 ${TABLE[1] - 40} ${TABLE[0] + 40} ${TABLE[1] - 20}`} stroke="#B3263A" strokeWidth={12} fill="none" strokeLinecap="round" />
+        <path d={`M 1300 680 C 1180 700 1140 ${TABLE[1] - 10} ${TABLE[0] - 40} ${TABLE[1] - 10}`} stroke="#D93A48" strokeWidth={12} fill="none" strokeLinecap="round" />
+        <path d={`M 1300 640 C 1200 640 1180 ${TABLE[1] - 40} ${TABLE[0] + 40} ${TABLE[1] - 20}`} stroke="rgba(255,180,180,0.6)" strokeWidth={4} fill="none" strokeDasharray="10 30" strokeDashoffset={flowDash} />
+        <path d={`M 1300 680 C 1180 700 1140 ${TABLE[1] - 10} ${TABLE[0] - 40} ${TABLE[1] - 10}`} stroke="rgba(255,190,190,0.6)" strokeWidth={4} fill="none" strokeDasharray="10 30" strokeDashoffset={-flowDash} />
+        <Figure pose={pip} />
+        <rect x={TABLE[0] - 160} y={TABLE[1] - 26} width={200} height={26} rx={10} fill="#5E7AA6" opacity={0.9} />
+        <Figure pose={doc1} />
+        <Figure pose={doc2} />
+      </W>
+    </>
+  );
+};
+
+// ================================================================ THE WARD (ten days later) and THE CORRIDOR (five months later)
+const Ward: React.FC<SetProps> = ({ act, t, abs }) => {
+  const open = act === "wake" ? ease(t, 0.5, 1.1, 0.08, 1) : 1;
+  const pip = fig("pip", abs, { x: 900, y: 600, mode: "lie", rotate: -14, headTilt: -10 + open * 10, eyeOpen: open, brow: 2 - open * 2, browArch: 1 + open * 0.6, mouth: open * 0.3, look: open * 0.4,
+    hands: [[40, -11], [100, -11]] });
+  return (
+    <>
+      <Fixed><AbsoluteFill style={{ background: "#2B3352" }} /></Fixed>
+      <W>
+        <rect x={-900} y={-900} width={3800} height={1740} fill="#323E62" />
+        <rect x={-900} y={FLOOR} width={3800} height={1200} fill="#232B45" />
+        <line x1={-900} y1={FLOOR} x2={2900} y2={FLOOR} stroke="rgba(255,255,255,0.22)" strokeWidth={3} />
+        {/* window: pale cold daylight, snowy hills */}
+        <rect x={1260} y={140} width={420} height={360} fill="#AEBBD3" stroke="#8693B0" strokeWidth={12} />
+        <path d="M 1260 420 Q 1380 340 1480 390 Q 1580 330 1680 380 L 1680 500 L 1260 500 Z" fill="#C9D3E6" />
+        <line x1={1470} y1={140} x2={1470} y2={500} stroke="#8693B0" strokeWidth={8} />
+        <Pool x={1300} y={560} rx={700} ry={360} color="215,230,255" o={0.22} />
+        {/* bed */}
+        <rect x={640} y={600} width={560} height={40} rx={12} fill="#C9D3E6" />
+        <rect x={640} y={640} width={560} height={30} fill="#6B7898" />
+        {[660, 1170].map((x) => <rect key={x} x={x} y={670} width={14} height={FLOOR - 670} fill="#6B7898" />)}
+        <path d="M 1040 560 L 1180 520 L 1200 600 L 1060 600 Z" fill="#E3E8F3" />
+        <Figure pose={pip} />
+        <path d="M 640 600 Q 760 560 900 590 L 1010 600 L 640 610 Z" fill="#7F93BF" />
+        <Monitor x={300} y={300} w={300} h={170} t={t + 10} abs={abs} beat={0.01} temp={false} />
+        <line x1={450} y1={470} x2={450} y2={FLOOR} stroke="#4A5A82" strokeWidth={10} />
+        <rect x={1300} y={720} width={150} height={120} fill="#34416A" stroke="rgba(255,255,255,0.18)" strokeWidth={3} />
+        {/* a small vase of flowers on the cabinet */}
+        <rect x={1356} y={680} width={34} height={42} rx={8} fill="#5E7AA6" />
+        {[-14, 0, 16].map((d, i) => <g key={i}><line x1={1373} y1={684} x2={1373 + d} y2={640} stroke="#6E8C6A" strokeWidth={4} /><circle cx={1373 + d} cy={636} r={10} fill={["#E5533D", "#FFB23F", "#E5533D"][i]} opacity={0.85} /></g>)}
+      </W>
+    </>
+  );
+};
+const Corridor: React.FC<SetProps> = ({ act, t, abs }) => {
+  const walk = act === "back" ? ease(t, 0, 1.6, 0, 1) : 1;
+  const moving = act === "back" && walk < 0.98;
+  const pip = fig("pip", abs, { x: 640 + walk * 300, y: FLOOR, stride: moving ? 30 : 0, phase: abs / 6, armSwing: moving ? 16 : 0, curve: 0.3, hipShift: 8, lean: moving ? 4 : 0,
+    brow: 0, browArch: 1.3, mouth: act === "doctor" ? 0.9 : 0.6, look: act === "doctor" ? 0.6 : 0.2, headTilt: act === "doctor" ? 6 : 0, hands: moving ? undefined : [[-36, -150], [40, -168]] });
+  const sk = skeleton(pip);
+  const nk = worldPoint(pip, sk.neck);
+  const T = abs / 60;
+  const far = fig("doc", abs, { x: 1500 - T * 20 % 200, y: FLOOR - 120, scale: 0.6, facing: -1, stride: 24, phase: abs / 7, armSwing: 12 });
+  return (
+    <>
+      <Fixed><AbsoluteFill style={{ background: "#2B3352" }} /></Fixed>
+      <W>
+        <rect x={-900} y={-900} width={3800} height={1740} fill="#34416A" />
+        {/* receding corridor: ceiling lights, doors */}
+        <path d={path([[-900, FLOOR], [2900, FLOOR], [1300, 560], [700, 560]])} fill="#2A3352" />
+        <path d={path([[-900, -100], [2900, -100], [1300, 300], [700, 300]])} fill="#2E3A5C" />
+        <rect x={700} y={300} width={600} height={260} fill="#3B4A72" />
+        {[0, 1, 2, 3].map((k) => {
+          const u = k / 4;
+          const y = -60 + u * 340, w = 300 * (1 - u * 0.75);
+          return <rect key={k} x={1000 - w / 2} y={y} width={w} height={14 * (1 - u * 0.6)} rx={6} fill="#E9EFF8" opacity={0.7} />;
+        })}
+        {[[180, 260, 300, 560], [1580, 260, 300, 560], [560, 350, 90, 260], [1350, 350, 90, 260]].map(([x, y, w, h], i) => (
+          <rect key={i} x={x} y={y} width={w} height={h} fill="#425283" stroke="rgba(255,255,255,0.18)" strokeWidth={3} />
+        ))}
+        <Pool x={pip.x!} y={FLOOR - 160} rx={420} ry={300} color="255,217,160" o={0.28} />
+        <Figure pose={far} />
+        <Figure pose={pip} />
+        {/* the doctor's stethoscope + ID badge */}
+        <path d={`M ${nk[0] - 18} ${nk[1] + 4} Q ${nk[0] - 22} ${nk[1] + 60} ${nk[0] + 4} ${nk[1] + 74} Q ${nk[0] + 26} ${nk[1] + 60} ${nk[0] + 18} ${nk[1] + 4}`} stroke="#4A5A82" strokeWidth={6} fill="none" />
+        <circle cx={nk[0] + 4} cy={nk[1] + 80} r={10} fill="#A9B4CB" stroke="#4A5A82" strokeWidth={4} />
+        <rect x={nk[0] + 22} y={nk[1] + 30} width={26} height={34} rx={4} fill="#5E7AA6" stroke="rgba(255,255,255,0.6)" strokeWidth={2} />
+        {void t}
+      </W>
+    </>
+  );
+};
+
+export const SETS: Record<SetId, React.FC<SetProps>> = { stream: Stream, heli: Heli, hospital: Hospital, ward: Ward, corridor: Corridor };

@@ -10,5 +10,11 @@
   "out": "mailbox",
   "short": true,
   "tail": 1.5
+ },
+ "undertheice": {
+  "comp": "UnderTheIce",
+  "out": "undertheice",
+  "short": true,
+  "tail": 0.8
  }
 }

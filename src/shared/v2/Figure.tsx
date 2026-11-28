@@ -11,7 +11,7 @@ export const BODY_BACK = "#CFCFD8";
 const INK = "#383646";
 export const ROPE_RED = "#E8574A";
 
-export type Accessory = "beanie" | "hood" | "helmet" | "cap" | "headset" | "glasses" | "tie" | "none";
+export type Accessory = "beanie" | "hood" | "helmet" | "cap" | "headset" | "glasses" | "tie" | "goggles" | "none";
 export const CAST = {
   pip: { accessory: "beanie" as Accessory, color: "#3FC1B4", light: "#8FEBDF" },
   simon: { accessory: "hood" as Accessory, color: "#9C82F0", light: "#D7CBFF" },
@@ -20,6 +20,11 @@ export const CAST = {
   fred: { accessory: "headset" as Accessory, color: "#E8873A", light: "#FFC48F" },
   eng: { accessory: "glasses" as Accessory, color: "#7F93BF", light: "#C9D6F2" },
   eng2: { accessory: "tie" as Accessory, color: "#B23A48", light: "#E57A86" },
+  // UNDER THE ICE: two ski friends (goggles pushed up on the forehead), the rescuers (cap), the doctors (glasses)
+  ski1: { accessory: "goggles" as Accessory, color: "#E5533D", light: "#FFA08C" },
+  ski2: { accessory: "goggles" as Accessory, color: "#8BD45A", light: "#C8F2A6" },
+  rescuer: { accessory: "cap" as Accessory, color: "#D99A2B", light: "#FFD27A" },
+  doc: { accessory: "glasses" as Accessory, color: "#7FB0E8", light: "#C9E0FF" },
 };
 
 export type Pose = {
@@ -329,6 +334,14 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
               <circle cx={hx - HEAD_R + 6} cy={hy + 4} r={13} fill={cast.color} stroke={cast.light} strokeWidth={3} />
               <path d={`M ${hx - HEAD_R + 12} ${hy + 14} Q ${hx} ${hy + HEAD_R + 4} ${hx + fx + 12} ${hy + 0.3 * D}`} stroke={cast.light} strokeWidth={4} fill="none" strokeLinecap="round" />
               <circle cx={hx + fx + 12} cy={hy + 0.3 * D} r={5} fill={cast.color} />
+            </g>
+          )}
+          {cast.accessory === "goggles" && (
+            <g>
+              {/* ski goggles pushed up onto the forehead: a strap round the head + one wide tinted lens */}
+              <path d={`M ${hx - HEAD_R - 1} ${hy - 12} Q ${hx} ${hy - 24} ${hx + HEAD_R + 1} ${hy - 12}`} stroke={cast.color} strokeWidth={9} fill="none" strokeLinecap="round" />
+              <rect x={hx + fx - 0.3 * D} y={hy - HEAD_R - 2} width={0.6 * D} height={0.26 * D} rx={0.12 * D} fill={cast.color} stroke={cast.light} strokeWidth={3} />
+              <path d={`M ${hx + fx - 0.2 * D} ${hy - HEAD_R + 4} L ${hx + fx - 0.06 * D} ${hy - HEAD_R + 4}`} stroke="rgba(255,255,255,0.7)" strokeWidth={4} strokeLinecap="round" />
             </g>
           )}
           {cast.accessory === "glasses" && (
