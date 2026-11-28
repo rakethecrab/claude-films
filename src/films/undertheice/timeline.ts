@@ -92,7 +92,6 @@ export const soundEvents = (): SoundEvent[] => {
   ev.push({ name: "tick", frame: FLAT });
   ev.push({ name: "scrape", frame: tl.shot("fail").from + f(0.1) });
   ev.push({ name: "thump", frame: BEAT + 2 });
-  ev.push({ name: "tick", frame: BEAT });
   // soft pressure swell through the silence, cut dead on the payoff line
   const riserFrom = tl.end("reach") + f(0.05);
   ev.push({ name: "riser", frame: riserFrom, dur: (tl.start("grab") - riserFrom) / 60 });
