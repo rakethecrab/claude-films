@@ -15,6 +15,8 @@ export type BaseSpec = {
   pop?: string; popColor?: PopColor; popSize?: number; popX?: number; popY?: number; hit?: number;
   /** optional safety check: the sentence must start with these words (catches a shot list that drifted) */
   say?: string;
+  /** whip-pan into this shot: a fast slide from that side with motion blur (about 1 cut in 3) */
+  whip?: "left" | "right" | "up" | "down";
   /** a building camera shake (seconds into the shot; ramps from 0 at `from` to `amp` px at `to`, default the shot end) */
   rumble?: { from: number; to?: number; amp: number };
   /** hand-drawn annotations in WORLD coordinates (they move with the camera): dashed circles and curved arrows */
@@ -23,10 +25,14 @@ export type BaseSpec = {
 export type Sentence = { id: string; beat: number; s: number; e: number; text: string; tag?: string };
 export type Word = { w: string; s: number; e: number; key: boolean; hot?: boolean; sent: string; beat: number };
 export type WordsJson = { duration: number; sentences: Sentence[]; words: Word[] };
-export type Shot<S> = { i: number; spec: S; from: number; to: number; popAt: number };
+export type Shot<S> = { i: number; spec: S; from: number; to: number; popAt: number; tOffset?: number; popUntil?: number };
 export const POP_HEX: Record<PopColor, string> = { red: "#FF5B4F", white: "#FFFFFF", amber: "#FFB23F" };
 
-export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], tail = 0.8) {
+export type BuildOpts = {
+  /** faster cuts: any sentence longer than this (seconds) gets a second, re-framed shot of the same moment */
+  splitLongerThan?: number;
+};
+export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], tail = 0.8, opts: BuildOpts = {}) {
   const SENTS = words.sentences;
   const WORDS = words.words.map((w) => ({ ...w, w: w.w.replace(/[*^]/g, "") }));
   if (specs.length > SENTS.length) throw new Error(`SPECS has ${specs.length} entries but the script has ${SENTS.length} sentences`);
@@ -44,13 +50,27 @@ export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], 
     return { i, spec: full[i], from: i === 0 ? 0 : Math.max(0, f(s.s) - 4), to: DURATION, popAt: f(kw ? kw.s : s.s) - 2 };
   });
   SHOTS.forEach((sh, k) => (sh.to = k < SHOTS.length - 1 ? SHOTS[k + 1].from : DURATION));
+  // CUTS = what is actually on screen. With splitLongerThan, a long sentence is cut in two: the second half is the
+  // same set and action (animation time continues via tOffset), re-framed (alternately tighter / wider, nudged
+  // sideways) so the picture changes about every second. Pops stay up until the sentence's last cut.
+  const CUTS: Shot<S>[] = [];
+  SHOTS.forEach((sh, k) => {
+    const len = (sh.to - sh.from) / FPS;
+    if (!opts.splitLongerThan || len <= opts.splitLongerThan || sh.spec.to) { CUTS.push({ ...sh, popUntil: sh.to }); return; }
+    const mid = sh.from + Math.round((sh.to - sh.from) / 2);
+    const c = sh.spec.cam;
+    const tight = k % 2 === 0;
+    const cam2: Cam = { x: c.x + (tight ? 60 : -60), y: c.y + (tight ? -20 : 10), z: c.z * (tight ? 1.32 : 0.8) };
+    CUTS.push({ ...sh, to: mid, popUntil: sh.to });
+    CUTS.push({ ...sh, spec: { ...sh.spec, cam: cam2, hit: undefined, marks: undefined }, from: mid, tOffset: (mid - sh.from) / FPS, popUntil: sh.to, popAt: sh.popAt });
+  });
   const idx = (tag: string) => {
     const i = SENTS.findIndex((s) => s.tag === tag);
     if (i < 0) throw new Error(`no line tagged {${tag}} in script.json`);
     return i;
   };
   return {
-    SENTS, WORDS, SHOTS, KEY_COLORS, DURATION, missing: SENTS.length - specs.length,
+    SENTS, WORDS, SHOTS, CUTS, KEY_COLORS, DURATION, missing: SENTS.length - specs.length,
     idx,
     /** frame where the tagged sentence's first word starts */
     start: (tag: string) => f(SENTS[idx(tag)].s),

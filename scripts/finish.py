@@ -49,7 +49,7 @@ def main():
         for a, b in texts:
             txt = a or consts.get(b, "")
             if txt and txt.isupper():
-                title_checks.append(f"{ok(len(txt) <= 24)}  title line {txt!r} ({len(txt)} chars, <= 24)")
+                title_checks.append(f"{ok(len(txt) <= 18)}  title line {txt!r} ({len(txt)} chars, <= 18 keeps it big)")
     print("1/4 soundtrack ...")
     out = run(["npm", "run", "sound", "--", args.film])
     checks = title_checks + [l.strip("- ").strip() for l in out.splitlines() if l.strip("- ").startswith(("PASS", "FAIL"))]

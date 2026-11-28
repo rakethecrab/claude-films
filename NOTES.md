@@ -5,6 +5,12 @@
 - Channel voice: **Liam** (`FSZ4QLofSALZxepAyq63`, ElevenLabs library). Key = network secret for api.elevenlabs.io.
 - Every rule the user set is in `CLAUDE.md` (title = exactly 2 short lines at eye level, deep red line 2, red/amber
   caption words, circles/arrows, subtle shake + soft riser on the one silent beat, <= 59 s, concise answers).
+- **New look for all further films** (after the user watched the posts on a phone): full 16:9 picture in the middle,
+  bigger 2-line title with 120 px side margins (<= 18 / <= 16 chars), faster cuts (split > 1.6 s), always-moving
+  camera with whip-pans and motion blur. Built into `templates/vertical/` and `src/shared/v3/`. The posted AIR POCKET
+  and THE MAILBOX keep their old look (re-rendering them now would use the new layout).
+- Posted 2026-11-28: YouTube https://youtube.com/shorts/ZfHLYjZHag8 (AIR POCKET), https://youtube.com/shorts/ZMkY_3AY7w4
+  (THE MAILBOX); both also sent to TikTok as drafts. TikTok = own sandbox dev app via Composio (drafts only).
 - Next: pick a new story (ideas already pitched are listed at the bottom; list 3 is the newest, unused except Apollo 13).
 - New film in 4 commands: `scripts/new_film.py` -> `voice/tts_eleven.py` -> `scripts/review.py` -> `scripts/finish.py`.
 - If the workspace is fresh: `npm install`, then `pip install numpy scipy soundfile` (plus `kokoro-onnx sherpa-onnx` only

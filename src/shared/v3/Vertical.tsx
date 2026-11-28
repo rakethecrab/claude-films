@@ -8,13 +8,13 @@ import { ACCENT, MONO } from "../v2/Frame";
 // region x 285..1635, y -316..1396 (scale 0.8), so every set must extend well above and below the old 16:9 frame.
 export const VW = 1080;
 export const VH = 1920;
-export const PANEL_TOP = 580;
-export const PANEL_H = 1140;
-export const PANEL_SCALE = 0.8;
-export const VIEW_X0 = 285;
-export const VIEW_Y0 = 540 - 1140 / 0.8 / 2; // -172.5
-export const VIEW_W = VW / PANEL_SCALE; // 1350
-export const VIEW_H = PANEL_H / PANEL_SCALE; // 1712.5
+export const PANEL_TOP = 640; // the full 16:9 picture in the middle of the phone (user prefers it)
+export const PANEL_H = 608;
+export const PANEL_SCALE = 0.5625;
+export const VIEW_X0 = 0;
+export const VIEW_Y0 = 0;
+export const VIEW_W = VW / PANEL_SCALE; // 1920
+export const VIEW_H = PANEL_H / PANEL_SCALE; // ~1080
 
 /** Renders the stage (1920x1080 space, content may extend beyond it) as the tall panel. */
 export const Panel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -36,23 +36,25 @@ export const PanelGrade: React.FC = () => (
 
 export type HeadLine = { text: string; color: string }[];
 /** The hook: 2 static lines in mono caps, 46 px (auto-shrinks to fit 90 % width), block centred at y 200, just above the panel. */
-/** The hook title: EXACTLY 2 lines (never wraps), big for mobile and at eye level (centred ~y 430):
- *  line 1 near-white ~66 px, line 2 deep red ~80 px; a line only shrinks if its text is too long, so keep each
- *  line short (<= 24 characters for line 1, <= 20 for line 2). */
+/** The hook title: EXACTLY 2 lines (never wraps), BIG for mobile, at eye level and kept well away from the screen
+ *  edges (120 px side margins, centred at y ~400): line 1 near-white ~80 px, line 2 deep red ~92 px. A line only
+ *  shrinks if its text is too long, so keep each line short (line 1 <= 18 characters, line 2 <= 16). */
 export const TITLE_WHITE = "#ECEFF5";
+export const TITLE_Y = 400;
+export const TITLE_SIDE = 120;
 export const Header: React.FC<{ lines: HeadLine[] }> = ({ lines }) => {
   if (lines.length !== 2) throw new Error("the title must be exactly 2 lines");
-  const W = 1040;
+  const W = VW - 2 * TITLE_SIDE;
   const rows = lines.map((l) => {
     const text = l.map((p) => p.text).join("");
     const color = l[0]?.color ?? TITLE_WHITE;
-    const base = color === ACCENT.deepRed || color === ACCENT.amber ? 80 : 66;
+    const base = color === ACCENT.deepRed || color === ACCENT.amber ? 92 : 80;
     return { text, color, size: Math.min(base, W / (text.length * 0.6)) };
   });
-  const gap = 10;
+  const gap = 12;
   const total = rows.reduce((n, r) => n + r.size * 1.12, 0) + gap;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 430 - total / 2, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: TITLE_SIDE, right: TITLE_SIDE, top: TITLE_Y - total / 2, textAlign: "center" }}>
       {rows.map((r, i) => (
         <div key={i} style={{ fontFamily: MONO, fontWeight: 800, fontSize: r.size, lineHeight: `${r.size * 1.12}px`, marginTop: i ? gap : 0, whiteSpace: "pre",
           letterSpacing: "0.01em", color: r.color, textShadow: r.color === ACCENT.deepRed ? "0 0 20px rgba(208,32,46,0.55)" : r.color === ACCENT.amber ? "0 0 16px rgba(255,178,63,0.4)" : "0 0 12px rgba(255,255,255,0.18)" }}>{r.text}</div>
@@ -66,7 +68,7 @@ export type Counter = { label: string; value: string; hot?: boolean; changedAt?:
 export const Counters: React.FC<{ items: Counter[] }> = ({ items }) => {
   const frame = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: Math.min(1738, 1908 - items.length * 48), textAlign: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: PANEL_TOP + PANEL_H + 44, textAlign: "center" }}>
       {items.map((c, i) => {
         const flash = c.changedAt !== undefined && frame >= c.changedAt && frame < c.changedAt + 4;
         return (

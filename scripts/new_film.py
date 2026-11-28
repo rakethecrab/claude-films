@@ -28,7 +28,7 @@ def main():
     film, comp, line1, line2 = sys.argv[1:5]
     after = sys.argv[5] if len(sys.argv) > 5 else line2
     # channel rule: the title is EXACTLY 2 short lines so it can be big at eye level
-    for label, txt, lim in (("line 1", line1, 24), ("line 2", line2, 20), ("line 2 after the flip", after, 21)):
+    for label, txt, lim in (("line 1", line1, 18), ("line 2", line2, 16), ("line 2 after the flip", after, 17)):
         if len(txt) > lim:
             sys.exit(f"title {label} is {len(txt)} characters ({txt!r}); keep it <= {lim} so the title stays big")
     if not re.fullmatch(r"[a-z][a-z0-9]*", film) or not re.fullmatch(r"[A-Z][A-Za-z0-9]*", comp):
