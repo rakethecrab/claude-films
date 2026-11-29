@@ -1,11 +1,11 @@
 {
  "film": "undertheice",
  "fps": 60,
- "duration": 3523,
+ "duration": 3550,
  "marks": {
-  "DURATION": 3523,
+  "DURATION": 3550,
   "FPS": 60,
-  "QUESTION_FRAME": 3384
+  "QUESTION_FRAME": 3412
  },
  "scenes": null,
  "events": [
@@ -15,11 +15,11 @@
   },
   {
    "name": "swoosh",
-   "frame": 217
+   "frame": 243
   },
   {
    "name": "bigcrack",
-   "frame": 635
+   "frame": 632
   },
   {
    "name": "bigsplash",
@@ -27,49 +27,49 @@
   },
   {
    "name": "tick",
-   "frame": 1362
+   "frame": 1298
   },
   {
    "name": "chops2",
-   "frame": 1420,
+   "frame": 1372,
    "dur": 1.1
   },
   {
    "name": "chops2",
-   "frame": 1555,
+   "frame": 1477,
    "dur": 0.8
   },
   {
    "name": "rotor",
-   "frame": 1793,
-   "dur": 2.466666666666667
+   "frame": 1771,
+   "dur": 1.0333333333333334
   },
   {
    "name": "swoosh",
-   "frame": 1933
+   "frame": 1825
   },
   {
    "name": "flatline",
-   "frame": 2674,
-   "dur": 3.5966666666666667
+   "frame": 2577,
+   "dur": 3.763333333333333
   },
   {
    "name": "beeps",
-   "frame": 2891,
-   "dur": 4.8,
+   "frame": 2804,
+   "dur": 5.816666666666666,
    "period": 0.95
   },
   {
    "name": "thump",
-   "frame": 2893
+   "frame": 2806
   },
   {
    "name": "swoosh",
-   "frame": 2900
+   "frame": 2819
   },
   {
    "name": "swoosh",
-   "frame": 3189
+   "frame": 3163
   }
  ],
  "cuts": [
@@ -82,218 +82,204 @@
   },
   {
    "from": 90,
-   "to": 225,
+   "to": 251,
    "i": 0,
    "set": "stream",
    "act": "hook"
   },
   {
-   "from": 225,
-   "to": 351,
+   "from": 251,
+   "to": 365,
    "i": 1,
    "set": "stream",
    "act": "wide"
   },
   {
-   "from": 351,
-   "to": 468,
+   "from": 365,
+   "to": 458,
    "i": 2,
    "set": "stream",
    "act": "anna"
   },
   {
-   "from": 468,
-   "to": 587,
+   "from": 458,
+   "to": 590,
    "i": 2,
    "set": "stream",
    "act": "friends"
   },
   {
-   "from": 587,
-   "to": 779,
+   "from": 590,
+   "to": 746,
    "i": 3,
    "set": "stream",
    "act": "fall"
   },
   {
-   "from": 779,
-   "to": 857,
+   "from": 746,
+   "to": 786,
    "i": 3,
    "set": "stream",
    "act": "trapped"
   },
   {
-   "from": 857,
-   "to": 997,
+   "from": 786,
+   "to": 945,
    "i": 4,
    "set": "stream",
    "act": "skisAbove"
   },
   {
-   "from": 997,
-   "to": 1144,
+   "from": 945,
+   "to": 1092,
    "i": 5,
    "set": "stream",
    "act": "pocket"
   },
   {
-   "from": 1144,
-   "to": 1233,
+   "from": 1092,
+   "to": 1151,
    "i": 5,
    "set": "stream",
    "act": "cold"
   },
   {
-   "from": 1233,
-   "to": 1358,
+   "from": 1151,
+   "to": 1294,
    "i": 6,
    "set": "stream",
    "act": "forty"
   },
   {
-   "from": 1358,
-   "to": 1408,
+   "from": 1294,
+   "to": 1360,
    "i": 7,
    "set": "stream",
    "act": "flat"
   },
   {
-   "from": 1408,
-   "to": 1513,
+   "from": 1360,
+   "to": 1444,
    "i": 8,
    "set": "stream",
    "act": "fail"
   },
   {
-   "from": 1513,
-   "to": 1655,
+   "from": 1444,
+   "to": 1593,
    "i": 8,
    "set": "stream",
    "act": "cut"
   },
   {
-   "from": 1655,
-   "to": 1712,
+   "from": 1593,
+   "to": 1660,
    "i": 9,
    "set": "stream",
    "act": "out"
   },
   {
-   "from": 1712,
-   "to": 1793,
+   "from": 1660,
+   "to": 1771,
    "i": 10,
    "set": "stream",
    "act": "cpr"
   },
   {
-   "from": 1793,
-   "to": 1941,
-   "i": 10,
+   "from": 1771,
+   "to": 1833,
+   "i": 11,
    "set": "heli",
    "act": "fly"
   },
   {
-   "from": 1941,
-   "to": 2106,
-   "i": 11,
+   "from": 1833,
+   "to": 1956,
+   "i": 12,
    "set": "hospital",
    "act": "gilbert"
   },
   {
-   "from": 2106,
-   "to": 2212,
-   "i": 11,
+   "from": 1956,
+   "to": 2058,
+   "i": 12,
    "set": "hospital",
    "act": "dead"
   },
   {
-   "from": 2212,
-   "to": 2330,
-   "i": 12,
+   "from": 2058,
+   "to": 2200,
+   "i": 13,
    "set": "hospital",
    "act": "temp"
   },
   {
-   "from": 2330,
-   "to": 2521,
-   "i": 13,
+   "from": 2200,
+   "to": 2412,
+   "i": 14,
    "set": "hospital",
    "act": "saying"
   },
   {
-   "from": 2521,
-   "to": 2627,
-   "i": 14,
+   "from": 2412,
+   "to": 2514,
+   "i": 15,
    "set": "hospital",
    "act": "machine"
   },
   {
-   "from": 2627,
-   "to": 2674,
-   "i": 15,
+   "from": 2514,
+   "to": 2577,
+   "i": 16,
    "set": "hospital",
    "act": "staff"
   },
   {
-   "from": 2674,
-   "to": 2731,
-   "i": 16,
+   "from": 2577,
+   "to": 2634,
+   "i": 17,
    "set": "hospital",
    "act": "watch"
   },
   {
-   "from": 2731,
-   "to": 2788,
-   "i": 16,
+   "from": 2634,
+   "to": 2681,
+   "i": 17,
    "set": "hospital",
    "act": "watch"
   },
   {
-   "from": 2788,
-   "to": 2891,
-   "i": 17,
-   "set": "hospital",
-   "act": "beat"
-  },
-  {
-   "from": 2891,
-   "to": 2908,
-   "i": 17,
+   "from": 2681,
+   "to": 2827,
+   "i": 18,
    "set": "hospital",
    "act": "beatFace"
   },
   {
-   "from": 2908,
-   "to": 3083,
-   "i": 18,
+   "from": 2827,
+   "to": 3018,
+   "i": 19,
    "set": "explain",
    "act": "why"
   },
   {
-   "from": 3083,
-   "to": 3167,
-   "i": 19,
+   "from": 3018,
+   "to": 3171,
+   "i": 20,
    "set": "ward",
    "act": "wake"
   },
   {
-   "from": 3167,
-   "to": 3197,
-   "i": 19,
-   "set": "ward",
-   "act": "para"
-  },
-  {
-   "from": 3197,
-   "to": 3384,
-   "i": 20,
+   "from": 3171,
+   "to": 3412,
+   "i": 21,
    "set": "reading",
    "act": "xray"
   },
   {
-   "from": 3384,
-   "to": 3523,
-   "i": 21,
+   "from": 3412,
+   "to": 3550,
+   "i": 22,
    "set": "reading",
    "act": "end"
   }
