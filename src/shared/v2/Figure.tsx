@@ -29,6 +29,7 @@ export const CAST = {
   boss: { accessory: "tie" as Accessory, color: "#8A3A4A", light: "#D07A8A" },
   colleague: { accessory: "glasses" as Accessory, color: "#9AA6C0", light: "#D5DCEA" },
   wife: { accessory: "hood" as Accessory, color: "#E58FA8", light: "#FFC6D6" },
+  yama: { accessory: "cap" as Accessory, color: "#2E3A5A", light: "#6A7AA6" },
 };
 
 export type Pose = {

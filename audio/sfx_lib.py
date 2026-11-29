@@ -570,9 +570,9 @@ REGISTRY.update({
 # ---------------------------------------------------------------- THE SECOND BOMB
 def blast(r):
     """a distant, enormous blast (shown as light, heard as a long low roar): sub drop + rolling rumble + wind rush"""
-    t = tt(3.5)
-    sub_ = np.sin(phase(28 + 50 * np.exp(-t / 0.4))) * np.exp(-t / 1.2)
-    roll = lp(colored(len(t), r, 1.6), 300, 2) * np.minimum(1, t / 0.15) * np.exp(-t / 1.1)
+    t = tt(2.5)
+    sub_ = np.sin(phase(28 + 50 * np.exp(-t / 0.4))) * np.exp(-t / 0.75)
+    roll = lp(colored(len(t), r, 1.6), 300, 2) * np.minimum(1, t / 0.15) * np.exp(-t / 0.65)
     rush = bp(colored(len(t), r, 0.6), 400, 4000, 2) * np.minimum(1, t / 0.3) * np.exp(-t / 0.8) * 0.4
     return fades(np.tanh(1.4 * (sub_ + roll * 1.2 + rush)), 0.002, 0.5)
 

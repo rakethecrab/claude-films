@@ -26,20 +26,20 @@
  },
  "_sources": "Wikipedia (Tsutomu Yamaguchi); History.com (Evan Andrews: due home to wife Hisako and infant son Katsutoshi; hills + reinforced stairwell muffled the blast; ran home); The Week 2010 obituary (boss: 'I think you've gone a little mad', as Yamaguchi recalled); The Independent 2009 ('I thought the mushroom cloud had followed me from Hiroshima'); Mental Floss; NBC News 2009 (official double survivor); ABC 2025.",
  "beats": [
-  "{hook} He survived *two* nuclear ^bombs^, three days apart.",
-  "{backstory} In <nineteen forty-five|*1945*>, engineer Tsutomu Yamaguchi was finishing a work trip in Hiroshima.",
-  "{home} That day, he was going home to his wife and baby *son*. {stamp} But he'd forgotten his work stamp, so he walked back.",
+  "{hook} He survived *two* nuclear ^bombs^, three days apart. {tease} And his boss thought he'd gone ^mad^.",
+  "{backstory} Engineer Tsutomu Yamaguchi was finishing a work trip in Hiroshima.",
+  "{home} He was going home to his wife and baby *son*. {stamp} But he'd forgotten his work stamp, so he turned back, into the city.",
   "[0.3] {flash} At <eight fifteen|*8:15*>, the sky turned ^white^.",
-  "{burns} Three kilometres away, the blast burst his eardrums and burned his upper body. {shelter} He spent the night in a shelter.",
-  "{train} Then, wrapped in *bandages*, he caught a train home, to ^Nagasaki^.",
+  "{burns} Three kilometres away, the blast burst his eardrums and burned his upper body.",
+  "{train} Burned and bandaged, he caught a train home, to ^Nagasaki^.",
   "{work} On August ninth, he went back to work, and told his boss one bomb had destroyed a whole city.",
   "{reach} @boss \"I think you've gone a little ^mad^.\"",
   "[0.8] {grab} Then, the same white *light*.",
-  "{quote} @yamaguchi \"I thought the mushroom cloud had followed me from Hiroshima.\"",
-  "{why} Again, he was three kilometres away, and this time hills and a concrete *stairwell* shielded the office.",
-  "{run} He ran home through the ruins. {alive} His wife and son were *alive*.",
+  "[0.3] {quote} @yamaguchi \"I thought the mushroom cloud had followed me from Hiroshima.\"",
+  "{why} This time, hills and a concrete *stairwell* shielded the office.",
+  "{run} He ran home through the ruins. [0.3] {alive} His wife and son were *alive*.",
   "{sick} For weeks, radiation sickness kept him in bed with a ^fever^.",
-  "[0.35] {payoff} In <two thousand nine|*2009*>, Japan made it official: the only recognized survivor of both bombs. {notmad} Not *mad*.",
-  "{question} Would *you* have believed him?"
+  "[0.35] {payoff} In <two thousand nine|*2009*>, Japan made it official: the only recognized survivor of both bombs. [0.5] {notmad} Not *mad*.",
+  "[0.4] {question} Would *you* have believed him?"
  ]
 }

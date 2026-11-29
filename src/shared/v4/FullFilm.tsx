@@ -70,7 +70,7 @@ export const FullCaptions: React.FC<{ words: Word[]; y?: number; size?: number; 
         if (u <= 0) return null;
         const col = w.hot ? "#FF5B4F" : w.key ? keyColors[w.sent] ?? "#FFC23F" : "#FFFFFF";
         return (
-          <span key={i} style={{ opacity: u, display: "inline-block", translate: `0px ${(1 - u) * 10}px`, scale: String(0.92 + 0.08 * u), margin: "0 12px", color: col,
+          <span key={i} style={{ opacity: 0.45 + 0.55 * u, display: "inline-block", translate: `0px ${(1 - u) * 10}px`, scale: String(0.92 + 0.08 * u), margin: "0 12px", color: col,
             WebkitTextStroke: "14px #0A0C14", paintOrder: "stroke fill", textShadow: "0 6px 18px rgba(0,0,0,0.55)" }}>
             {w.w}
           </span>
@@ -106,7 +106,7 @@ export const NameLabel: React.FC<{ name: string; role: string; from: number; to:
   if (frame < from || frame >= to) return null;
   const u = interpolate(frame, [from, from + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
-    <div style={{ position: "absolute", left: 120, top: 1310, opacity: u, translate: `${(1 - u) * -30}px 0px` }}>
+    <div style={{ position: "absolute", left: 120, top: 470, opacity: u, translate: `${(1 - u) * -30}px 0px` }}>
       <div style={{ display: "inline-block", padding: "10px 22px", background: "#F0EAD5", color: "#10131F", fontFamily: INTER, fontWeight: 900, fontSize: 54, letterSpacing: "-0.01em", borderRadius: 12 }}>{name}</div>
       <div style={{ marginTop: 8, fontFamily: INTER, fontWeight: 800, fontSize: 40, color: "#E8EEF8", textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{role}</div>
     </div>

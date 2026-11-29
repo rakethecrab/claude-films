@@ -5,7 +5,7 @@ import { rand } from "../../shared/wobble";
 import { ease, fig, Fixed, Particles, path, SetProps, snap, W } from "../../shared/v4/kit";
 import type { SetId } from "./timeline";
 
-// THE SECOND BOMB (full-screen v4). Tsutomu Yamaguchi = Pip (teal beanie), bandaged after Hiroshima. Respectful by
+// THE SECOND BOMB (full-screen v4). Tsutomu Yamaguchi = his own dark engineer's cap (a real survivor, so not the mascot's beanie), bandaged after Hiroshima. Respectful by
 // design: the bombs are shown as LIGHT (a whiteout), distance and a far cloud, never as injury spectacle.
 // World: the phone sees x cam±540/z, y cam±960/z; floors at y 840; sets are drawn tall (y -1100..2200).
 const FLOOR = 840;
@@ -60,25 +60,25 @@ const House: React.FC<{ x: number; w: number; h: number; dark?: number; seed: nu
 const Office: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
   // the window glows (cold open, and during the silence after "mad"), then the whiteout
-  const glow = act === "open" ? ease(t, 1.0, 2.6, 0, 0.8) : act === "boss" ? ease(t, 1.7, 2.45, 0, 0.7) : act === "light" ? ease(t, 0, 0.95, 0.7, 1) : 0;
+  const glow = act === "open" ? ease(t, 0, 2.6, 0.25, 0.85) : act === "boss" ? ease(t, 1.7, 2.45, 0, 0.7) : act === "light" ? ease(t, 0, 0.95, 0.7, 1) : 0;
   const white = act === "light" ? Math.max(0, 1 - Math.max(0, t - 1.3) * 0.9) * snap(t, 0.95, 0, 1, 0.1) : act === "open" ? ease(t, 2.6, 3.0, 0, 0.9) : 0;
   const after = act === "after" || act === "why";
   const talk = act === "work";
   const yam = after
-    ? fig("pip", abs, { x: 1180, y: FLOOR, mode: "kneel", facing: -1, lean: 20, expr: "shock", brow: -4, look: 0.8, headTilt: -16, hands: [[60, -150], [90, -170]] })
-    : fig("pip", abs, { x: 760, y: FLOOR, curve: 0.3, hipShift: 8, lean: talk ? 6 : 2, expr: act === "light" || glow > 0.4 ? "shock" : undefined,
+    ? fig("yama", abs, { x: 1180, y: FLOOR, mode: "kneel", facing: -1, lean: 20, expr: "shock", brow: -4, look: 0.8, headTilt: -16, hands: [[60, -150], [90, -170]] })
+    : fig("yama", abs, { x: 760, y: FLOOR, curve: 0.3, hipShift: 8, lean: talk ? 6 : 2, facing: act === "open" ? -1 : 1, expr: act === "light" || glow > 0.3 ? "shock" : undefined,
       brow: talk ? 2 : 4, browArch: talk ? 1.4 : 0.8, mouth: talk ? 0.2 : -0.2, mouthOpen: talk ? 0.25 + 0.25 * Math.max(0, Math.sin(T * 9)) : 0, look: glow > 0.3 ? 0.9 : 0.6,
       hands: talk ? [[-90 - 30 * Math.sin(T * 3), -250 - 40 * Math.abs(Math.sin(T * 2))], [110 + 30 * Math.sin(T * 3), -260 - 40 * Math.abs(Math.cos(T * 2))]] : act === "light" ? [[40, -260], [80, -250]] : [[-30, -150], [50, -160]] });
   const boss = after
-    ? fig("boss", abs + 40, { x: 1420, y: FLOOR, mode: "sit", facing: -1, lean: -10, expr: "shock", brow: -4, look: 0.4 })
+    ? fig("boss", abs + 40, { x: 1300, y: FLOOR, mode: "sit", facing: -1, lean: 6, expr: "shock", brow: -4, look: 0.6, hands: [[60, -60], [80, -80]] })
     : fig("boss", abs + 40, { x: 1120, y: FLOOR, facing: -1, curve: 0.25, hipShift: -6, scale: 1.06,
-      brow: act === "boss" ? 9 : 5, browArch: act === "boss" ? 0.35 : 0.8, mouth: act === "boss" ? -0.6 : -0.2,
-      mouthOpen: act === "boss" && t < 1.6 ? 0.2 + 0.2 * Math.max(0, Math.sin(T * 9)) : 0, expr: act === "light" ? "shock" : undefined,
-      hands: act === "boss" ? [[60, -300], [30, -160]] : [[30, -160], [50, -150]], look: glow > 0.3 ? -0.9 : 0.5, headTilt: act === "boss" ? 8 : 0 });
+      brow: act === "boss" ? 9 : act === "doubt" ? 1 : 5, browArch: act === "boss" ? 0.35 : act === "doubt" ? 1.7 : 0.8, mouth: act === "boss" ? -0.6 : act === "doubt" ? -0.35 : -0.2,
+      mouthOpen: act === "boss" && t < 1.6 ? 0.2 + 0.2 * Math.max(0, Math.sin(T * 9)) : 0, expr: act === "light" || (act === "open" && glow > 0.3) ? "shock" : undefined,
+      hands: act === "boss" ? [[60, -300], [30, -160]] : act === "doubt" ? [[50, -175], [30, -185]] : [[30, -160], [50, -150]], look: glow > 0.3 ? -0.9 : act === "doubt" ? 0.8 : 0.5, headTilt: act === "boss" ? 8 : 0 });
   const ys = worldPoint(yam, skeleton(yam).head);
   const papers = after ? new Array(10).fill(0).map((_, i) => {
     const u = ((T * 0.2 + rand(i)) % 1);
-    return <rect key={i} x={500 + rand(i + 3) * 900 + Math.sin(T + i) * 30} y={-200 + u * 1000} width={46} height={60} fill="#E9E2D2" opacity={0.8} transform={`rotate(${T * 40 * (rand(i) - 0.5)} ${600 + rand(i + 3) * 700} ${u * 1000})`} />;
+    return <rect key={i} x={1300 + rand(i + 3) * 450 + Math.sin(T + i) * 30} y={-200 + u * 1000} width={46} height={60} fill="#E9E2D2" opacity={0.8} transform={`rotate(${T * 40 * (rand(i) - 0.5)} ${600 + rand(i + 3) * 700} ${u * 1000})`} />;
   }) : null;
   return (
     <>
@@ -133,17 +133,17 @@ const Street: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
   const afterF = act === "burns";
   const flash = act === "flash";
-  const white = flash ? snap(t, 1.6, 0, 1, 0.1) * (1 - ease(t, 2.0, 2.4, 0, 0.15)) : afterF ? Math.max(0, 0.7 - t * 1.4) : 0;
+  const white = flash ? snap(t, 1.78, 0, 1, 0.1) * (1 - ease(t, 2.1, 2.4, 0, 0.15)) : afterF ? Math.max(0, 0.7 - t * 1.4) : 0;
   const walkBack = act === "back";
   const walking = act === "street" || walkBack;
   const yam = afterF
-    ? fig("pip", abs, { x: 960, y: FLOOR, mode: "kneel", lean: 26, expr: "pain", brow: 9, browArch: 0.4, hands: [[-10, -250], [30, -258]], headTilt: 10 })
+    ? fig("yama", abs, { x: 960, y: FLOOR, mode: "kneel", lean: 30, brow: 9, browArch: 0.4, eyeOpen: 0.45, mouth: -0.5, hands: [[6, -232], [56, -150]], headTilt: 22 })
     : act === "stamp"
-      ? fig("pip", abs, { x: 900, y: FLOOR, curve: 0.3, hipShift: 6, expr: t > 0.4 ? "shock" : undefined, brow: 4, browArch: 1.4, look: -0.3, headTilt: t > 0.4 ? -8 : 0,
+      ? fig("yama", abs, { x: 900, y: FLOOR, curve: 0.3, hipShift: 6, expr: t > 0.4 ? "shock" : undefined, brow: 4, browArch: 1.4, look: -0.3, headTilt: t > 0.4 ? -8 : 0,
         hands: t < 0.45 ? [[10, -210], [40, -200]] : [[20, -190], [50, -260]] })
-      : fig("pip", abs, { x: walking ? 700 + (walkBack ? -1 : 1) * t * 110 : 900, y: FLOOR, facing: walkBack ? -1 : 1, stride: walking ? 30 : 0, phase: abs / 7, armSwing: walking ? 16 : 0,
-        curve: 0.3, hipShift: 8, expr: act === "home" ? "joy" : flash && t > 1.3 ? "shock" : undefined, mouth: 0.5, look: flash && t > 1.2 ? 0.8 : 0.2,
-        headTilt: flash && t > 1.3 ? -14 : 0, hands: flash && t > 1.45 ? [[30, -250], [70, -262]] : walking ? undefined : [[-30, -150], [40, -150]] });
+      : fig("yama", abs, { x: walking ? 700 + (walkBack ? -1 : 1) * t * 110 : 900, y: FLOOR, facing: walkBack ? -1 : 1, stride: walking ? 30 : 0, phase: abs / 7, armSwing: walking ? 16 : 0,
+        curve: 0.3, hipShift: 8, expr: act === "home" ? "joy" : flash && t > 1.5 ? "shock" : undefined, mouth: 0.5, look: flash && t > 1.4 ? 0.8 : 0.2,
+        headTilt: flash && t > 1.5 ? -14 : 0, hands: flash && t > 1.6 ? [[30, -250], [70, -262]] : walking ? undefined : [[-30, -150], [40, -150]] });
   const ys = worldPoint(yam, skeleton(yam).head);
   const sky = afterF ? "linear-gradient(180deg, #2A1418 0%, #6A2A22 40%, #B8502E 75%, #E08A4A 100%)" : "linear-gradient(180deg, #4E6E9E 0%, #8AA6C8 45%, #F2D2A2 85%, #FFE8C2 100%)";
   return (
@@ -172,10 +172,19 @@ const Street: React.FC<SetProps> = ({ act, t, abs }) => {
           {/* burns, shown gently, and the ringing ears */}
           <ellipse cx={ys[0] + 24} cy={ys[1] + 70} rx={14} ry={9} fill="rgba(255,120,100,0.4)" />
           <ellipse cx={ys[0] - 30} cy={ys[1] + 120} rx={16} ry={10} fill="rgba(255,120,100,0.35)" />
-          {[0, 1, 2].map((k) => <path key={k} d={`M ${ys[0] - 50 - k * 18} ${ys[1] - 10 - k * 16} q ${-14} ${-12} 0 ${-28}`} stroke="#FFE3B0" strokeWidth={4} fill="none" opacity={0.5 + 0.5 * Math.sin(T * 12 + k)} />)}
+          {[0, 1].map((k) => <path key={k} d={`M ${ys[0] - 52 - k * 16} ${ys[1] - 6 - k * 12} q ${-12} ${-10} 0 ${-24}`} stroke="#FFE3B0" strokeWidth={3} fill="none" opacity={0.3} />)}
         </>}
+        {act === "home" && (
+          <g transform={`translate(${ys[0] + 170} ${ys[1] - 190}) scale(${snap(t, 0.5, 0.3, 1, 0.25)})`} opacity={snap(t, 0.5, 0, 1, 0.2)}>
+            {[[-120, 150, 12], [-90, 110, 18]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#F4EEDD" />)}
+            <ellipse cx={20} cy={0} rx={150} ry={110} fill="#F4EEDD" stroke="#E9C98A" strokeWidth={4} />
+            <Figure pose={{ ...fig("wife", abs + 20, { x: 30, y: 85, scale: 0.42, facing: -1, expr: "joy", mouth: 0.6 }) }} />
+            <ellipse cx={-10} cy={30} rx={22} ry={15} fill="#F2E6D6" stroke="#E58FA8" strokeWidth={3} />
+            <circle cx={-20} cy={26} r={10} fill="#F2F3F7" />
+          </g>
+        )}
         {/* a briefcase */}
-        {!afterF && <rect x={worldPoint(yam, skeleton(yam).arms[0].hand)[0] - 24} y={worldPoint(yam, skeleton(yam).arms[0].hand)[1]} width={48} height={34} rx={6} fill="#5A3E2E" />}
+        {!afterF && act !== "stamp" && <rect x={worldPoint(yam, skeleton(yam).arms[0].hand)[0] - 24} y={worldPoint(yam, skeleton(yam).arms[0].hand)[1]} width={48} height={34} rx={6} fill="#5A3E2E" />}
         <Particles t={T} n={afterF ? 60 : 30} x0={0} x1={2000} y0={-900} y1={FLOOR} kind={afterF ? "ember" : "dust"} size={afterF ? 5 : 4} seed={2} o={0.85} wind={afterF ? 30 : 6} />
         {afterF && <Particles t={T} n={50} x0={0} x1={2000} y0={-900} y1={FLOOR} kind="ash" size={6} seed={6} o={0.7} wind={20} />}
       </W>
@@ -188,7 +197,7 @@ const Street: React.FC<SetProps> = ({ act, t, abs }) => {
 // ================================================================ THE NIGHT SHELTER, THE TRAIN
 const Shelter: React.FC<SetProps> = ({ abs }) => {
   const T = abs / 60;
-  const yam = fig("pip", abs, { x: 900, y: FLOOR - 10, mode: "lie", headTilt: -16, eyeOpen: 0.5, expr: "pain", brow: 8, hands: [[40, -11], [100, -11]] });
+  const yam = fig("yama", abs, { x: 900, y: FLOOR - 10, mode: "lie", headTilt: -16, eyeOpen: 0.5, expr: "pain", brow: 8, hands: [[40, -11], [100, -11]] });
   const c1 = fig("colleague", abs + 30, { x: 620, y: FLOOR, mode: "sit", brow: 7, browArch: 0.5, mouth: -0.4, look: 0.6 });
   const c2 = fig("colleague", abs + 70, { x: 1300, y: FLOOR, mode: "sit", facing: -1, brow: 8, browArch: 0.5, mouth: -0.4, look: 0.5, scale: 0.95 });
   return (
@@ -218,7 +227,7 @@ const Train: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
   const scroll = (T * 600) % 1200;
   const sign = act === "sign";
-  const yam = fig("pip", abs, { x: 900, y: FLOOR - 140, mode: "sit", facing: -1, expr: "pain", brow: 7, browArch: 0.5, look: -0.8, headTilt: -6, hands: [[44, -40], [70, -48]] });
+  const yam = fig("yama", abs, { x: 900, y: FLOOR - 140, mode: "sit", facing: -1, expr: "pain", brow: 7, browArch: 0.5, look: -0.8, headTilt: -6, hands: [[44, -40], [70, -48]] });
   return (
     <>
       <Fixed><AbsoluteFill style={{ background: "linear-gradient(180deg, #2E3A66 0%, #C88A6A 70%, #F2C28A 100%)" }} /></Fixed>
@@ -256,17 +265,17 @@ const Train: React.FC<SetProps> = ({ act, t, abs }) => {
 // ================================================================ WHY HE LIVED (infographic): 3 km, the hills, the stairwell
 const Explain: React.FC<SetProps> = ({ t, abs }) => {
   const T = abs / 60;
-  const km = ease(t, 0.6, 1.7, 0, 1);       // "Again, he was three kilometres away"
-  const hill = ease(t, 3.0, 3.5, 0, 1);      // "and this time hills"
-  const stair = ease(t, 4.1, 4.6, 0, 1);     // "and a concrete stairwell"
+  const km = ease(t, 0.05, 0.6, 0, 1);      // the 3 km, at once
+  const hill = ease(t, 0.75, 1.15, 0, 1);    // "hills"
+  const stair = ease(t, 1.95, 2.35, 0, 1);   // "stairwell"
   const wave = ((t * 0.9) % 1);
-  const label = (x: number, y: number, s: string, o: number, c = "#F0EAD5", fs = 60) => <text x={x} y={y} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={fs} fill={c} opacity={o}>{s}</text>;
+  const label = (x: number, y: number, s: string, o: number, c = "#F0EAD5", fs = 84) => <text x={x} y={y} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={fs} fill={c} opacity={o}>{s}</text>;
   return (
     <>
       <Fixed><AbsoluteFill style={{ background: "linear-gradient(180deg, #141A33 0%, #1E2750 100%)" }} /></Fixed>
       <W>
         {new Array(30).fill(0).map((_, i) => <line key={`g${i}`} x1={-200 + i * 90} y1={-1200} x2={-200 + i * 90} y2={2200} stroke="rgba(140,170,255,0.07)" strokeWidth={2} />)}
-        <g transform="translate(960 -450) scale(0.72) translate(-960 0)">
+        <g transform="translate(900 -450) scale(0.66) translate(-960 0)">
         {/* the cross-section: blast point, ground, the hill, the office with its stairwell */}
         <line x1={300} y1={700} x2={1650} y2={700} stroke="#9FB4E8" strokeWidth={5} />
         <circle cx={420} cy={520} r={40} fill="#FFE7A8" style={{ filter: "drop-shadow(0 0 30px rgba(255,230,160,0.9))" }} />
@@ -282,14 +291,15 @@ const Explain: React.FC<SetProps> = ({ t, abs }) => {
           <rect x={0} y={0} width={220} height={180} fill="#3A4566" stroke="#9FB4E8" strokeWidth={4} />
           <rect x={150} y={0} width={70} height={180} fill={stair > 0.5 ? "#9FB4E8" : "#4A5680"} opacity={0.9} />
           {new Array(5).fill(0).map((_, i) => <path key={i} d={`M 150 ${170 - i * 34} L 220 ${170 - i * 34}`} stroke="#1E2750" strokeWidth={4} />)}
-          <circle cx={185} cy={110} r={14} fill="#3FC1B4" opacity={stair} />
+          <g opacity={stair}><circle cx={185} cy={110} r={20} fill="#F2F3F7" style={{ filter: "drop-shadow(0 0 12px rgba(230,240,255,0.9))" }} /><path d="M 165 100 Q 185 84 205 100 Z" fill="#2E3A5A" /></g>
         </g>
         {/* 3 km */}
         <path d={`M 420 760 L ${420 + 1020 * km} 760`} stroke="#F0EAD5" strokeWidth={5} strokeDasharray="14 10" />
-        {label(930, 840, "3 KM", km, "#F0EAD5", 72)}
-        {label(1040, 400, "HILLS", hill, "#8FD0A0", 64)}
-        {label(1440, 470, "STAIRWELL", stair, "#C9E0FF", 52)}
-        {label(960, 200, "NAGASAKI", 1, "#FF8A80", 64)}
+        {label(930, 850, "3 KM", km, "#F0EAD5", 100)}
+        {label(420, 430, "BOMB", 1, "#FFE7A8", 80)}
+        {label(1040, 380, "HILLS", hill, "#8FD0A0", 90)}
+        {label(1400, 470, "STAIRWELL", stair, "#C9E0FF", 64)}
+        {label(960, 200, "NAGASAKI", 1, "#FF8A80", 90)}
         </g>
         <Particles t={T} n={30} x0={300} x1={1700} y0={-600} y1={1500} kind="dust" size={4} seed={6} o={0.35} />
       </W>
@@ -302,8 +312,8 @@ const Ruins: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
   const reunion = act === "alive";
   const yam = reunion
-    ? fig("pip", abs, { x: 860, y: FLOOR, curve: 0.3, lean: 10, expr: "cry", brow: 6, browArch: 1.2, mouth: 0.6, look: 0.8, hands: [[90, -190], [120, -210]] })
-    : fig("pip", abs, { x: 500 + t * 260, y: FLOOR, stride: 46, phase: abs / 5, armSwing: 26, lean: 14, expr: "panic", brow: 9, browArch: 0.5, look: 0.6 });
+    ? fig("yama", abs, { x: 860, y: FLOOR, curve: 0.3, lean: 10, expr: "cry", brow: 6, browArch: 1.2, mouth: 0.6, look: 0.8, hands: [[90, -190], [120, -210]] })
+    : fig("yama", abs, { x: 500 + t * 260, y: FLOOR, stride: 46, phase: abs / 5, armSwing: 26, lean: 14, expr: "panic", brow: 9, browArch: 0.5, look: 0.6 });
   const wife = fig("wife", abs + 20, { x: 1080, y: FLOOR, facing: -1, curve: 0.3, expr: reunion ? "cry" : undefined, brow: 5, browArch: 1.3, mouth: 0.4, look: 0.6, hands: [[50, -170], [70, -160]] });
   const wh = worldPoint(wife, skeleton(wife).arms[1].hand);
   return (
@@ -342,8 +352,8 @@ const Ruins: React.FC<SetProps> = ({ act, t, abs }) => {
 };
 const Sickbed: React.FC<SetProps> = ({ abs }) => {
   const T = abs / 60;
-  const yam = fig("pip", abs, { x: 860, y: FLOOR - 20, mode: "lie", headTilt: -20, eyeOpen: 0.45, expr: "panic", brow: 8, browArch: 0.5, hands: [[40, -11], [100, -11]] });
-  const wife = fig("wife", abs + 20, { x: 1230, y: FLOOR, mode: "kneel", facing: -1, lean: 22, brow: 8, browArch: 0.6, mouth: -0.4, look: 0.6, hands: [[150, -90], [120, -70]] });
+  const yam = fig("yama", abs, { x: 860, y: FLOOR - 20, mode: "lie", headTilt: -20, eyeOpen: 0.45, expr: "panic", brow: 8, browArch: 0.5, hands: [[40, -11], [100, -11]] });
+  const wife = fig("wife", abs + 20, { x: 1170, y: FLOOR, mode: "kneel", facing: -1, lean: 22, brow: 8, browArch: 0.6, mouth: -0.4, look: 0.6, hands: [[150, -90], [120, -70]] });
   return (
     <>
       <Fixed><AbsoluteFill style={{ background: "#1E1A2A" }} /></Fixed>
@@ -370,7 +380,7 @@ const Sickbed: React.FC<SetProps> = ({ abs }) => {
 const Today: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
   const smile = act === "end" || t > 3.6;
-  const yam = fig("pip", abs, { x: 900, y: FLOOR, curve: 0.55, lean: 6, scale: 0.97, expr: smile ? "joy" : undefined, brow: 2, browArch: 1.3, mouth: 0.5, look: smile ? 0.6 : -0.5,
+  const yam = fig("yama", abs, { x: 900, y: FLOOR, curve: 0.55, lean: 6, scale: 0.97, expr: smile ? "joy" : undefined, brow: 2, browArch: 1.3, mouth: 0.5, look: smile ? 0.6 : -0.5,
     hands: [[-60, -120], [80, -190]] });
   const hand = worldPoint(yam, skeleton(yam).arms[1].hand);
   const cane = worldPoint(yam, skeleton(yam).arms[0].hand);
@@ -394,7 +404,7 @@ const Today: React.FC<SetProps> = ({ act, t, abs }) => {
           {[-14, 14].map((x) => <circle key={x} cx={x} cy={0} r={11} fill="none" stroke="#3A3040" strokeWidth={3} />)}
         </g>
         {/* the certificate: officially a survivor of both */}
-        <g transform={`translate(${hand[0] - 10} ${hand[1] - 120}) rotate(-6)`}>
+        <g transform={`translate(${hand[0] - 70} ${hand[1] - 30}) rotate(-6) scale(0.8)`}>
           <rect x={0} y={0} width={150} height={190} fill="#F4EEDD" stroke="#C9B48A" strokeWidth={4} />
           {[30, 52, 74, 96, 118].map((y) => <line key={y} x1={18} y1={y} x2={132} y2={y} stroke="#9A8A6A" strokeWidth={3} />)}
           <circle cx={108} cy={158} r={18} fill="#C0283A" />

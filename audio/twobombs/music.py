@@ -77,7 +77,7 @@ def build(marks, dur):
     r = np.random.default_rng(72)
     N = ns(dur) + SR * 3
     out = np.zeros((2, N))
-    t_back, t_flash_w = s("backstory"), s("flash") - 0.067 + 1.6
+    t_back, t_flash_w = s("backstory"), word_at("flash", "white")
     t_train, t_work = s("train"), s("work")
     t_mad_e = T["reach"]["e"]
     t_white2 = word_at("grab", "white")
@@ -148,7 +148,7 @@ def build(marks, dur):
     drums(t_run, t_alive, 0.8, 0.16, 0.2, every=1)               # he runs home
     drums(t_pay + 0.4, dur - 0.6, 0.45, 0.08, 0.12)              # 2009
     # hits and risers
-    for th, v in ((0.05, 0.7), (t_naga, 0.5), (t_notmad, 0.75)):
+    for th, v in ((0.05, 0.7), (t_naga, 0.5), (t_notmad, 1.0)):
         place(out, np.stack([boom(v, r)] * 2), th)
     rs = riser(2.8, r)
     place(out, np.stack([rs, rs]), 0.2)                          # the window glows in the cold open
@@ -166,6 +166,8 @@ def build(marks, dur):
     # the cut at the end of the cold open, the drop-out before the first flash, the ONE silence before "white"
     g = curve(Nn, [(0, 1.0), (t_back - 0.06, 1.0), (t_back - 0.04, 0.15), (t_back + 0.25, 1.0), (dur, 1.0)])
     g *= curve(Nn, [(0, 1.0), (t_flash_w - 0.43, 1.0), (t_flash_w - 0.4, 0.05), (t_flash_w, 0.05), (t_flash_w + 0.02, 1.0), (dur, 1.0)])
+    t_pay_e, t_not = T["payoff"]["e"], word_at("notmad", "not")
+    g *= curve(Nn, [(0, 1.0), (t_pay_e + 0.05, 1.0), (t_pay_e + 0.1, 0.08), (t_not - 0.02, 0.08), (t_not, 1.0), (dur, 1.0)])  # the drop before "Not mad"
     g *= curve(Nn, [(0, 1.0), (t_mad_e + 0.03, 1.0), (t_mad_e + 0.06, 0.0), (t_white2 - 0.01, 0.0), (t_white2, 1.0), (dur, 1.0)])
     out = out * g[None, :]
     out[:, -ns(0.5):] *= np.linspace(1, 0, ns(0.5))[None, :]
@@ -193,10 +195,10 @@ def ambience(marks, dur):
         pts.append((dur, 0.0))
         return curve(n, sorted(pts))[None, :]
 
-    flash_w = s("flash") - 0.067 + 1.6
+    flash_w = word_at("flash", "white")
     white2 = word_at("grab", "white")
     return (cic * gate([(s("backstory"), flash_w)])
-            + fire * gate([(flash_w, s("shelter")), (white2, s("why")), (s("run"), s("sick"))])
-            + night * gate([(s("shelter"), s("train")), (s("sick"), s("payoff"))])
+            + fire * gate([(flash_w, s("train")), (white2, s("why")), (s("run"), s("sick"))])
+            + night * gate([(s("sick"), s("payoff"))])
             + room * gate([(0, s("backstory")), (s("work"), white2), (s("payoff"), dur)])
             + wind * gate([(s("train"), s("work"))]) * 0.6)
