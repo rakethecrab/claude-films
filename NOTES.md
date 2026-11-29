@@ -76,3 +76,7 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
   Steven Callahan, Yossi Ghinsberg, Lincoln Hall, Eric LeMarque, Tami Oldham Ashcraft.
 - List 3: the 33 Chilean miners, Apollo 13, the Thai cave rescue, Anna Bågenholm, William Rankin, USS Indianapolis,
   Shackleton's James Caird, Amanda Eller, Charles Joughin (Titanic baker), Rizal Shahputra.
+- List 4 (2026-11-29, not made yet): Leonid Rogozov (own appendix, Antarctica), Vesna Vulovic (10 km fall), Tsutomu
+  Yamaguchi (both atomic bombs), Jan Baalsrud (Norway 1944, snow, own toes), Werner Franz (Hindenburg water tank),
+  Alan Magee (22,000 ft fall, station roof), Phineas Gage (iron rod), Hiroo Onoda (29 years in the jungle), Violet
+  Jessop (Titanic + Britannic), Roy Sullivan (7 lightning strikes).

@@ -31,6 +31,11 @@ sections below where they conflict (the older rules stay for the posted films an
   written pauses, which also split long runs so the voice doesn't speed up toward the end of a long request; the
   one silence before the payoff ~0.8 s. Never a cut shorter than ~0.9 s (user: "way too quick"); push in instead. Mix `voice_chain: "natural"` (keeps the dynamics,
   warms Liam: -2.5 dB at 3.2 kHz, +1.5 dB at 350 Hz, 2:1 only on the top peaks).
+- **Retention (viewers left at ~15 s; user)**: the hook may reveal the trap, but **nothing after the hook may re-tell
+  what the hook or the picture already showed** (no replaying the accident the viewer already knows about). Setup =
+  ONE sentence, done by ~5 s. From then on **open a new question or stake every 5-6 s** that the hook did not reveal
+  (a doubter, a contrast, a limit, a clock, a failed attempt; real quotes only). Cold open on the MYSTERY (e.g. hands
+  on skis sticking out of the ice), not on the answer. The music keeps its pulse through the setup (no calm dip at 4-10 s).
 - **Characters**: expression presets (`expr`: shock, grimace, panic, cry, joy, pain; sweat and tears) on every
   emotional beat, two characters in a frame show different emotions; idle life from `fig()` (look darts every
   ~1 s, 1-3 px sway that MOVES, never pulses); what the narration names happens on screen (grab, pull, CPR, cut).
