@@ -80,7 +80,7 @@ def build(marks, dur):
     out = np.zeros((2, N))
     # ---- sections (seconds)
     t_back, t_fall = s("backstory"), s("danger")
-    t_crack, t_drop = s("danger") - 0.067 + 0.8, s("danger") - 0.067 + 1.75
+    t_crack, t_drop = s("danger") - 0.067 + 0.7, s("danger") - 0.067 + 1.7
     t_flat, t_rescue, t_gil = s("flat"), s("rescue"), s("gilbert")
     t_dead = word_at("gilbert", "dead")
     t_why, t_reach = s("why"), s("reach")

@@ -22,6 +22,8 @@ cfg = json.load(open(os.path.join(HERE, film, "script.json")))
 E = cfg["eleven"]
 SR = 44100
 MAX_GAP = E.get("max_gap", 0.22)
+SENT_GAP = E.get("sent_gap", 0.28)   # every sentence end gets this pause (trimmed or padded)
+COMMA_GAP = E.get("comma_gap", 0.2)  # pauses inside a sentence are capped here
 CACHE = os.path.join(HERE, film, "eleven_cache")
 os.makedirs(CACHE, exist_ok=True)
 
@@ -131,49 +133,75 @@ for ri, run in enumerate(runs):
     r1 = min(len(a) / SR, i / SR + 0.04)
     if 20 * np.log10(env[min(len(env) - 1, int(r1 * SR) - 1)] / peak) > -35:
         cutoff.append(f"run {ri + 1} ('{text[-30:]}') ends while the voice still sounds")
-    # pauses between sentences: remove silence from the quietest middle part so no pause is longer than MAX_GAP
-    cuts = []  # (start_s, end_s) removed
-    for (a_i0, a_i1), (b_i0, b_i1) in zip(spans, spans[1:]):
-        e = ce[letters(a_i0, a_i1)[-1]]
-        s = cs[letters(b_i0, b_i1)[0]]
-        # the real gap in the audio: from where the last word decays to where the next one starts
+    # pauses: every word boundary in the run is measured in the audio. Sentence ends get a steady pause (SENT_GAP:
+    # trimmed if longer, padded with silence if ElevenLabs ran the sentences together); commas and other pauses
+    # inside a sentence are capped at COMMA_GAP. (Capping only the sentence gaps made full stops SHORTER than
+    # commas, which the user heard as unnatural pauses.) Edits are cut/padded at the quietest point of the pause.
+    edits = []  # (position_s, delta_s): delta > 0 removes [pos, pos+delta]; delta < 0 inserts -delta of silence at pos
+    alnum = [i for i, ch in enumerate(chars) if ch.isalnum()]
+    first_i, last_i = letters(*spans[0])[0], letters(*spans[-1])[-1]
+    for i_prev, i_next in zip(alnum, alnum[1:]):
+        between = "".join(chars[i_prev + 1:i_next])
+        if not between.strip(" \"'") and " " not in between:
+            continue  # inside a word
+        if i_prev < first_i or i_next > last_i:
+            continue
+        sentence_end = any(c in between for c in ".!?")
+        e, s_ = ce[i_prev], cs[i_next]
         g0 = int(e * SR)
-        while g0 < int(s * SR) and env[g0] > 0.02 * peak:
+        while g0 < int(s_ * SR) and env[g0] > 0.02 * peak:
             g0 += int(0.005 * SR)
-        g1 = int(s * SR)
+        g1 = int(s_ * SR)
         while g1 > g0 and env[g1 - 1] > 0.02 * peak:
             g1 -= int(0.005 * SR)
-        gap = (g1 - g0) / SR
-        if gap > MAX_GAP:
-            rm = gap - MAX_GAP
-            # centre the removal on the quietest point of the pause (keeps decays and in-breath onsets intact)
-            m0, m1 = g0 + int(0.04 * SR), g1 - int(0.04 * SR)
-            c = (m0 + int(np.argmin(env[m0:m1]))) / SR if m1 > m0 + 10 else (g0 + g1) / 2 / SR
-            x0 = max(g0 / SR + 0.03, min(c - rm / 2, g1 / SR - 0.03 - rm))
-            cuts.append((x0, x0 + rm))
-    # splice the run with 8 ms crossfades at every removal
+        gap = max(0.0, (g1 - g0) / SR)
+        m0, m1 = g0 + int(0.03 * SR), g1 - int(0.03 * SR)
+        c = (m0 + int(np.argmin(env[m0:m1]))) / SR if m1 > m0 + 10 else (g0 + g1) / 2 / SR
+        target = SENT_GAP if sentence_end else COMMA_GAP
+        if gap > target + 0.02:
+            rm = gap - target
+            x0 = max(g0 / SR + 0.02, min(c - rm / 2, g1 / SR - 0.02 - rm))
+            edits.append((x0, rm))
+        elif sentence_end and gap < target - 0.02:
+            edits.append((c, -(target - gap)))
+    edits.sort()
+    # splice the run: removals get 8 ms crossfades, insertions are pure silence
     xf = int(0.008 * SR)
     seg, cur = [], int(r0 * SR)
-    for x0, x1 in cuts:
-        seg.append(a[cur:int(x0 * SR)].copy()); cur = int(x1 * SR)
+    for pos, dl in edits:
+        seg.append(a[cur:int(pos * SR)].copy())
+        if dl > 0:
+            cur = int((pos + dl) * SR)
+            seg.append(None)  # marker: crossfade here
+        else:
+            cur = int(pos * SR)
+            seg.append(np.zeros(int(-dl * SR)))
     seg.append(a[cur:int(r1 * SR)].copy())
     out = seg[0]
+    fade_next = False
     for p in seg[1:]:
-        if len(out) > xf and len(p) > xf:
+        if p is None:
+            fade_next = True
+            continue
+        if fade_next and len(out) > xf and len(p) > xf:
             ramp = np.linspace(0, 1, xf)
             out = np.concatenate([out[:-xf], out[-xf:] * (1 - ramp) + p[:xf] * ramp, p[xf:]])
         else:
             out = np.concatenate([out, p])
+        fade_next = False
     out[: int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
     out[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
     # time map: original run time -> output time
     def tm(x):
         y = x - r0
-        for x0, x1 in cuts:
-            if x >= x1:
-                y -= (x1 - x0) + xf / SR
-            elif x > x0:
-                y -= (x - x0)
+        for pos, dl in edits:
+            if dl > 0:
+                if x >= pos + dl:
+                    y -= dl + xf / SR
+                elif x > pos:
+                    y -= (x - pos)
+            elif x >= pos:
+                y += -dl
         return t + y
     for k, n in enumerate(run):
         f = flat[n]
@@ -234,7 +262,7 @@ written = len(runs) - 1  # written pauses + voice changes
 print("---- voice checks")
 if fc.get("short", True):
     print(f"{ok(total <= 59.0)}  length {total:.2f} s incl. {tail} s tail (Shorts: <= 59 s)")
-print(f"{ok(195 <= wc / dur * 60 <= 250)}  pace {wc / dur * 60:.0f} wpm (target 200-245: flowing, like the genre leader)")
+print(f"{ok(170 <= wc / dur * 60 <= 215)}  pace {wc / dur * 60:.0f} wpm (target 175-210: flowing but never rushed; the user found 210+ too fast)")
 print(f"{ok(not cutoff)}  no line is cut off" + ("" if not cutoff else ": " + "; ".join(cutoff)))
 print(f"{ok(len(long_gaps) <= written)}  pauses: {len(gaps)} gaps, median {np.median(gaps) if gaps else 0:.2f} s, "
       f"{len(long_gaps)} longer than 0.42 s ({written} written pauses allowed)")

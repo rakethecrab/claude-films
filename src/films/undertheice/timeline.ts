@@ -14,12 +14,12 @@ export const SPECS: Spec[] = [
   { say: "Her heart stopped", set: "stream", act: "hook", grade: "cold", cam: C(910, 450, 2.7), pop: "3+ HOURS", popColor: "white", popY: 420, popSize: 130,
     insert: { at: 1.5, cam: C(910, 450, 2.7), to: C(820, 420, 1.05), moveSecs: 0.9, ease: "out" } },
   // 1-2 BACKSTORY (warm evening light)
-  { say: "May", set: "stream", act: "wide", grade: "warm", cam: C(760, 100, 0.85), pop: "1999", popColor: "white", popY: 420, popSize: 170 },
+  { say: "Norway", set: "stream", act: "wide", grade: "warm", cam: C(760, 100, 0.85), pop: "1999", popColor: "white", popY: 420, popSize: 170 },
   { say: "Anna", set: "stream", act: "anna", grade: "warm", cam: C(520, 200, 3.2),
-    insert: { at: 1.95, act: "friends", cam: C(560, 210, 2.4), to: C(860, 220, 2.0), moveSecs: 0.75 } },
+    insert: { at: 1.55, act: "friends", cam: C(560, 210, 2.4), to: C(860, 220, 2.0), moveSecs: 0.75 } },
   // 3 THE FALL: the crack under her skis, the drop, then trapped under the ice
-  { say: "By a waterfall", set: "stream", act: "fall", grade: "warm", cam: C(580, 280, 2.0), hit: 1.25, rumble: { from: 0.75, to: 1.3, amp: 6 }, pop: "SLIPPED", popColor: "red", popY: 420,
-    insert: { at: 3.2, act: "trapped", grade: "cold", cam: C(840, 470, 2.4), marks: [{ type: "arrow", from: [1150, 300], to: [990, 420], bend: -0.3, color: "red", at: 0.1 }, { type: "arrow", from: [1150, 680], to: [990, 545], bend: 0.3, color: "red", at: 0.25 }] } },
+  { say: "By a waterfall", set: "stream", act: "fall", grade: "warm", cam: C(580, 280, 2.0), hit: 1.13, rumble: { from: 0.65, to: 1.15, amp: 6 }, pop: "SLIPPED", popColor: "red", popY: 420,
+    insert: { at: 2.6, act: "trapped", grade: "cold", cam: C(840, 470, 2.4), marks: [{ type: "arrow", from: [1150, 300], to: [990, 420], bend: -0.3, color: "red", at: 0.1 }, { type: "arrow", from: [1150, 680], to: [990, 545], bend: 0.3, color: "red", at: 0.25 }] } },
   // 4 THE SKIS: both friends straining above, Anna below
   { say: "Her friends grabbed", set: "stream", act: "skisAbove", grade: "cold", cam: C(590, 280, 3.0), marks: [{ type: "circle", x: 556, y: 300, r: 62, at: 0.55 }] },
   // 5 THE AIR POCKET (tight), then the cold spreading (wide)
@@ -29,29 +29,27 @@ export const SPECS: Spec[] = [
   { say: "After forty", set: "stream", act: "forty", grade: "cold", cam: C(880, 500, 1.9, -4), pop: "40 MIN", popColor: "white", popY: 420, popSize: 140 },
   { say: "Her heart stopped", set: "stream", act: "flat", grade: "red", cam: C(948, 485, 5.6), pop: "STOPPED", popColor: "red", popY: 420, popSize: 130 },
   // 8 THE RESCUE (night): the shovel bounces off; the second team cuts downstream and pulls her out
-  { say: "Rescuers", set: "stream", act: "fail", grade: "night", cam: C(1020, 280, 1.9),
-    insert: { at: 1.75, act: "cut", cam: C(1250, 340, 1.6), to: C(1360, 330, 1.8) } },
+  { say: "The ice wouldn't", set: "stream", act: "fail", grade: "night", cam: C(1020, 280, 1.9),
+    insert: { at: 1.4, act: "cut", cam: C(1250, 340, 1.6), to: C(1360, 330, 1.8) } },
   { say: "Eighty", set: "stream", act: "out", grade: "night", cam: C(1390, 290, 1.5), pop: "80 MIN", popColor: "white", popY: 420, popSize: 140 },
   // 10 CPR, then the flight
-  { say: "Her friends started", set: "stream", act: "cpr", grade: "night", cam: C(1360, 250, 3.3), pop: "CPR", popY: 420,
-    insert: { at: 1.35, act: "fly", cam: C(960, 460, 0.95), to: C(930, 470, 1.15) } },
+  { say: "Her friends started", set: "stream", act: "cpr", grade: "night", cam: C(1360, 250, 3.3), to: C(1360, 255, 3.5), pop: "CPR", popY: 420 },
+  { say: "It never stopped", set: "heli", act: "fly", grade: "night", cam: C(960, 460, 0.95), to: C(930, 470, 1.15) },
   // 11 THE HOSPITAL: Dr. Gilbert's own words (CNN 2009), then her face
   { say: "\"She's ice cold", set: "hospital", act: "gilbert", grade: "clinic", cam: C(920, 560, 2.7),
-    insert: { at: 2.75, act: "dead", grade: "cold", cam: C(975, 600, 5.0) } },
+    insert: { at: 2.05, act: "dead", grade: "cold", cam: C(975, 600, 5.0) } },
   { say: "Her body was", set: "hospital", act: "temp", grade: "cold", cam: C(540, 345, 1.6), to: C(540, 345, 1.75) },
   { say: "But doctors", set: "hospital", act: "saying", grade: "clinic", cam: C(850, 560, 1.6), to: C(845, 470, 2.6), pop: "WARM", popY: 420, popSize: 150 },
-  { say: "So they warmed", set: "hospital", act: "machine", grade: "clinic", cam: C(1230, 620, 1.5), marks: [{ type: "arrow", from: [1060, 330], to: [1300, 590], bend: -0.3, at: 0.35 }] },
+  { say: "So a machine", set: "hospital", act: "machine", grade: "clinic", cam: C(1230, 620, 1.5), marks: [{ type: "arrow", from: [1060, 330], to: [1300, 590], bend: -0.3, at: 0.35 }] },
   // 15-17 HOURS PASS; the one silence (only the flatline); the heartbeat ON the word "beat"
   { say: "Hours passed", set: "hospital", act: "staff", grade: "clinic", cam: C(950, 560, 1.35) },
   { say: "Still no pulse", set: "hospital", act: "watch", grade: "cold", cam: C(540, 345, 1.6),
     insert: { at: 0.95, act: "watch", cam: C(640, 540, 2.6), to: C(640, 530, 2.8), rumble: { from: 0.05, amp: 6 } } },
-  { say: "At 22:15", set: "hospital", act: "beat", grade: "cold", cam: C(540, 345, 1.6), to: C(540, 345, 1.7), pop: "BEAT", popY: 420, popSize: 160,
-    insert: { at: 1.72, act: "beatFace", grade: "gold", cam: C(975, 600, 4.2), to: C(975, 600, 4.5) } },
+  { say: "At 22:15", set: "hospital", act: "beatFace", grade: "gold", cam: C(975, 600, 3.8), to: C(975, 600, 4.4), pop: "BEAT", popY: 420, popSize: 160 },
   // 18 WHY SHE LIVED: the explainer
   { say: "The cold had", set: "explain", act: "why", cam: C(960, 470, 0.95) },
   // 19 AFTER: awake, paralysed
-  { say: "Ten days", set: "ward", act: "wake", grade: "clinic", cam: C(975, 560, 3.0), pop: "DAY 10", popColor: "white", popY: 420, popSize: 140,
-    insert: { at: 1.4, act: "para", grade: "cold", cam: C(1000, 555, 4.4) } },
+  { say: "Ten days", set: "ward", act: "wake", grade: "clinic", cam: C(975, 560, 2.6), to: C(1000, 555, 4.0), moveAt: 1.35, moveSecs: 0.7, pop: "DAY 10", popColor: "white", popY: 420, popSize: 140 },
   // 20-21 PAYOFF + the question (callback to the hook)
   { say: "Today", set: "reading", act: "xray", grade: "gold", cam: C(860, 600, 2.0), to: C(880, 620, 2.4) },
   { say: "Would you", set: "reading", act: "end", grade: "gold", cam: C(905, 640, 2.8) },
@@ -65,14 +63,14 @@ export const CUTS = tl.CUTS.map((c) => (c.spec.act === "fly" ? { ...c, spec: { .
 
 // ---- story clock (frames)
 const OPEN_END = tl.shot("backstory").from;
-const IN = tl.shot("danger").from + f(1.9);   // under the ice after the drop
+const IN = tl.shot("danger").from + f(1.8);   // under the ice after the drop
 const POCKET = tl.start("wait");
 const M40 = tl.start("forty");
 const FLAT = tl.start("flat");
 const M80 = tl.start("eighty");
 const TEMP = tl.start("temp");
 const WARM0 = tl.start("machine");
-const BEAT = tl.shot("grab").from + f(1.72); // ON the word "beat"
+const BEAT = tl.shot("grab").from + f(2.05); // ON the word "beat"
 const WAKE = tl.shot("wake").from;
 const PAYOFF = tl.shot("payoff").from;
 const WHY0 = tl.shot("why").from, WHY1 = tl.shot("why").to;
@@ -109,15 +107,15 @@ export const soundEvents = (): SoundEvent[] => {
   const ev: SoundEvent[] = [{ name: "vo_full", frame: 0 }];
   for (const t of ["backstory", "gilbert", "why", "payoff"]) ev.push({ name: "swoosh", frame: tl.shot(t).from - 8 });
   const fall = tl.shot("danger").from;
-  ev.push({ name: "bigcrack", frame: fall + f(0.8) });
-  ev.push({ name: "bigsplash", frame: fall + f(1.75) });
+  ev.push({ name: "bigcrack", frame: fall + f(0.7) });
+  ev.push({ name: "bigsplash", frame: fall + f(1.7) });
   ev.push({ name: "tick", frame: FLAT });
   const res = tl.shot("rescue").from;
   ev.push({ name: "chops2", frame: res + f(0.2), dur: 1.1 });                 // the snow shovel bouncing off
-  ev.push({ name: "chops2", frame: res + f(2.45), dur: 0.8 });                // the pointed shovel breaking through
-  const h0 = tl.shot("cpr").from + f(1.35), h1 = tl.shot("cpr").to;
+  ev.push({ name: "chops2", frame: res + f(1.95), dur: 0.8 });                // the pointed shovel breaking through
+  const h0 = SHOTS[11].from, h1 = SHOTS[11].to;                                  // "It never stopped." in the helicopter
   ev.push({ name: "rotor", frame: h0, dur: sec(h0, h1) });
-  const w0 = SHOTS[16].from;                                                   // "Still no pulse." + the silence
+  const w0 = SHOTS[17].from;                                                   // "Still no pulse." + the silence
   ev.push({ name: "flatline", frame: w0, dur: sec(w0, BEAT) - 0.02 });       // the silence: only the flatline
   ev.push({ name: "thump", frame: BEAT + 2 });
   ev.push({ name: "beeps", frame: BEAT, dur: sec(BEAT, tl.shot("wake").to) - 0.3, period: 0.95 });

@@ -25,8 +25,11 @@ sections below where they conflict (the older rules stay for the posted films an
   at least one **documented quote** voiced by a second ElevenLabs voice (`@name "..."` + `eleven.voices`), never an
   invented quote; one sentence that explains WHY they survived (drawn as an explainer infographic); end on the
   callback + a question to the viewer. Numbers are captioned as digits: `<thirteen point seven degrees|*13.7°C*>`.
-- **Voice**: ~200-245 wpm (genre leader ~240), ElevenLabs speed ~1.18, style ~0.45, `max_gap` 0.1, at most 2-4
-  written pauses (one ~1.2 s silence before the payoff line). Mix `voice_chain: "natural"` (keeps the dynamics,
+- **Voice**: ~175-210 wpm (the user found 210+ "weirdly sped up"; keep syllables ≲ 6/s per line), ElevenLabs
+  speed ~1.1, style ~0.45; `sent_gap` 0.25 (EVERY sentence end gets this pause, padded if needed) and `comma_gap`
+  0.2 (pauses inside a sentence are capped: a comma pause longer than a full stop sounds unnatural, user); 3-5
+  written pauses, which also split long runs so the voice doesn't speed up toward the end of a long request; the
+  one silence before the payoff ~0.8 s. Never a cut shorter than ~0.9 s (user: "way too quick"); push in instead. Mix `voice_chain: "natural"` (keeps the dynamics,
   warms Liam: -2.5 dB at 3.2 kHz, +1.5 dB at 350 Hz, 2:1 only on the top peaks).
 - **Characters**: expression presets (`expr`: shock, grimace, panic, cry, joy, pain; sweat and tears) on every
   emotional beat, two characters in a frame show different emotions; idle life from `fig()` (look darts every

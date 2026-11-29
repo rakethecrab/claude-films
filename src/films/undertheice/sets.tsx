@@ -209,7 +209,7 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
   const warm = WARM_ACTS.includes(act);
   const night = NIGHT_ACTS.includes(act);
   // the rescuers' hole downstream: opens during "cut" (t 1.55..2.35), stays open after
-  const cutOpen = act === "cut" ? ease(t, 2.45, 3.2, 0, 1) : act === "out" || act === "cpr" ? 1 : 0;
+  const cutOpen = act === "cut" ? ease(t, 1.95, 2.6, 0, 1) : act === "out" || act === "cpr" ? 1 : 0;
   let under = UNDER.includes(act);
   // ---- Anna
   let pip: Partial<Pose> | null = null;
@@ -220,14 +220,14 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
       hands: act === "anna" ? [[-44, -150], [70, -250]] : [[-44, -150], [56, -140]] });
     skisOnFeet = true;
   } else if (act === "fall") {
-    const u = ease(t, 1.4, 2.0, 0, 1);
-    const crack = t > 1.1;
+    const u = ease(t, 1.3, 1.9, 0, 1); // the ice cracks first, then she drops
+    const crack = t > 1.0;
     pip = fig("pip", abs, { x: 560 + u * 60, y: SURF - 4 + u * 40, rotate: u * 168, curve: 0.3 + u * 0.3, expr: crack ? "shock" : undefined, mouth: 0.5, brow: crack ? -4 : 0, browArch: 1.5,
       hands: u > 0 ? [[-60 - u * 40, -200 - u * 60], [60 + u * 30, -210 - u * 60]] : crack ? [[-80, -210], [80, -220]] : [[-44, -150], [56, -140]] });
     under = u > 0.6;
-  } else if (act === "cut" && t > 3.35) {
+  } else if (act === "cut" && t > 2.85) {
     // pulled out through the new hole downstream
-    const ux = ease(t, 3.35, 3.85, 0, 1), uy = ease(t, 3.75, 4.1, 0, 1);
+    const ux = ease(t, 2.85, 3.3, 0, 1), uy = ease(t, 3.2, 3.55, 0, 1);
     under = uy < 0.5;
     pip = under
       ? fig("pip", abs, { x: LIE[0] + ux * 380, y: LIE[1] - uy * 60, mode: "lie", facing: -1, rotate: 180, headTilt: 80, eyeOpen: 0.06, still: true, hands: [[40, -40], [90, -46]] })
@@ -247,9 +247,9 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
       hands: fighting ? [[56 + push, -11], [104 - push, -11]] : [[40, -40], [90, -46]] });
   }
   const pipFace: Pt = pip ? worldPoint(pip, skeleton(pip).head) : [LIE[0] + 118, LIE[1] + 34];
-  const showPlanks = under && !(act === "fall") || act === "skisAbove" || act === "cut" && t <= 3.35 || act === "fail";
+  const showPlanks = under && !(act === "fall") || act === "skisAbove" || act === "cut" && t <= 2.85 || act === "fail";
   // ---- friends at the hole, holding the skis (from the fall until she is pulled out)
-  const holding = ["hook", "trapped", "skisAbove", "skisUnder", "pocket", "cold", "forty", "flat", "fail", "cut"].includes(act) && !(act === "cut" && t > 3.35);
+  const holding = ["hook", "trapped", "skisAbove", "skisUnder", "pocket", "cold", "forty", "flat", "fail", "cut"].includes(act) && !(act === "cut" && t > 2.85);
   const strain = Math.sin(T * 7) * 6;
   const ski1: Partial<Pose> = holding
     ? fig("ski1", abs, { x: 452, y: SURF, mode: "kneel", lean: 18 + strain * 0.6, expr: "grimace", brow: 9, browArch: 0.5, look: 0.4, headTilt: 14,
@@ -259,28 +259,28 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
         hands: (() => { const c = Math.max(0, Math.sin(T * Math.PI * 2 * 1.8)) * 16; return [[92, -40 + c], [96, -44 + c]] as [number, number][]; })() })
       : act === "out" || act === "cut"
         ? fig("ski1", abs, { x: 1290, y: SURF, mode: "kneel", lean: 16, expr: "shock", brow: -2, look: 0.5, headTilt: 16, hands: [[70, -60], [90, -50]] })
-        : fig("ski1", abs, { x: 760, y: SURF, curve: 0.25, hipShift: -6, lean: act === "fall" && t > 1.15 ? 12 : 4, expr: act === "fall" && t > 1.3 ? "shock" : act === "friends" ? "joy" : undefined,
-          brow: act === "fall" ? -3 : 0, mouth: 0.5, facing: act === "fall" && t > 1.3 ? -1 : 1, scale: 1.04,
-          hands: act === "friends" ? [[-40, -150], [60, -250]] : act === "fall" && t > 1.3 ? [[-90, -200], [-60, -210]] : [[-40, -150], [60, -150]] });
+        : fig("ski1", abs, { x: 760, y: SURF, curve: 0.25, hipShift: -6, lean: act === "fall" && t > 1.05 ? 12 : 4, expr: act === "fall" && t > 1.2 ? "shock" : act === "friends" ? "joy" : undefined,
+          brow: act === "fall" ? -3 : 0, mouth: 0.5, facing: act === "fall" && t > 1.2 ? -1 : 1, scale: 1.04,
+          hands: act === "friends" ? [[-40, -150], [60, -250]] : act === "fall" && t > 1.2 ? [[-90, -200], [-60, -210]] : [[-40, -150], [60, -150]] });
   const ski2: Partial<Pose> = holding
     ? fig("ski2", abs, { x: 668, y: SURF, mode: "kneel", facing: -1, lean: 18 - strain * 0.6, expr: "grimace", brow: 9, browArch: 0.5, look: 0.4, headTilt: 14,
       hands: [[668 - TIPS[1][0] - strain * 0.4, TIPS[1][1] - SURF], [668 - TIPS[1][0] + 6, TIPS[1][1] - SURF + 30]] })
     : act === "cpr" || act === "out" || act === "cut"
       ? fig("ski2", abs, { x: 1590, y: SURF, mode: "kneel", facing: -1, lean: 10, expr: act === "cpr" ? "cry" : "shock", brow: 9, browArch: 0.5, look: 0.5, headTilt: 10, hands: [[50, -90], [70, -80]] })
-      : fig("ski2", abs, { x: 960, y: SURF, curve: 0.2, hipShift: 6, lean: 2, expr: act === "fall" && t > 1.3 ? "shock" : act === "friends" ? "joy" : undefined, mouth: 0.4,
-        facing: act === "fall" && t > 1.3 ? -1 : 1, scale: 0.95, hands: act === "friends" ? [[-30, -150], [50, -260]] : act === "fall" && t > 1.3 ? [[-90, -210], [-60, -200]] : [[-30, -150], [50, -150]] });
+      : fig("ski2", abs, { x: 960, y: SURF, curve: 0.2, hipShift: 6, lean: 2, expr: act === "fall" && t > 1.2 ? "shock" : act === "friends" ? "joy" : undefined, mouth: 0.4,
+        facing: act === "fall" && t > 1.2 ? -1 : 1, scale: 0.95, hands: act === "friends" ? [[-30, -150], [50, -260]] : act === "fall" && t > 1.2 ? [[-90, -210], [-60, -200]] : [[-30, -150], [50, -150]] });
   // ---- rescuers (night): the first team's snow shovel bounces off; the second team cuts downstream and pulls
   const rescuers = ["fail", "cut", "out", "cpr"].includes(act);
   const chop = Math.max(0, Math.sin(T * 9));
   const res1: Partial<Pose> = act === "fail"
     ? fig("rescuer", abs, { x: 1000, y: SURF, lean: 10 + chop * 16, curve: 0.5, expr: "grimace", brow: 8, look: 0.6, headTilt: 16, facing: -1, hands: [[60, -120 + chop * 40], [86, -80 + chop * 40]] })
     : act === "cut"
-      ? (t < 3.35
+      ? (t < 2.85
         ? fig("rescuer", abs, { x: 1190, y: SURF, lean: 14 + chop * 14, curve: 0.5, expr: "grimace", brow: 8, look: 0.6, headTilt: 16, hands: [[70, -120 + chop * 40], [96, -70 + chop * 40]] })
-        : fig("rescuer", abs, { x: 1210, y: SURF, mode: "kneel", lean: 22, expr: "grimace", brow: 9, look: 0.6, headTilt: 20, hands: [[110, -20 - ease(t, 3.75, 4.1, 0, 60)], [120, -30 - ease(t, 3.75, 4.1, 0, 60)]] }))
+        : fig("rescuer", abs, { x: 1210, y: SURF, mode: "kneel", lean: 22, expr: "grimace", brow: 9, look: 0.6, headTilt: 20, hands: [[110, -20 - ease(t, 3.2, 3.55, 0, 60)], [120, -30 - ease(t, 3.2, 3.55, 0, 60)]] }))
       : fig("rescuer", abs, { x: 1700, y: SURF, facing: -1, curve: 0.3, brow: 6, browArch: 0.6, mouth: -0.3, expr: undefined });
-  const res2: Partial<Pose> = act === "cut" && t > 3.35
-    ? fig("rescuer", abs + 70, { x: 1460, y: SURF, mode: "kneel", facing: -1, lean: 22, expr: "grimace", brow: 9, look: 0.6, headTilt: 20, hands: [[100, -22 - ease(t, 3.75, 4.1, 0, 60)], [116, -30 - ease(t, 3.75, 4.1, 0, 60)]] })
+  const res2: Partial<Pose> = act === "cut" && t > 2.85
+    ? fig("rescuer", abs + 70, { x: 1460, y: SURF, mode: "kneel", facing: -1, lean: 22, expr: "grimace", brow: 9, look: 0.6, headTilt: 20, hands: [[100, -22 - ease(t, 3.2, 3.55, 0, 60)], [116, -30 - ease(t, 3.2, 3.55, 0, 60)]] })
     : fig("rescuer", abs + 70, { x: act === "fail" ? 1150 : 1470, y: SURF, facing: -1, curve: 0.3, hipShift: -6, brow: 7, browArch: 0.6, mouth: -0.3, scale: 0.94,
       hands: act === "fail" ? [[40, -150], [70, -170]] : undefined });
   // chips that fly off the ice when the shovel strikes
@@ -288,8 +288,8 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
     const u = ((T * 1.6 + rand(i + seed)) % 1);
     return <rect key={i} x={cx + (rand(i + seed * 3) - 0.5) * 80 + u * (rand(i) - 0.5) * 160} y={SURF - Math.sin(u * Math.PI) * 90 * rand(i + 9)} width={10} height={7} fill={PAL.iceLit} opacity={1 - u} />;
   }) : null;
-  const holeW = act === "wide" || act === "anna" || act === "friends" ? 0 : act === "fall" ? snap(t, 1.25, 0, 120, 0.12) : 120;
-  const crack = act === "fall" ? interpolate(t, [0.8, 1.25], [0, 1], clamp) : 0;
+  const holeW = act === "wide" || act === "anna" || act === "friends" ? 0 : act === "fall" ? snap(t, 1.13, 0, 120, 0.12) : 120;
+  const crack = act === "fall" ? interpolate(t, [0.7, 1.13], [0, 1], clamp) : 0;
   const cutW = 150 * cutOpen;
   const flow = (k: number) => ((T * 60 + k * 330) % 2600) - 500;
   // frost creeping over the ice underside while she cools
@@ -324,7 +324,7 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
         {pip && under && <Figure pose={pip} />}
         {pip && under && <Frost x={pipFace[0]} y={pipFace[1]} r={44} o={act === "cold" ? frost : ["forty", "flat", "fail", "cut"].includes(act) ? 1 : 0} />}
         {pip && under && ["hook", "trapped", "pocket", "skisUnder"].includes(act) && <Bubbles x={pipFace[0] + 8} y={pipFace[1] - 6} t={T} n={act === "hook" ? 12 : 7} spread={34} rise={70} seed={4} />}
-        {act === "fall" && <Bubbles x={640} y={560} t={T} n={18} spread={140} rise={180} seed={8} o={ease(t, 1.75, 1.95, 0, 1)} />}
+        {act === "fall" && <Bubbles x={640} y={560} t={T} n={18} spread={140} rise={180} seed={8} o={ease(t, 1.7, 1.9, 0, 1)} />}
         {/* the ice sheet with its holes */}
         {(() => {
           const holes: [number, number][] = [];
@@ -396,13 +396,13 @@ const Stream: React.FC<SetProps> = ({ act, t, abs }) => {
           </g>
         )}
         {act === "fail" && chips(res1.x! - 120, true, 3)}
-        {act === "cut" && t < 3.35 && (
+        {act === "cut" && t < 2.85 && (
           <g transform={`translate(${res1.x! + 96} ${SURF - 70 + chop * 40}) rotate(28)`}>
             <line x1={0} y1={-90} x2={0} y2={40} stroke="#8A6A4A" strokeWidth={9} strokeLinecap="round" />
             <path d="M -22 40 L 22 40 L 0 96 Z" fill="#C9D3E6" stroke="rgba(255,255,255,0.6)" strokeWidth={2} />
           </g>
         )}
-        {act === "cut" && chips(CUT, t > 2.4 && t < 3.3, 7)}
+        {act === "cut" && chips(CUT, t > 1.9 && t < 2.7, 7)}
         {pip && !under && <Figure pose={pip} />}
         {act === "fall" && pip && <Skis x={pip.x!} y={pip.y! - 2} rot={pip.rotate} />}
         {skisOnFeet && pip && <Skis x={pip.x!} y={SURF - 2} />}
@@ -480,8 +480,8 @@ const Clock: React.FC<{ x: number; y: number; r: number; hours: number }> = ({ x
 );
 const Hospital: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
-  const beat = act === "beat" || act === "beatFace" ? 1.72 : 0;
-  const relief = act === "beat" || act === "beatFace" ? snap(t, 1.85, 0, 1, 0.2) : 0;
+  const beat = act === "beat" || act === "beatFace" ? 2.05 : 0;
+  const relief = act === "beat" || act === "beatFace" ? snap(t, 2.15, 0, 1, 0.2) : 0;
   const er = act === "gilbert" || act === "dead" || act === "temp" || act === "saying";
   const pip = fig("pip", abs, { x: TABLE[0] - 20, y: TABLE[1], mode: "lie", headTilt: -26, eyeOpen: 0.06, still: true, brow: 2, hands: [[40, -11], [100, -11]] });
   const face = worldPoint(pip, skeleton(pip).head);
@@ -525,7 +525,7 @@ const Hospital: React.FC<SetProps> = ({ act, t, abs }) => {
         <ellipse cx={face[0]} cy={TABLE[1]} rx={520} ry={260} fill={`rgba(255,217,160,${act === "beat" ? 0.18 + relief * 0.1 : 0.13})`} />
         {/* the screen on its arm */}
         <line x1={540} y1={-1100} x2={540} y2={200} stroke="#4A5A82" strokeWidth={12} />
-        {!(act === "gilbert" || act === "dead" || act === "saying") && <Monitor x={300} y={210} w={480} h={270} t={t} abs={abs} beat={beat} big={act === "temp"} flatRed={act === "watch" || (act === "beat" && t < 1.72)} />}
+        {!(act === "gilbert" || act === "dead" || act === "saying") && <Monitor x={300} y={210} w={480} h={270} t={t} abs={abs} beat={beat} big={act === "temp"} flatRed={act === "watch" || (act === "beat" && t < 2.05)} />}
         {/* the table */}
         {er && <Figure pose={gilbert} />}
         <rect x={TABLE[0] - 200} y={TABLE[1]} width={400} height={30} rx={8} fill="#A9B4CB" stroke="rgba(255,255,255,0.4)" strokeWidth={3} />
@@ -548,9 +548,9 @@ const Hospital: React.FC<SetProps> = ({ act, t, abs }) => {
             <path d={`M 1300 680 C 1180 700 1140 ${TABLE[1] - 10} ${TABLE[0] - 40} ${TABLE[1] - 10}`} stroke="rgba(255,200,200,0.75)" strokeWidth={5} fill="none" strokeDasharray="10 28" strokeDashoffset={-flowDash} />
           </g>
         )}
-        {act === "beatFace" && t > 1.72 && <circle cx={face[0]} cy={face[1] + 20} r={120 + 30 * Math.max(0, Math.sin((t - 1.72) / 0.95 * Math.PI * 2))} fill="rgba(255,200,130,0.28)" />}
+        {act === "beatFace" && t > 2.05 && <circle cx={face[0]} cy={face[1] + 20} r={120 + 30 * Math.max(0, Math.sin((t - 2.05) / 0.95 * Math.PI * 2))} fill="rgba(255,200,130,0.28)" />}
         <Figure pose={pip} />
-        <Frost x={face[0]} y={face[1]} r={46} o={er ? 1 : act === "machine" ? 0.6 : act === "beatFace" ? 1 - ease(t, 1.72, 2.2, 0, 0.7) : 0} />
+        <Frost x={face[0]} y={face[1]} r={46} o={er ? 1 : act === "machine" ? 0.6 : act === "beatFace" ? 1 - ease(t, 2.05, 2.5, 0, 0.7) : 0} />
         <rect x={TABLE[0] - 160} y={TABLE[1] - 26} width={200} height={26} rx={10} fill="#5E7AA6" opacity={0.9} />
         {docs.map((d, i) => <Figure key={i} pose={d} />)}
         {walkers.map((d, i) => <Figure key={`w${i}`} pose={d} />)}
@@ -624,7 +624,7 @@ const Explain: React.FC<SetProps> = ({ t, abs }) => {
 const Ward: React.FC<SetProps> = ({ act, t, abs }) => {
   const T = abs / 60;
   const open = act === "wake" ? ease(t, 0.5, 1.1, 0.06, 1) : 1;
-  const para = act === "para";
+  const para = act === "para" || (act === "wake" && t > 1.6); // "paralysed" (one shot that pushes in, no quick cut)
   const pip = fig("pip", abs, { x: 900, y: 600, mode: "lie", rotate: -8, headTilt: para ? -6 : -10 + open * 10, eyeOpen: open, expr: para ? "cry" : undefined,
     brow: para ? 9 : 2 - open * 2, browArch: para ? 0.45 : 1 + open * 0.6, mouth: para ? -0.5 : open * 0.3, look: para ? -0.5 : open * 0.4, hands: [[40, -11], [100, -11]] });
   return (
