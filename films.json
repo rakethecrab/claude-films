@@ -18,5 +18,13 @@
   "tail": 0.6,
   "format": "full",
   "title": "Her Heart Stopped for 3 Hours. Doctors Refused to Call Her Dead."
+ },
+ "twobombs": {
+  "comp": "TwoBombs",
+  "out": "two-bombs",
+  "short": true,
+  "tail": 0.6,
+  "format": "full",
+  "title": "He Survived 2 Nuclear Bombs in 3 Days."
  }
 }

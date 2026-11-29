@@ -565,3 +565,42 @@ REGISTRY.update({
     "bigsplash": (lambda r, e: big_splash(r), -5.0, 0.1),
     "chops2": (lambda r, e: heavy_chops(r, e.get("dur", 1.0)), -6.0, 0.1),
 })
+
+
+# ---------------------------------------------------------------- THE SECOND BOMB
+def blast(r):
+    """a distant, enormous blast (shown as light, heard as a long low roar): sub drop + rolling rumble + wind rush"""
+    t = tt(3.5)
+    sub_ = np.sin(phase(28 + 50 * np.exp(-t / 0.4))) * np.exp(-t / 1.2)
+    roll = lp(colored(len(t), r, 1.6), 300, 2) * np.minimum(1, t / 0.15) * np.exp(-t / 1.1)
+    rush = bp(colored(len(t), r, 0.6), 400, 4000, 2) * np.minimum(1, t / 0.3) * np.exp(-t / 0.8) * 0.4
+    return fades(np.tanh(1.4 * (sub_ + roll * 1.2 + rush)), 0.002, 0.5)
+
+
+def ear_ring(r, dur=2.5):
+    """burst eardrums: a thin high ring that fades (quiet)"""
+    t = tt(dur)
+    y = np.sin(TAU * 3900 * t) * 0.7 + np.sin(TAU * 4130 * t) * 0.3
+    return fades(y * np.exp(-t / (dur * 0.6)), 0.05, 0.3)
+
+
+def train_clack(r, dur=3.0):
+    """a steam-era train: wheel clacks in pairs over a low rumble"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    y = lp(colored(n, r, 1.2), 250, 2) * 0.5
+    k = 0.0
+    while k < dur - 0.2:
+        for off in (0.0, 0.12):
+            a = ns(k + off)
+            c = _body(r, 90, 0.12, 0.03) * 0.8
+            y[a:a + len(c)] += c[: n - a]
+        k += 0.62
+    return fades(y, 0.2, 0.3)
+
+
+REGISTRY.update({
+    "blast": (lambda r, e: blast(r), -9.0, 0.1),
+    "ring": (lambda r, e: ear_ring(r, e.get("dur", 2.5)), -24.0, 0.0),
+    "trainclack": (lambda r, e: train_clack(r, e.get("dur", 3.0)), -20.0, 0.1),
+})

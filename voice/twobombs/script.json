@@ -1,0 +1,45 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.1,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.25,
+  "comma_gap": 0.2,
+  "voices": {
+   "boss": {
+    "voice_id": "pNInz6obpgDQGcFmaJgB",
+    "speed": 1.0,
+    "stability": 0.45,
+    "style": 0.35
+   },
+   "yamaguchi": {
+    "voice_id": "pqHfZKP75CvOlQylNhV4",
+    "speed": 0.95,
+    "stability": 0.5,
+    "style": 0.35
+   }
+  }
+ },
+ "_sources": "Wikipedia (Tsutomu Yamaguchi); History.com (Evan Andrews: due home to wife Hisako and infant son Katsutoshi; hills + reinforced stairwell muffled the blast; ran home); The Week 2010 obituary (boss: 'I think you've gone a little mad', as Yamaguchi recalled); The Independent 2009 ('I thought the mushroom cloud had followed me from Hiroshima'); Mental Floss; NBC News 2009 (official double survivor); ABC 2025.",
+ "beats": [
+  "{hook} He survived *two* nuclear ^bombs^, three days apart.",
+  "{backstory} In <nineteen forty-five|*1945*>, engineer Tsutomu Yamaguchi was finishing a work trip in Hiroshima.",
+  "{home} That day, he was going home to his wife and baby *son*. {stamp} But he'd forgotten his work stamp, so he walked back.",
+  "[0.3] {flash} At <eight fifteen|*8:15*>, the sky turned ^white^.",
+  "{burns} Three kilometres away, the blast burst his eardrums and burned his upper body. {shelter} He spent the night in a shelter.",
+  "{train} Then, wrapped in *bandages*, he caught a train home, to ^Nagasaki^.",
+  "{work} On August ninth, he went back to work, and told his boss one bomb had destroyed a whole city.",
+  "{reach} @boss \"I think you've gone a little ^mad^.\"",
+  "[0.8] {grab} Then, the same white *light*.",
+  "{quote} @yamaguchi \"I thought the mushroom cloud had followed me from Hiroshima.\"",
+  "{why} Again, he was three kilometres away, and this time hills and a concrete *stairwell* shielded the office.",
+  "{run} He ran home through the ruins. {alive} His wife and son were *alive*.",
+  "{sick} For weeks, radiation sickness kept him in bed with a ^fever^.",
+  "[0.35] {payoff} In <two thousand nine|*2009*>, Japan made it official: the only recognized survivor of both bombs. {notmad} Not *mad*.",
+  "{question} Would *you* have believed him?"
+ ]
+}

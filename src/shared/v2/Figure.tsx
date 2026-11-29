@@ -25,6 +25,10 @@ export const CAST = {
   ski2: { accessory: "goggles" as Accessory, color: "#8BD45A", light: "#C8F2A6" },
   rescuer: { accessory: "cap" as Accessory, color: "#D99A2B", light: "#FFD27A" },
   doc: { accessory: "glasses" as Accessory, color: "#7FB0E8", light: "#C9E0FF" },
+  // THE SECOND BOMB: his boss (tie), colleagues (glasses), his wife (a rose hood)
+  boss: { accessory: "tie" as Accessory, color: "#8A3A4A", light: "#D07A8A" },
+  colleague: { accessory: "glasses" as Accessory, color: "#9AA6C0", light: "#D5DCEA" },
+  wife: { accessory: "hood" as Accessory, color: "#E58FA8", light: "#FFC6D6" },
 };
 
 export type Pose = {

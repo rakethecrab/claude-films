@@ -1,0 +1,1666 @@
+{
+ "duration": 56.884,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 2.886
+  },
+  {
+   "s": 3.128,
+   "e": 7.904
+  },
+  {
+   "s": 8.151,
+   "e": 13.214
+  },
+  {
+   "s": 13.559,
+   "e": 15.703
+  },
+  {
+   "s": 15.945,
+   "e": 21.23
+  },
+  {
+   "s": 21.507,
+   "e": 25.053
+  },
+  {
+   "s": 25.295,
+   "e": 30.113
+  },
+  {
+   "s": 30.363,
+   "e": 32.0
+  },
+  {
+   "s": 32.845,
+   "e": 34.296
+  },
+  {
+   "s": 34.546,
+   "e": 37.506
+  },
+  {
+   "s": 37.731,
+   "e": 43.383
+  },
+  {
+   "s": 43.625,
+   "e": 46.694
+  },
+  {
+   "s": 46.936,
+   "e": 49.536
+  },
+  {
+   "s": 49.971,
+   "e": 55.371
+  },
+  {
+   "s": 55.628,
+   "e": 56.534
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 2.886,
+   "text": "He survived two nuclear bombs, three days apart.",
+   "tag": "hook"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 3.128,
+   "e": 7.904,
+   "text": "In 1945, engineer Tsutomu Yamaguchi was finishing a work trip in Hiroshima.",
+   "tag": "backstory"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 8.151,
+   "e": 10.496,
+   "text": "That day, he was going home to his wife and baby son.",
+   "tag": "home"
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 10.743,
+   "e": 13.214,
+   "text": "But he'd forgotten his work stamp, so he walked back.",
+   "tag": "stamp"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 13.559,
+   "e": 15.703,
+   "text": "At 8:15, the sky turned white.",
+   "tag": "flash"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 15.945,
+   "e": 19.603,
+   "text": "Three kilometres away, the blast burst his eardrums and burned his upper body.",
+   "tag": "burns"
+  },
+  {
+   "id": "4.1",
+   "beat": 4,
+   "s": 19.86,
+   "e": 21.23,
+   "text": "He spent the night in a shelter.",
+   "tag": "shelter"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 21.507,
+   "e": 25.053,
+   "text": "Then, wrapped in bandages, he caught a train home, to Nagasaki.",
+   "tag": "train"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 25.295,
+   "e": 30.113,
+   "text": "On August ninth, he went back to work, and told his boss one bomb had destroyed a whole city.",
+   "tag": "work"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 30.363,
+   "e": 32.0,
+   "text": "\"I think you've gone a little mad.\"",
+   "tag": "reach"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 32.845,
+   "e": 34.296,
+   "text": "Then, the same white light.",
+   "tag": "grab"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 34.546,
+   "e": 37.506,
+   "text": "\"I thought the mushroom cloud had followed me from Hiroshima.\"",
+   "tag": "quote"
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 37.731,
+   "e": 43.383,
+   "text": "Again, he was three kilometres away, and this time hills and a concrete stairwell shielded the office.",
+   "tag": "why"
+  },
+  {
+   "id": "11.0",
+   "beat": 11,
+   "s": 43.625,
+   "e": 44.972,
+   "text": "He ran home through the ruins.",
+   "tag": "run"
+  },
+  {
+   "id": "11.1",
+   "beat": 11,
+   "s": 45.219,
+   "e": 46.694,
+   "text": "His wife and son were alive.",
+   "tag": "alive"
+  },
+  {
+   "id": "12.0",
+   "beat": 12,
+   "s": 46.936,
+   "e": 49.536,
+   "text": "For weeks, radiation sickness kept him in bed with a fever.",
+   "tag": "sick"
+  },
+  {
+   "id": "13.0",
+   "beat": 13,
+   "s": 49.971,
+   "e": 54.53,
+   "text": "In 2009, Japan made it official: the only recognized survivor of both bombs.",
+   "tag": "payoff"
+  },
+  {
+   "id": "13.1",
+   "beat": 13,
+   "s": 54.802,
+   "e": 55.371,
+   "text": "Not mad.",
+   "tag": "notmad"
+  },
+  {
+   "id": "14.0",
+   "beat": 14,
+   "s": 55.628,
+   "e": 56.534,
+   "text": "Would you have believed him?",
+   "tag": "question"
+  }
+ ],
+ "words": [
+  {
+   "w": "He",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.259
+  },
+  {
+   "w": "survived",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.294,
+   "e": 0.724
+  },
+  {
+   "w": "two",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.793,
+   "e": 0.968
+  },
+  {
+   "w": "nuclear",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.037,
+   "e": 1.397
+  },
+  {
+   "w": "bombs,",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.455,
+   "e": 1.838
+  },
+  {
+   "w": "three",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.05,
+   "e": 2.282
+  },
+  {
+   "w": "days",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.328,
+   "e": 2.514
+  },
+  {
+   "w": "apart.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.561,
+   "e": 2.886
+  },
+  {
+   "w": "In",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.128,
+   "e": 3.267
+  },
+  {
+   "w": "1945,",
+   "key": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.325,
+   "e": 4.486
+  },
+  {
+   "w": "engineer",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.688,
+   "e": 5.037
+  },
+  {
+   "w": "Tsutomu",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.083,
+   "e": 5.489
+  },
+  {
+   "w": "Yamaguchi",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.547,
+   "e": 6.093
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.151,
+   "e": 6.256
+  },
+  {
+   "w": "finishing",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.314,
+   "e": 6.662
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.72,
+   "e": 6.743
+  },
+  {
+   "w": "work",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.801,
+   "e": 6.999
+  },
+  {
+   "w": "trip",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.045,
+   "e": 7.242
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.289,
+   "e": 7.347
+  },
+  {
+   "w": "Hiroshima.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.405,
+   "e": 7.904
+  },
+  {
+   "w": "That",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.151,
+   "e": 8.36
+  },
+  {
+   "w": "day,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.418,
+   "e": 8.592
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.662,
+   "e": 8.732
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.79,
+   "e": 8.894
+  },
+  {
+   "w": "going",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.952,
+   "e": 9.138
+  },
+  {
+   "w": "home",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.184,
+   "e": 9.335
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.37,
+   "e": 9.428
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.486,
+   "e": 9.568
+  },
+  {
+   "w": "wife",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.626,
+   "e": 9.846
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.881,
+   "e": 9.951
+  },
+  {
+   "w": "baby",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.997,
+   "e": 10.195
+  },
+  {
+   "w": "son.",
+   "key": true,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.253,
+   "e": 10.496
+  },
+  {
+   "w": "But",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 10.743,
+   "e": 10.894
+  },
+  {
+   "w": "he'd",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 10.941,
+   "e": 11.068
+  },
+  {
+   "w": "forgotten",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.115,
+   "e": 11.498
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.533,
+   "e": 11.626
+  },
+  {
+   "w": "work",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.684,
+   "e": 11.869
+  },
+  {
+   "w": "stamp,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.916,
+   "e": 12.183
+  },
+  {
+   "w": "so",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 12.39,
+   "e": 12.506
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 12.575,
+   "e": 12.622
+  },
+  {
+   "w": "walked",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 12.68,
+   "e": 12.924
+  },
+  {
+   "w": "back.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 12.97,
+   "e": 13.214
+  },
+  {
+   "w": "At",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 13.559,
+   "e": 13.722
+  },
+  {
+   "w": "8:15,",
+   "key": true,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 13.756,
+   "e": 14.383
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.6,
+   "e": 14.704
+  },
+  {
+   "w": "sky",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.751,
+   "e": 15.018
+  },
+  {
+   "w": "turned",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.076,
+   "e": 15.32
+  },
+  {
+   "w": "white.",
+   "key": true,
+   "hot": true,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.366,
+   "e": 15.703
+  },
+  {
+   "w": "Three",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.945,
+   "e": 16.213
+  },
+  {
+   "w": "kilometres",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.259,
+   "e": 16.723
+  },
+  {
+   "w": "away,",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.758,
+   "e": 16.967
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.025,
+   "e": 17.095
+  },
+  {
+   "w": "blast",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.141,
+   "e": 17.455
+  },
+  {
+   "w": "burst",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.559,
+   "e": 17.85
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.896,
+   "e": 18.0
+  },
+  {
+   "w": "eardrums",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.059,
+   "e": 18.488
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.523,
+   "e": 18.616
+  },
+  {
+   "w": "burned",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.674,
+   "e": 18.941
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.976,
+   "e": 19.057
+  },
+  {
+   "w": "upper",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.092,
+   "e": 19.266
+  },
+  {
+   "w": "body.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.312,
+   "e": 19.603
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 19.86,
+   "e": 19.964
+  },
+  {
+   "w": "spent",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.011,
+   "e": 20.255
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.289,
+   "e": 20.359
+  },
+  {
+   "w": "night",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.417,
+   "e": 20.603
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.638,
+   "e": 20.696
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.742,
+   "e": 20.765
+  },
+  {
+   "w": "shelter.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 20.823,
+   "e": 21.23
+  },
+  {
+   "w": "Then,",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 21.507,
+   "e": 21.832
+  },
+  {
+   "w": "wrapped",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 21.948,
+   "e": 22.25
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 22.285,
+   "e": 22.343
+  },
+  {
+   "w": "bandages,",
+   "key": true,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 22.401,
+   "e": 22.923
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 23.115,
+   "e": 23.184
+  },
+  {
+   "w": "caught",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 23.231,
+   "e": 23.416
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 23.44,
+   "e": 23.463
+  },
+  {
+   "w": "train",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 23.498,
+   "e": 23.73
+  },
+  {
+   "w": "home,",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 23.788,
+   "e": 24.067
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 24.264,
+   "e": 24.357
+  },
+  {
+   "w": "Nagasaki.",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 24.415,
+   "e": 25.053
+  },
+  {
+   "w": "On",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.295,
+   "e": 25.469
+  },
+  {
+   "w": "August",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.55,
+   "e": 25.876
+  },
+  {
+   "w": "ninth,",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.945,
+   "e": 26.212
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 26.404,
+   "e": 26.473
+  },
+  {
+   "w": "went",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 26.52,
+   "e": 26.682
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 26.729,
+   "e": 26.88
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 26.926,
+   "e": 26.984
+  },
+  {
+   "w": "work,",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 27.042,
+   "e": 27.286
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 27.478,
+   "e": 27.617
+  },
+  {
+   "w": "told",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 27.675,
+   "e": 27.849
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 27.884,
+   "e": 27.965
+  },
+  {
+   "w": "boss",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.023,
+   "e": 28.279
+  },
+  {
+   "w": "one",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.349,
+   "e": 28.569
+  },
+  {
+   "w": "bomb",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.616,
+   "e": 28.848
+  },
+  {
+   "w": "had",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 28.883,
+   "e": 28.975
+  },
+  {
+   "w": "destroyed",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 29.01,
+   "e": 29.382
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 29.405,
+   "e": 29.44
+  },
+  {
+   "w": "whole",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 29.498,
+   "e": 29.777
+  },
+  {
+   "w": "city.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 29.823,
+   "e": 30.113
+  },
+  {
+   "w": "\"I",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 30.363,
+   "e": 30.421
+  },
+  {
+   "w": "think",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 30.537,
+   "e": 30.712
+  },
+  {
+   "w": "you've",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 30.746,
+   "e": 30.944
+  },
+  {
+   "w": "gone",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 30.979,
+   "e": 31.222
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 31.257,
+   "e": 31.281
+  },
+  {
+   "w": "little",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 31.327,
+   "e": 31.548
+  },
+  {
+   "w": "mad.\"",
+   "key": true,
+   "hot": true,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 31.571,
+   "e": 32.0
+  },
+  {
+   "w": "Then,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.845,
+   "e": 33.17
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.298,
+   "e": 33.414
+  },
+  {
+   "w": "same",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.472,
+   "e": 33.739
+  },
+  {
+   "w": "white",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.785,
+   "e": 34.018
+  },
+  {
+   "w": "light.",
+   "key": true,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 34.064,
+   "e": 34.296
+  },
+  {
+   "w": "\"I",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.546,
+   "e": 34.616
+  },
+  {
+   "w": "thought",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.743,
+   "e": 34.999
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 35.057,
+   "e": 35.126
+  },
+  {
+   "w": "mushroom",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 35.173,
+   "e": 35.544
+  },
+  {
+   "w": "cloud",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 35.602,
+   "e": 35.881
+  },
+  {
+   "w": "had",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 35.928,
+   "e": 36.02
+  },
+  {
+   "w": "followed",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 36.09,
+   "e": 36.45
+  },
+  {
+   "w": "me",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 36.496,
+   "e": 36.601
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 36.659,
+   "e": 36.821
+  },
+  {
+   "w": "Hiroshima.\"",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 36.88,
+   "e": 37.506
+  },
+  {
+   "w": "Again,",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 37.731,
+   "e": 38.091
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.242,
+   "e": 38.323
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.381,
+   "e": 38.509
+  },
+  {
+   "w": "three",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.567,
+   "e": 38.788
+  },
+  {
+   "w": "kilometres",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.834,
+   "e": 39.31
+  },
+  {
+   "w": "away,",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.356,
+   "e": 39.681
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.923,
+   "e": 40.063
+  },
+  {
+   "w": "this",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.121,
+   "e": 40.295
+  },
+  {
+   "w": "time",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.353,
+   "e": 40.713
+  },
+  {
+   "w": "hills",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.829,
+   "e": 41.131
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 41.189,
+   "e": 41.317
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 41.363,
+   "e": 41.386
+  },
+  {
+   "w": "concrete",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 41.444,
+   "e": 41.92
+  },
+  {
+   "w": "stairwell",
+   "key": true,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 41.955,
+   "e": 42.361
+  },
+  {
+   "w": "shielded",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 42.42,
+   "e": 42.814
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 42.849,
+   "e": 42.919
+  },
+  {
+   "w": "office.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 42.977,
+   "e": 43.383
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 43.625,
+   "e": 43.741
+  },
+  {
+   "w": "ran",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 43.8,
+   "e": 44.008
+  },
+  {
+   "w": "home",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 44.067,
+   "e": 44.264
+  },
+  {
+   "w": "through",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 44.299,
+   "e": 44.461
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 44.485,
+   "e": 44.554
+  },
+  {
+   "w": "ruins.",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 44.601,
+   "e": 44.972
+  },
+  {
+   "w": "His",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.219,
+   "e": 45.37
+  },
+  {
+   "w": "wife",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.428,
+   "e": 45.684
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.718,
+   "e": 45.8
+  },
+  {
+   "w": "son",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.858,
+   "e": 46.02
+  },
+  {
+   "w": "were",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 46.078,
+   "e": 46.241
+  },
+  {
+   "w": "alive.",
+   "key": true,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 46.276,
+   "e": 46.694
+  },
+  {
+   "w": "For",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 46.936,
+   "e": 47.098
+  },
+  {
+   "w": "weeks,",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 47.156,
+   "e": 47.412
+  },
+  {
+   "w": "radiation",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 47.505,
+   "e": 47.992
+  },
+  {
+   "w": "sickness",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 48.05,
+   "e": 48.375
+  },
+  {
+   "w": "kept",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 48.422,
+   "e": 48.608
+  },
+  {
+   "w": "him",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 48.631,
+   "e": 48.701
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 48.747,
+   "e": 48.805
+  },
+  {
+   "w": "bed",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 48.863,
+   "e": 48.979
+  },
+  {
+   "w": "with",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 49.014,
+   "e": 49.119
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 49.153,
+   "e": 49.177
+  },
+  {
+   "w": "fever.",
+   "key": true,
+   "hot": true,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 49.223,
+   "e": 49.536
+  },
+  {
+   "w": "In",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 49.971,
+   "e": 50.122
+  },
+  {
+   "w": "2009,",
+   "key": true,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 50.18,
+   "e": 50.993
+  },
+  {
+   "w": "Japan",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.051,
+   "e": 51.387
+  },
+  {
+   "w": "made",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.457,
+   "e": 51.62
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.643,
+   "e": 51.701
+  },
+  {
+   "w": "official:",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.736,
+   "e": 52.154
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 52.371,
+   "e": 52.475
+  },
+  {
+   "w": "only",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 52.533,
+   "e": 52.719
+  },
+  {
+   "w": "recognized",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 52.777,
+   "e": 53.242
+  },
+  {
+   "w": "survivor",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 53.265,
+   "e": 53.683
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 53.764,
+   "e": 53.845
+  },
+  {
+   "w": "both",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 53.903,
+   "e": 54.112
+  },
+  {
+   "w": "bombs.",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 54.17,
+   "e": 54.53
+  },
+  {
+   "w": "Not",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 54.802,
+   "e": 54.988
+  },
+  {
+   "w": "mad.",
+   "key": true,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 55.046,
+   "e": 55.371
+  },
+  {
+   "w": "Would",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 55.628,
+   "e": 55.814
+  },
+  {
+   "w": "you",
+   "key": true,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 55.849,
+   "e": 55.918
+  },
+  {
+   "w": "have",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 55.953,
+   "e": 56.058
+  },
+  {
+   "w": "believed",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.093,
+   "e": 56.383
+  },
+  {
+   "w": "him?",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.418,
+   "e": 56.534
+  }
+ ]
+}

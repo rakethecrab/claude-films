@@ -1,0 +1,229 @@
+{
+ "film": "twobombs",
+ "fps": 60,
+ "duration": 3449,
+ "marks": {
+  "DURATION": 3449,
+  "FPS": 60,
+  "QUESTION_FRAME": 3334
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "swoosh",
+   "frame": 176
+  },
+  {
+   "name": "blast",
+   "frame": 906
+  },
+  {
+   "name": "ring",
+   "frame": 953,
+   "dur": 2.6
+  },
+  {
+   "name": "swoosh",
+   "frame": 1180
+  },
+  {
+   "name": "swoosh",
+   "frame": 1278
+  },
+  {
+   "name": "trainclack",
+   "frame": 1286,
+   "dur": 3.8
+  },
+  {
+   "name": "blast",
+   "frame": 2025
+  },
+  {
+   "name": "bigcrack",
+   "frame": 2034
+  },
+  {
+   "name": "swoosh",
+   "frame": 2252
+  },
+  {
+   "name": "swoosh",
+   "frame": 2986
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 87,
+   "i": 0,
+   "set": "office",
+   "act": "open"
+  },
+  {
+   "from": 87,
+   "to": 184,
+   "i": 0,
+   "set": "office",
+   "act": "open"
+  },
+  {
+   "from": 184,
+   "to": 277,
+   "i": 1,
+   "set": "street",
+   "act": "street"
+  },
+  {
+   "from": 277,
+   "to": 485,
+   "i": 1,
+   "set": "street",
+   "act": "street"
+  },
+  {
+   "from": 485,
+   "to": 641,
+   "i": 2,
+   "set": "street",
+   "act": "home"
+  },
+  {
+   "from": 641,
+   "to": 744,
+   "i": 3,
+   "set": "street",
+   "act": "stamp"
+  },
+  {
+   "from": 744,
+   "to": 810,
+   "i": 3,
+   "set": "street",
+   "act": "back"
+  },
+  {
+   "from": 810,
+   "to": 953,
+   "i": 4,
+   "set": "street",
+   "act": "flash"
+  },
+  {
+   "from": 953,
+   "to": 1050,
+   "i": 5,
+   "set": "street",
+   "act": "burns"
+  },
+  {
+   "from": 1050,
+   "to": 1188,
+   "i": 5,
+   "set": "street",
+   "act": "burns"
+  },
+  {
+   "from": 1188,
+   "to": 1286,
+   "i": 6,
+   "set": "shelter",
+   "act": "night"
+  },
+  {
+   "from": 1286,
+   "to": 1451,
+   "i": 7,
+   "set": "train",
+   "act": "ride"
+  },
+  {
+   "from": 1451,
+   "to": 1514,
+   "i": 7,
+   "set": "train",
+   "act": "sign"
+  },
+  {
+   "from": 1514,
+   "to": 1658,
+   "i": 8,
+   "set": "office",
+   "act": "work"
+  },
+  {
+   "from": 1658,
+   "to": 1818,
+   "i": 8,
+   "set": "office",
+   "act": "work"
+  },
+  {
+   "from": 1818,
+   "to": 1967,
+   "i": 9,
+   "set": "office",
+   "act": "boss"
+  },
+  {
+   "from": 1967,
+   "to": 2069,
+   "i": 10,
+   "set": "office",
+   "act": "light"
+  },
+  {
+   "from": 2069,
+   "to": 2260,
+   "i": 11,
+   "set": "office",
+   "act": "after"
+  },
+  {
+   "from": 2260,
+   "to": 2614,
+   "i": 12,
+   "set": "explain",
+   "act": "why"
+  },
+  {
+   "from": 2614,
+   "to": 2709,
+   "i": 13,
+   "set": "ruins",
+   "act": "run"
+  },
+  {
+   "from": 2709,
+   "to": 2812,
+   "i": 14,
+   "set": "ruins",
+   "act": "alive"
+  },
+  {
+   "from": 2812,
+   "to": 2994,
+   "i": 15,
+   "set": "sickbed",
+   "act": "sick"
+  },
+  {
+   "from": 2994,
+   "to": 3334,
+   "i": 16,
+   "set": "today",
+   "act": "today"
+  },
+  {
+   "from": 3334,
+   "to": 3449,
+   "i": 18,
+   "set": "today",
+   "act": "end"
+  }
+ ]
+}
