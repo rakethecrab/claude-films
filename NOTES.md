@@ -14,6 +14,8 @@
 - Uploaded 2026-11-29: UNDER THE ICE v4.1 to YouTube as PRIVATE https://youtube.com/shorts/3zAP9FlTKP4 (make public
   after the checks) and to TikTok as an inbox draft. Staging: commit the mp4 to media/, fetch it in the Composio
   workbench from raw.githubusercontent, upload_local_file -> s3key.
+- Uploaded 2026-11-29: THE SECOND BOMB (Yamaguchi) to YouTube as PRIVATE https://youtube.com/shorts/oCQuyh-9bcQ and to
+  TikTok as an inbox draft.
 - Next: pick a new story (ideas already pitched are listed at the bottom; list 3 is the newest, unused except Apollo 13).
 - New film in 4 commands: `scripts/new_film.py` -> `voice/tts_eleven.py` -> `scripts/review.py` -> `scripts/finish.py`.
 - If the workspace is fresh: `npm install`, then `pip install numpy scipy soundfile` (plus `kokoro-onnx sherpa-onnx` only
