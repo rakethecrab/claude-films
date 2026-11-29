@@ -4,8 +4,9 @@
 // (tl.idx("flip"), tl.start("flip"), tl.shot("flip")), so script edits never break counters, music or sound cues.
 export const FPS = 60;
 export const f = (s: number) => Math.round(s * FPS);
-export type Cam = { x: number; y: number; z: number };
-export const C = (x: number, y: number, z: number): Cam => ({ x, y, z });
+export type Cam = { x: number; y: number; z: number; r?: number };
+/** camera: look at world (x, y) with zoom z; optional roll r in degrees (a tilted, tense angle) */
+export const C = (x: number, y: number, z: number, r?: number): Cam => (r === undefined ? { x, y, z } : { x, y, z, r });
 export type PopColor = "amber" | "red" | "white";
 export type ShotMark =
   | { type: "circle"; x: number; y: number; r: number; color?: PopColor; at?: number }
@@ -17,6 +18,8 @@ export type BaseSpec = {
   say?: string;
   /** whip-pan into this shot: a fast slide from that side with motion blur (about 1 cut in 3) */
   whip?: "left" | "right" | "up" | "down";
+  /** full-screen films: the colour key of this shot (warm, cold, red, clinic, gold, night) */
+  grade?: string;
   /** start the `to:` move this many seconds into the shot (hold, then move), e.g. a pan from one subject to the next */
   moveAt?: number;
   /** no cut: this sentence continues the previous shot (for very short lines; a shot should last >= 0.9 s) */
@@ -30,7 +33,7 @@ export type BaseSpec = {
   /** an INSERT: a second cut inside this sentence that shows something new (a close-up of the crack, the hands, the
    * monitor), `at` seconds after the cut. Same set; optional own act, camera move, marks, shake. Use instead of
    * splitLongerThan (user: never cut just to re-frame the same thing; move the camera instead). */
-  insert?: { at: number; cam: Cam; to?: Cam; moveSecs?: number; ease?: BaseSpec["ease"]; act?: string; marks?: ShotMark[]; whip?: BaseSpec["whip"]; rumble?: BaseSpec["rumble"] };
+  insert?: { at: number; cam: Cam; to?: Cam; moveSecs?: number; ease?: BaseSpec["ease"]; act?: string; grade?: string; marks?: ShotMark[]; whip?: BaseSpec["whip"]; rumble?: BaseSpec["rumble"] };
 };
 export type Sentence = { id: string; beat: number; s: number; e: number; text: string; tag?: string };
 export type Word = { w: string; s: number; e: number; key: boolean; hot?: boolean; sent: string; beat: number };
@@ -71,7 +74,7 @@ export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], 
     if (ins) {
       const at = Math.min(sh.to - 6, sh.from + Math.round(ins.at * FPS));
       CUTS.push({ ...sh, to: at, popUntil: sh.to });
-      CUTS.push({ ...sh, spec: { ...sh.spec, act: ins.act ?? sh.spec.act, cam: ins.cam, to: ins.to, moveSecs: ins.moveSecs, ease: ins.ease, whip: ins.whip, rumble: ins.rumble, hit: undefined, marks: ins.marks, insert: undefined },
+      CUTS.push({ ...sh, spec: { ...sh.spec, act: ins.act ?? sh.spec.act, grade: ins.grade ?? sh.spec.grade, cam: ins.cam, to: ins.to, moveSecs: ins.moveSecs, ease: ins.ease, whip: ins.whip, rumble: ins.rumble, hit: undefined, marks: ins.marks, insert: undefined },
         from: at, tOffset: (at - sh.from) / FPS, popUntil: sh.to, popAt: sh.popAt });
       return;
     }

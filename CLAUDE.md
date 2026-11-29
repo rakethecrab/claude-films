@@ -10,6 +10,44 @@ These rules may evolve: whenever a change makes the films look or sound better, 
 
 **The #1 rule: hold attention.** A word on screen from the first frame, a camera that keeps moving, cuts that show something new, no dead air, no empty frames.
 
+## v4 FULL-SCREEN FORMAT (the default since UNDER THE ICE v4, from reference study 2: `reports/reference-study-2/`)
+The user approved ALL of these after a 12-agent study of why the reference Shorts beat ours. They override the older
+sections below where they conflict (the older rules stay for the posted films and for any detail not covered here).
+- **Picture**: full-screen 1080x1920 (`src/shared/v4/FullFilm.tsx`): the world is shown 1:1 around the camera
+  point (zoom 1 = world x cam±540, y cam±960), so sets are drawn TALL (y about -1000..2000). No permanent title
+  header; a small HUD (1-2 *emotional* counters, top-left), big outlined captions (Inter 900, ~88 px, y ~1160),
+  pops in PHONE pixels (x 120..900, y ~420), a name card for real people when they first appear or speak, and an
+  end card (FOLLOW pill). Safe area: x 120..900, top 200, keep the bottom ~350 px for the Shorts UI.
+- **Packaging**: every film has an upload `title` in films.json: a paradox ("Her Heart Stopped for 3 Hours. The Ice
+  Saved Her."), and the FIRST spoken line says the same paradox (≤ 3.5 s, the most striking number in it).
+- **Script** (true stories): **third person past tense** ("She slipped..."); 190-220 words, flowing sentences joined
+  by but/so/because, 1-3-word fragments only for punches; a plant early that pays off at the end (callback);
+  at least one **documented quote** voiced by a second ElevenLabs voice (`@name "..."` + `eleven.voices`), never an
+  invented quote; one sentence that explains WHY they survived (drawn as an explainer infographic); end on the
+  callback + a question to the viewer. Numbers are captioned as digits: `<thirteen point seven degrees|*13.7°C*>`.
+- **Voice**: ~200-245 wpm (genre leader ~240), ElevenLabs speed ~1.18, style ~0.45, `max_gap` 0.1, at most 2-4
+  written pauses (one ~1.2 s silence before the payoff line). Mix `voice_chain: "natural"` (keeps the dynamics,
+  warms Liam: -2.5 dB at 3.2 kHz, +1.5 dB at 350 Hz, 2:1 only on the top peaks).
+- **Characters**: expression presets (`expr`: shock, grimace, panic, cry, joy, pain; sweat and tears) on every
+  emotional beat, two characters in a frame show different emotions; idle life from `fig()` (look darts every
+  ~1 s, 1-3 px sway that MOVES, never pulses); what the narration names happens on screen (grab, pull, CPR, cut).
+- **Shots**: ≥ 30 % close-ups (a face filling 25-45 % of the width), wides only to establish; every cut shows
+  something new; shot lengths vary (some 0.8 s punches, ≥ 2 holds of 3 s+); 6+ places per film; never more than
+  4 shots in a row with the same set+angle+scale. `python3 scripts/review.py <film> --cuts` shows every cut.
+- **Colour keys** per chapter (`grade:` on a Spec: warm, cold, red, night, clinic, gold) + the sets' own light:
+  warm backstory, cold ordeal, red at the worst moment, night rescue, clinical hospital, gold payoff. (Replaces
+  "mid-key indigo night, never warm".) Always-on particles in 2 depths (snow, silt, dust, streaks) and a blurred
+  foreground layer in every set.
+- **Music** (`audio/<film>/music.py`): a NEW key/tempo per film, half-time 70-84 BPM, built in sections keyed to
+  the tags; sine sub 40-80 Hz + dark detuned pad + a quiet noise "air" texture (the gaps are never empty); soft
+  swung drums only in the tense middle; sub booms on 4-6 story hits; short drop-outs before punch lines; a riser
+  cut dead into the one silence; a lift to major at the payoff. Mix: `music_lu` -13.5, `duck_db` -3.5,
+  `music_hp` 30, `music_side` 1.0, `music_dip` 2.5. (Replaces the 90-110 BPM 8th-note groove, "no swells".)
+- **Ambience**: a quiet bed per place from `ambience()` in music.py (wind, under-ice rumble, cabin, room tone),
+  `amb_lu` about -27. (Replaces "no ambience bed".)
+- **SFX**: layered story sounds with a low body (`sfx_hp` 40): `bigcrack`, `bigsplash`, `chops2`, `swoosh` on new
+  places, monitor `flatline`/`beeps`, `rotor`; ≤ 16/min. build.py checks the bed between words (low end and air).
+
 ## FORMAT (vertical, the default since AIR POCKET)
 - **1080x1920, 60 fps** (`src/shared/v3/Vertical.tsx`), on pure black (user's choice after watching on a phone):
   - **Hook title**: **EXACTLY 2 lines, never wrapped**, BIG and at eye level, **kept 120 px away from the screen edges** so it reads at a glance (block centred at y ~400): line 1 the setup in bright near-white (`TITLE_WHITE` `#ECEFF5`, ~80 px), **line 2 the punch in DEEP RED** (`ACCENT.deepRed` `#D0202E`, ~92 px, red glow). Keep the words SHORT: **line 1 ≤ 18 characters, line 2 ≤ 16** (e.g. "SUNK 30 METERS." / "STILL INSIDE."); `new_film.py` refuses longer ones and `finish.py` checks them. `Header` throws if it isn't 2 lines. It may flip **once** at the payoff (line 2 → amber).

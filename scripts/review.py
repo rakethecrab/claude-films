@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--shots", default="")
     ap.add_argument("--at", type=float, default=0.75)
     ap.add_argument("--scale", type=float, default=0.3)
+    ap.add_argument("--cuts", action="store_true", help="one still per cut (inserts included) instead of per sentence")
     args = ap.parse_args()
 
     films = json.load(open(os.path.join(ROOT, "films.json")))
@@ -57,6 +58,14 @@ def main():
     ends = starts[1:] + [end]
     shots = parse_shots(args.shots, len(S))
     frames = [int(starts[i] + (ends[i] - starts[i]) * args.at) for i in shots]
+    cut_labels = {}
+    if args.cuts:  # one still per CUT (inserts included), from the timeline export
+        subprocess.run(["node", "scripts/export-timeline.mjs", args.film], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        cuts = json.load(open(os.path.join(ROOT, "audio", args.film, "events.json")))["cuts"]
+        cuts = [c for c in cuts if c["i"] in shots]
+        frames = [int(c["from"] + (c["to"] - c["from"]) * args.at) for c in cuts]
+        shots = [c["i"] for c in cuts]
+        cut_labels = {fr: f"{c['set']}/{c['act']}" for fr, c in zip(frames, cuts)}
 
     out = os.path.join(ROOT, "out", "review", args.film)
     os.makedirs(out, exist_ok=True)
@@ -75,7 +84,7 @@ def main():
         lab = Image.new("RGB", (im.width, 40), (20, 20, 28))
         d = ImageDraw.Draw(lab)
         tag = f" {{{S[i]['tag']}}}" if "tag" in S[i] else ""
-        text = f"{i}{tag} {S[i]['text']}"
+        text = f"{i}{tag} [{cut_labels[fr]}] {S[i]['text']}" if fr in cut_labels else f"{i}{tag} {S[i]['text']}"
         lines = textwrap.wrap(text, 34)[:2]
         for li, line in enumerate(lines):
             d.text((6, 3 + li * 18), line, font=font, fill=(235, 235, 245) if li == 0 else (200, 200, 215))

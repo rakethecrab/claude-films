@@ -136,7 +136,8 @@ def main(film):
     outdoor = make_ir(1.1, seed=7, hf=1.6, pre=0.02)
     sfx = dry + convolve_st(send, outdoor) * sfx_ir
     if v2:
-        sfx = hp(sfx, 120, 2)
+        sfx = hp(sfx, mixcfg.get("sfx_hp", 120), 2)  # v4: 40 Hz so story sounds keep their low body
+    sfx *= dbg(mixcfg.get("sfx_gain", 0.0))
 
     # ---- ambience: night wind, softer under the title card
     wind = sfx_lib.wind_bed(dur, np.random.default_rng(seed_of(film, "wind"))) * (1.0 if wind_on else 0.0)
@@ -155,16 +156,34 @@ def main(film):
         hall = make_ir(1.2, seed=11, hf=1.5, pre=0.02)
     music = music + convolve_st(music, hall) * music_hall
     if v2:
-        music = hp(music, 60, 2)
+        music = hp(music, mixcfg.get("music_hp", 60), 2)
         music = peq(music, 250, -2.0, 0.8)
-        mid, side = (music[0] + music[1]) / 2, (music[0] - music[1]) / 2 * 0.5
+        if mixcfg.get("music_dip", 0):  # v4: a dip where the voice lives, so the music can be louder
+            music = peq(music, 2200, -abs(mixcfg["music_dip"]), 0.9)
+        mid, side = (music[0] + music[1]) / 2, (music[0] - music[1]) / 2 * mixcfg.get("music_side", 0.5)
         music = np.stack([mid + side, mid - side])
     music *= dbg(TARGET_LUFS + music_lu - integrated(music))
+    # v4: a quiet ambience bed per place (the film's music.py may define ambience(marks, dur))
+    amb = np.zeros((2, N))
+    if hasattr(music_mod, "ambience") and "amb_lu" in mixcfg:
+        a_ = music_mod.ambience(marks, dur)[:, :N]
+        amb[:, : a_.shape[1]] = a_
+        amb = hp(amb, 40, 2)
+        amb *= dbg(TARGET_LUFS + mixcfg["amb_lu"] - integrated(amb))
 
     # ---- voice: narrator on top, a touch of room, music ducks under it
     has_voice = speaking.any() and np.abs(voice).max() > 1e-6  # a silent placeholder voice (new film) is skipped
     if has_voice:
-        if v2 and mixcfg.get("voice_chain", "kokoro") == "light":
+        if v2 and mixcfg.get("voice_chain") == "natural":
+            # v4 (reference study 2): keep the voice's dynamics (stressed words must stand out), warm it a little:
+            # high-pass, -2.5 dB at 2.5-4 kHz (Liam is bright), +1.5 dB at 350 Hz, gentle 2:1 only on the top peaks
+            voice = hp(voice, 70, 4)
+            voice = peq(voice, 3200, -2.5, 0.8)
+            voice = peq(voice, 350, +1.5, 0.9)
+            rms = np.sqrt(np.maximum(ndimage.uniform_filter1d(voice ** 2, ns(0.03), axis=-1), 0)) + 1e-9
+            thr = np.percentile(rms[rms > 1e-4], 88)
+            voice = voice * ndimage.uniform_filter1d(np.where(rms > thr, (thr / rms) ** 0.5, 1.0), ns(0.01), axis=-1)
+        elif v2 and mixcfg.get("voice_chain", "kokoro") == "light":
             # ElevenLabs is already clean: just a high-pass and 3:1 levelling
             voice = hp(voice, 80, 4)
             rms = np.sqrt(np.maximum(ndimage.uniform_filter1d(voice ** 2, ns(0.03), axis=-1), 0)) + 1e-9
@@ -186,7 +205,7 @@ def main(film):
         else:
             voice = voice + convolve_st(voice[0], make_ir(0.5, seed=5, hf=2.0, pre=0.01)) * 0.08
         voice *= dbg(VOICE_LUFS - integrated(voice))
-        if mixcfg.get("voice_chain") == "light":
+        if mixcfg.get("voice_chain") in ("light", "natural"):
             voice, _ = limiter(voice, ceil_db=-4.0)  # catch the fast consonant peaks so the master limiter stays gentle
         # smooth duck envelope: 80 ms attack before words, 350 ms release after
         env = ndimage.maximum_filter1d(speaking, ns(0.16))
@@ -194,7 +213,7 @@ def main(film):
         music *= dbg(duck_db * env)[None, :]
 
     # ---- master: loudness then true-peak limiter, iterate so the result lands on target
-    mix = sfx + wind + music + voice
+    mix = sfx + wind + music + voice + amb
     gain = TARGET_LUFS - integrated(mix)
     for _ in range(4):
         out, g = limiter(mix * dbg(gain))
@@ -215,7 +234,7 @@ def main(film):
         f"- Integrated {integrated(out):.1f} LUFS (target {TARGET_LUFS}), true peak {true_peak(out):.1f} dBTP "
         f"(ceiling {CEIL_DBTP}), LRA {lra(out):.1f} LU, max momentary {momentary_max(out):.1f} LUFS",
         f"- Limiter: max gain reduction {-20 * np.log10(g.min()):.1f} dB",
-        f"- Stems (pre-master): voice {integrated(voice) if has_voice else float('nan'):.1f}, sfx {integrated(sfx):.1f}, wind {integrated(wind):.1f}, music {integrated(music):.1f} LUFS",
+        f"- Stems (pre-master): voice {integrated(voice) if has_voice else float('nan'):.1f}, sfx {integrated(sfx):.1f}, wind {integrated(wind):.1f}, music {integrated(music):.1f}, ambience {integrated(amb) if np.abs(amb).max() > 0 else float('nan'):.1f} LUFS",
         f"- {len(data['events'])} sound events: " + ", ".join(sorted({e['name'] for e in data['events']})),
     ]
     # ---- automatic checks (pass/fail)
@@ -228,6 +247,16 @@ def main(film):
         f"{ok(-20 * np.log10(g.min()) <= 3.0)}  limiter {-20 * np.log10(g.min()):.1f} dB (<= 3)",
         f"{ok(per_min <= 16.5)}  sound effects {n_sfx} = {per_min:.1f}/min (<= 16)",
     ]
+    # v4: the bed between words must be full (reference: 63 Hz and 8 kHz stay within ~10-20 dB of the voice)
+    if has_voice:
+        gaps = (ndimage.maximum_filter1d(speaking, ns(0.1)) < 0.5)
+        bed = (out - 0)[:, gaps] if gaps.any() else out
+        vb = (voice)[:, speaking > 0.5]
+        band = lambda x, lo, hi: 10 * np.log10(np.mean(bp(x.mean(0), lo, hi, 2) ** 2) + 1e-12)
+        low = band(bed, 45, 90) - band(vb, 100, 4000)
+        high = band(bed, 6000, 11000) - band(vb, 100, 4000)
+        chk.append(f"{ok(low > -24)}  low end between words: {low:.0f} dB re voice (> -24)")
+        chk.append(f"{ok(high > -36)}  air between words: {high:.0f} dB re voice (> -36)")
     sil = mixcfg.get("silence")
     T = {}
     if sil:

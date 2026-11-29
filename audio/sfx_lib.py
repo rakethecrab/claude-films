@@ -492,3 +492,76 @@ REGISTRY.update({
     "sawing": (lambda r, e: sawing(r, e.get("dur", 1.0)), -19.0, 0.1),
     "chops": (lambda r, e: chops(r, e.get("dur", 1.0)), -15.0, 0.1),
 })
+
+
+# ---------------------------------------------------------------- v4 (reference study 2): LAYERED story sounds
+# Every story sound has a low BODY (no high-pass), a mid layer and a high texture, and reaches voice level.
+def _body(r, f0=60, dur=0.5, tau=0.18):
+    t = tt(dur)
+    return np.sin(phase(f0 + 50 * np.exp(-t / 0.03))) * np.exp(-t / tau)
+
+
+def swoosh(r):
+    """transition swoosh for new places: a 15 kHz -> 6 kHz falling noise sweep + a low thud at the end"""
+    dur = 0.55
+    n = ns(dur)
+    t = np.arange(n) / SR
+    u = t / dur
+    x = colored(n, r, 0.2)
+    hi = bp(x, 7000, 15000, 2) * (1 - u) + bp(x, 3000, 7000, 2) * u
+    env = np.sin(np.pi * np.clip(u, 0, 1)) ** 1.4
+    y = hi * env * 0.8
+    th = _body(r, 55, 0.4, 0.12)
+    a = ns(dur * 0.62)
+    y[a:a + len(th)] += th[: n - a] * 0.9
+    return fades(y, 0.002, 0.03)
+
+
+def big_crack(r):
+    """ice giving way: a sharp crack + a deep body + a spreading crackle"""
+    y = np.zeros(ns(1.0))
+    c = ice_crack(r)
+    y[: len(c)] += c
+    b = _body(r, 48, 0.8, 0.25)
+    y[: len(b)] += b * 0.9
+    g = _grains(0.6, r, 300, 2500, 9000, 0.004)
+    y[ns(0.05): ns(0.05) + len(g)] += g[: len(y) - ns(0.05)] * 0.4
+    return fades(y, 0.0003, 0.1)
+
+
+def big_splash(r):
+    """a body breaking through into water: splash + low plunge + bubbles"""
+    s_ = water_splash(r)
+    y = np.zeros(max(len(s_), ns(1.2)) if s_.ndim == 1 else ns(1.2))
+    s_ = s_ if s_.ndim == 1 else s_.mean(axis=0)
+    y[: len(s_)] += s_
+    b = _body(r, 70, 0.7, 0.2)
+    y[: len(b)] += b * 0.8
+    t = tt(0.9)
+    bub = np.zeros(len(t))
+    for i in range(10):
+        a = ns(0.15 + r.uniform(0, 0.7))
+        f = r.uniform(400, 1100)
+        tt2 = np.arange(ns(0.05)) / SR
+        blip = np.sin(TAU * f * (1 + 2 * tt2) * tt2) * np.exp(-tt2 / 0.015)
+        bub[a:a + len(blip)] += blip[: len(bub) - a] * 0.25
+    y[ns(0.2): ns(0.2) + len(bub)] += bub[: len(y) - ns(0.2)]
+    return fades(y, 0.0005, 0.1)
+
+
+def heavy_chops(r, dur=1.0, n_hits=3):
+    """shovel blows on ice, each with a crack, a thud body and chips"""
+    y = np.zeros(ns(dur) + SR)
+    for i in range(n_hits):
+        a = ns(i * dur / n_hits)
+        for part, k in ((ice_crack(r), 0.7), (_body(r, 75, 0.35, 0.08), 1.0), (_grains(0.25, r, 500, 2000, 8000, 0.003), 0.35)):
+            y[a:a + len(part)] += part[: len(y) - a] * k
+    return y
+
+
+REGISTRY.update({
+    "swoosh": (lambda r, e: swoosh(r), -9.0, 0.05),
+    "bigcrack": (lambda r, e: big_crack(r), -4.0, 0.1),
+    "bigsplash": (lambda r, e: big_splash(r), -5.0, 0.1),
+    "chops2": (lambda r, e: heavy_chops(r, e.get("dur", 1.0)), -6.0, 0.1),
+})

@@ -1,17 +1,12 @@
 import React from "react";
-import { ACCENT } from "../../shared/v2/Frame";
-import { VerticalFilm } from "../../shared/v3/VerticalFilm";
-import { TITLE_WHITE } from "../../shared/v3/Vertical";
+import { FullFilm } from "../../shared/v4/FullFilm";
 import { SETS } from "./sets";
-import { counters, CUTS, DURATION, FLIP_FRAME, KEY_COLORS, SHOTS, WORDS } from "./timeline";
+import { CUTS, DURATION, hud, KEY_COLORS, LABELS, QUESTION_FRAME, SHOTS, WORDS } from "./timeline";
 
 export const UNDERTHEICE_DURATION = DURATION;
 
-// title: EXACTLY 2 short lines (<= 18 / <= 16 chars): line 1 near-white, line 2 the punch in DEEP RED. Optional flip at FLIP_FRAME.
-const LINE1 = "80 MIN UNDER ICE.";
-const LINE2 = "HEART STOPPED.";
+// UNDER THE ICE v4: full-screen (reference study 2). Title for the upload (films.json): the paradox, spoken as line 1.
 export const UnderTheIce: React.FC = () => (
-  <VerticalFilm shots={SHOTS} cuts={CUTS} motion sets={SETS} words={WORDS} keyColors={KEY_COLORS} duration={DURATION} counters={counters} audio="audio/undertheice-film.wav"
-    header={[[{ text: LINE1, color: TITLE_WHITE }], [{ text: LINE2, color: ACCENT.deepRed }]]}
-    headerAfter={{ frame: FLIP_FRAME, lines: [[{ text: LINE1, color: TITLE_WHITE }], [{ text: "AND IT BEATS.", color: ACCENT.amber }]] }} />
+  <FullFilm shots={SHOTS} cuts={CUTS} sets={SETS} words={WORDS} keyColors={KEY_COLORS} duration={DURATION} hud={hud} labels={LABELS}
+    end={{ from: QUESTION_FRAME, question: "" }} audio="audio/undertheice-film.wav" />
 );

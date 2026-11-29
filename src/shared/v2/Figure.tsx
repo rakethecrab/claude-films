@@ -36,6 +36,9 @@ export type Pose = {
   brow: number; browArch: number; mouth: number; mouthOpen: number; eyeOpen: number; look: number; headTilt: number;
   brokenLeg: boolean; headlamp: number; ropeItem: boolean;
   who: keyof typeof CAST; warm: number; t: number;
+  /** expression preset (reference study 2: big, readable emotions): shock = wide eyes, grimace = gritted teeth,
+   *  panic = wide eyes + sweat, cry = tears, joy = happy closed eyes + open smile, pain = squeezed eyes */
+  expr?: "shock" | "grimace" | "panic" | "cry" | "joy" | "pain";
 };
 export const basePose: Pose = {
   x: 0, y: 0, scale: 1, facing: 1, rotate: 0, squash: 1, mode: "stand",
@@ -284,19 +287,45 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
           <circle cx={hx} cy={hy} r={HEAD_R} fill={`url(#${id}h)`} />
           {/* face, 3/4 view */}
           <g transform={`translate(${hx + fx + p.look * 0.04 * D} ${hy + 0.02 * D})`}>
-            {[-0.18, 0.18].map((ex, i) => (
-              <g key={i}>
-                <ellipse cx={ex * D} cy={0} rx={0.062 * D} ry={eyeRy} fill={INK} />
-                {p.eyeOpen > 0.5 && <circle cx={ex * D + 0.022 * D} cy={-0.04 * D} r={0.024 * D} fill="#FFFFFF" opacity={0.95} />}
-              </g>
-            ))}
+            {[-0.18, 0.18].map((ex, i) => {
+              const ox = ex * D;
+              if (p.expr === "joy") return <path key={i} d={`M ${ox - 0.075 * D} ${0.02 * D} Q ${ox} ${-0.09 * D} ${ox + 0.075 * D} ${0.02 * D}`} stroke={INK} strokeWidth={0.05 * D} strokeLinecap="round" fill="none" />;
+              if (p.expr === "pain") {
+                const d = i === 0 ? 1 : -1; // > <
+                return <path key={i} d={`M ${ox - d * 0.07 * D} ${-0.06 * D} L ${ox + d * 0.06 * D} 0 L ${ox - d * 0.07 * D} ${0.06 * D}`} stroke={INK} strokeWidth={0.045 * D} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+              }
+              const big = p.expr === "shock" || p.expr === "panic";
+              const rx = 0.062 * D * (big ? 1.22 : 1);
+              const ry = eyeRy * (big ? 1.4 : 1);
+              return (
+                <g key={i}>
+                  {big && <ellipse cx={ox} cy={0} rx={rx * 1.55} ry={ry * 1.3} fill="#FFFFFF" />}
+                  <ellipse cx={ox} cy={0} rx={big ? rx * 0.7 : rx} ry={big ? ry * 0.75 : ry} fill={INK} />
+                  {p.eyeOpen > 0.5 && <circle cx={ox + 0.022 * D} cy={-0.04 * D} r={0.024 * D} fill="#FFFFFF" opacity={0.95} />}
+                </g>
+              );
+            })}
             {brow(-0.18 * D, -1)}
             {brow(0.18 * D, 1)}
-            {p.mouthOpen > 0.05 ? (
-              <ellipse cx={0} cy={0.25 * D} rx={0.07 * D} ry={(0.04 + p.mouthOpen * 0.06) * D} fill={INK} />
+            {p.expr === "grimace" ? (
+              <g>
+                <rect x={-0.13 * D} y={0.18 * D} width={0.26 * D} height={0.11 * D} rx={0.035 * D} fill={INK} />
+                <rect x={-0.115 * D} y={0.195 * D} width={0.23 * D} height={0.08 * D} rx={0.02 * D} fill="#FFFFFF" />
+                <line x1={-0.115 * D} y1={0.235 * D} x2={0.115 * D} y2={0.235 * D} stroke="#9AA0B4" strokeWidth={0.015 * D} />
+              </g>
+            ) : p.expr === "joy" ? (
+              <path d={`M ${-0.12 * D} ${0.19 * D} Q 0 ${0.36 * D} ${0.12 * D} ${0.19 * D} Z`} fill={INK} />
+            ) : p.mouthOpen > 0.05 || p.expr === "shock" || p.expr === "panic" ? (
+              <ellipse cx={0} cy={0.26 * D} rx={0.075 * D} ry={(0.045 + Math.max(p.mouthOpen, p.expr ? 0.6 : 0) * 0.065) * D} fill={INK} />
             ) : (
               <path d={`M ${-0.09 * D} ${0.24 * D} Q 0 ${0.24 * D + p.mouth * 0.09 * D} ${0.09 * D} ${0.24 * D}`} stroke={INK} strokeWidth={0.036 * D} strokeLinecap="round" fill="none" />
             )}
+            {(p.expr === "panic" || p.expr === "grimace") && (
+              <path d={`M ${0.36 * D} ${-0.34 * D} Q ${0.29 * D} ${-0.2 * D} ${0.36 * D} ${-0.16 * D} Q ${0.43 * D} ${-0.2 * D} ${0.36 * D} ${-0.34 * D} Z`} fill="#9FD3FF" stroke="#FFFFFF" strokeWidth={0.01 * D} />
+            )}
+            {p.expr === "cry" && [-0.18, 0.18].map((ex, i) => (
+              <path key={i} d={`M ${ex * D} ${0.06 * D} Q ${ex * D - 0.04 * D} ${0.17 * D} ${ex * D} ${0.2 * D} Q ${ex * D + 0.04 * D} ${0.17 * D} ${ex * D} ${0.06 * D} Z`} fill="#8FD0FF" />
+            ))}
           </g>
           {/* accessory = identity */}
           {cast.accessory === "beanie" && (

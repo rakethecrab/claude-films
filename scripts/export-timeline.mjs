@@ -27,6 +27,7 @@ const data = {
   marks: Object.fromEntries(Object.entries(t).filter(([, v]) => typeof v === "number")),
   scenes: t.SCENES ?? null,
   events: t.soundEvents(),
+  cuts: (t.CUTS ?? t.SHOTS ?? []).map((c) => ({ from: c.from, to: c.to, i: c.i, set: c.spec.set, act: c.spec.act })),
 };
 const dir = path.join(root, "audio", film);
 fs.mkdirSync(dir, { recursive: true });

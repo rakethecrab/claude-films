@@ -1,53 +1,65 @@
 {
- "duration": 52.461,
+ "duration": 57.488,
  "beats": [
   {
    "s": 0.12,
-   "e": 2.723
+   "e": 3.58
   },
   {
-   "s": 3.015,
-   "e": 8.243
+   "s": 3.677,
+   "e": 8.971
   },
   {
-   "s": 8.555,
-   "e": 13.436
+   "s": 9.063,
+   "e": 12.871
   },
   {
-   "s": 13.728,
-   "e": 16.655
+   "s": 12.963,
+   "e": 15.03
   },
   {
-   "s": 16.947,
-   "e": 19.408
+   "s": 15.122,
+   "e": 19.127
   },
   {
-   "s": 19.848,
-   "e": 23.353
+   "s": 19.219,
+   "e": 21.853
   },
   {
-   "s": 23.66,
-   "e": 29.107
+   "s": 21.945,
+   "e": 25.637
   },
   {
-   "s": 29.399,
-   "e": 32.342
+   "s": 25.744,
+   "e": 30.739
   },
   {
-   "s": 32.678,
-   "e": 36.295
+   "s": 31.039,
+   "e": 35.079
   },
   {
-   "s": 36.622,
-   "e": 41.49
+   "s": 35.324,
+   "e": 37.182
   },
   {
-   "s": 41.782,
-   "e": 45.196
+   "s": 37.274,
+   "e": 40.199
   },
   {
-   "s": 45.518,
-   "e": 52.061
+   "s": 40.291,
+   "e": 45.526
+  },
+  {
+   "s": 45.638,
+   "e": 50.662
+  },
+  {
+   "s": 50.754,
+   "e": 56.152
+  },
+  {
+   "s": 56.244,
+   "e": 57.138
   }
  ],
  "sentences": [
@@ -55,1370 +67,1879 @@
    "id": "0.0",
    "beat": 0,
    "s": 0.12,
-   "e": 1.177,
-   "text": "You're under the ice.",
+   "e": 3.58,
+   "text": "Her heart stopped for over three hours, and the ice that stopped it is what saved her.",
    "tag": "hook"
-  },
-  {
-   "id": "0.1",
-   "beat": 0,
-   "s": 1.469,
-   "e": 2.723,
-   "text": "And your heart has stopped.",
-   "tag": "stopped"
   },
   {
    "id": "1.0",
    "beat": 1,
-   "s": 3.015,
-   "e": 4.769,
-   "text": "Norway, nineteen ninety-nine.",
+   "s": 3.677,
+   "e": 5.303,
+   "text": "May 1999, Norway.",
    "tag": "backstory"
   },
   {
    "id": "1.1",
    "beat": 1,
-   "s": 5.061,
-   "e": 6.663,
-   "text": "You're Anna, a doctor."
-  },
-  {
-   "id": "1.2",
-   "beat": 1,
-   "s": 7.0,
-   "e": 8.243,
-   "text": "Skiing with two friends."
+   "s": 5.395,
+   "e": 8.971,
+   "text": "Anna B\u00e5genholm, a young doctor, was skiing with two friends, both doctors."
   },
   {
    "id": "2.0",
    "beat": 2,
-   "s": 8.555,
-   "e": 9.879,
-   "text": "By a waterfall, you fall.",
+   "s": 9.063,
+   "e": 12.871,
+   "text": "By a waterfall, she slipped and went head first through the ice, trapped between ice and rock.",
    "tag": "danger"
-  },
-  {
-   "id": "2.1",
-   "beat": 2,
-   "s": 10.181,
-   "e": 11.749,
-   "text": "Head first, through the ice.",
-   "tag": "through"
-  },
-  {
-   "id": "2.2",
-   "beat": 2,
-   "s": 12.066,
-   "e": 13.436,
-   "text": "Stuck between ice and rock.",
-   "tag": "stuck"
   },
   {
    "id": "3.0",
    "beat": 3,
-   "s": 13.728,
-   "e": 15.202,
-   "text": "Your friends grab your skis.",
+   "s": 12.963,
+   "e": 15.03,
+   "text": "Her friends grabbed her skis, but they couldn't pull her out.",
    "tag": "skis"
-  },
-  {
-   "id": "3.1",
-   "beat": 3,
-   "s": 15.494,
-   "e": 16.655,
-   "text": "But they can't pull you out.",
-   "tag": "hold"
   },
   {
    "id": "4.0",
    "beat": 4,
-   "s": 16.947,
-   "e": 18.398,
-   "text": "You find a tiny pocket of air.",
+   "s": 15.122,
+   "e": 19.127,
+   "text": "Under the ice, she found an air pocket and kept breathing, as the freezing water drained her heat.",
    "tag": "wait"
-  },
-  {
-   "id": "4.1",
-   "beat": 4,
-   "s": 18.468,
-   "e": 19.408,
-   "text": "The water is freezing.",
-   "tag": "cold"
   },
   {
    "id": "5.0",
    "beat": 5,
-   "s": 19.848,
-   "e": 20.603,
-   "text": "Forty minutes.",
+   "s": 19.219,
+   "e": 20.74,
+   "text": "After forty minutes, she stopped moving.",
    "tag": "forty"
   },
   {
    "id": "5.1",
    "beat": 5,
-   "s": 20.95,
-   "e": 21.821,
-   "text": "You stop moving.",
-   "tag": "dark"
-  },
-  {
-   "id": "5.2",
-   "beat": 5,
-   "s": 22.401,
-   "e": 23.353,
-   "text": "Your heart stops.",
+   "s": 21.145,
+   "e": 21.853,
+   "text": "Her heart stopped.",
    "tag": "flat"
   },
   {
    "id": "6.0",
    "beat": 6,
-   "s": 23.66,
-   "e": 25.111,
-   "text": "Rescuers come with a saw.",
+   "s": 21.945,
+   "e": 25.637,
+   "text": "Rescuers couldn't break the ice, so a second team cut a hole downstream and pulled her out.",
    "tag": "rescue"
-  },
-  {
-   "id": "6.1",
-   "beat": 6,
-   "s": 25.438,
-   "e": 26.367,
-   "text": "It can't free you.",
-   "tag": "fail"
-  },
-  {
-   "id": "6.2",
-   "beat": 6,
-   "s": 26.704,
-   "e": 29.107,
-   "text": "So they cut a hole downstream, and pull you out.",
-   "tag": "hole"
   },
   {
    "id": "7.0",
    "beat": 7,
-   "s": 29.399,
-   "e": 30.478,
-   "text": "Eighty minutes under.",
+   "s": 25.744,
+   "e": 26.731,
+   "text": "Eighty minutes in the water.",
    "tag": "eighty"
   },
   {
    "id": "7.1",
    "beat": 7,
-   "s": 30.81,
-   "e": 32.342,
-   "text": "Your friends start CPR.",
-   "tag": "waitend"
+   "s": 26.838,
+   "e": 30.739,
+   "text": "Her friends started CPR, and it never stopped on the hour-long flight to Troms\u00f8.",
+   "tag": "cpr"
   },
   {
    "id": "8.0",
    "beat": 8,
-   "s": 32.678,
-   "e": 34.048,
-   "text": "An hour by helicopter.",
-   "tag": "heli"
-  },
-  {
-   "id": "8.1",
-   "beat": 8,
-   "s": 34.528,
-   "e": 35.248,
-   "text": "No heartbeat.",
-   "tag": "nobeat"
-  },
-  {
-   "id": "8.2",
-   "beat": 8,
-   "s": 35.54,
-   "e": 36.295,
-   "text": "The whole way.",
-   "tag": "whole"
+   "s": 31.039,
+   "e": 35.079,
+   "text": "\"She's ice cold when I touch her skin, and she looks absolutely dead.\"",
+   "tag": "gilbert"
   },
   {
    "id": "9.0",
    "beat": 9,
-   "s": 36.622,
-   "e": 39.084,
-   "text": "Your body is thirteen point seven degrees.",
+   "s": 35.324,
+   "e": 37.182,
+   "text": "Her body was 13.7\u00b0C.",
    "tag": "temp"
-  },
-  {
-   "id": "9.1",
-   "beat": 9,
-   "s": 39.396,
-   "e": 40.708,
-   "text": "A machine warms your blood.",
-   "tag": "machine"
-  },
-  {
-   "id": "9.2",
-   "beat": 9,
-   "s": 41.025,
-   "e": 41.49,
-   "text": "Slowly.",
-   "tag": "slow"
   },
   {
    "id": "10.0",
    "beat": 10,
-   "s": 41.782,
-   "e": 42.99,
-   "text": "Everyone watches the screen.",
-   "tag": "reach"
-  },
-  {
-   "id": "10.1",
-   "beat": 10,
-   "s": 44.36,
-   "e": 45.196,
-   "text": "Your heart beats.",
-   "tag": "grab"
+   "s": 37.274,
+   "e": 40.199,
+   "text": "But doctors have a saying: you're not dead until you're warm and dead.",
+   "tag": "saying"
   },
   {
    "id": "11.0",
    "beat": 11,
-   "s": 45.518,
-   "e": 47.19,
-   "text": "Ten days later, you wake up.",
-   "tag": "wake"
+   "s": 40.291,
+   "e": 41.823,
+   "text": "So they warmed her blood in a machine.",
+   "tag": "machine"
   },
   {
    "id": "11.1",
    "beat": 11,
-   "s": 47.547,
-   "e": 48.266,
-   "text": "Paralysed.",
-   "tag": "para"
+   "s": 41.915,
+   "e": 45.526,
+   "text": "The cold had slowed her brain before her heart stopped, so it barely needed oxygen.",
+   "tag": "why"
   },
   {
-   "id": "11.2",
-   "beat": 11,
-   "s": 48.706,
-   "e": 50.889,
-   "text": "Five months later, you're back at the hospital.",
+   "id": "12.0",
+   "beat": 12,
+   "s": 45.638,
+   "e": 47.554,
+   "text": "Over a hundred staff, working in shifts.",
+   "tag": "reach"
+  },
+  {
+   "id": "12.1",
+   "beat": 12,
+   "s": 48.804,
+   "e": 50.662,
+   "text": "At 22:15, her heart beat.",
+   "tag": "grab"
+  },
+  {
+   "id": "13.0",
+   "beat": 13,
+   "s": 50.754,
+   "e": 52.704,
+   "text": "Ten days later she woke up, paralysed.",
+   "tag": "wake"
+  },
+  {
+   "id": "13.1",
+   "beat": 13,
+   "s": 52.796,
+   "e": 56.152,
+   "text": "Today, she's a radiologist, at the hospital that refused to call her dead.",
    "tag": "payoff"
   },
   {
-   "id": "11.3",
-   "beat": 11,
-   "s": 51.364,
-   "e": 52.061,
-   "text": "As a doctor.",
-   "tag": "home"
+   "id": "14.0",
+   "beat": 14,
+   "s": 56.244,
+   "e": 57.138,
+   "text": "Would you have kept going?",
+   "tag": "question"
   }
  ],
  "words": [
   {
-   "w": "You're",
+   "w": "Her",
    "key": false,
    "beat": 0,
    "sent": "0.0",
    "s": 0.12,
-   "e": 0.352
+   "e": 0.259
   },
   {
-   "w": "under",
+   "w": "heart",
    "key": false,
    "beat": 0,
    "sent": "0.0",
-   "s": 0.375,
-   "e": 0.55
+   "s": 0.306,
+   "e": 0.457
+  },
+  {
+   "w": "stopped",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.503,
+   "e": 0.759
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.793,
+   "e": 0.886
+  },
+  {
+   "w": "over",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.921,
+   "e": 1.072
+  },
+  {
+   "w": "three",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.118,
+   "e": 1.293
+  },
+  {
+   "w": "hours,",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.327,
+   "e": 1.548
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.594,
+   "e": 1.676
   },
   {
    "w": "the",
    "key": false,
    "beat": 0,
    "sent": "0.0",
-   "s": 0.596,
-   "e": 0.677
+   "s": 1.711,
+   "e": 1.78
   },
   {
-   "w": "ice.",
-   "key": false,
-   "beat": 0,
-   "sent": "0.0",
-   "s": 0.759,
-   "e": 1.177
-  },
-  {
-   "w": "And",
-   "key": false,
-   "beat": 0,
-   "sent": "0.1",
-   "s": 1.469,
-   "e": 1.608
-  },
-  {
-   "w": "your",
-   "key": false,
-   "beat": 0,
-   "sent": "0.1",
-   "s": 1.654,
-   "e": 1.782
-  },
-  {
-   "w": "heart",
-   "key": false,
-   "beat": 0,
-   "sent": "0.1",
-   "s": 1.852,
-   "e": 2.072
-  },
-  {
-   "w": "has",
-   "key": false,
-   "beat": 0,
-   "sent": "0.1",
-   "s": 2.119,
-   "e": 2.235
-  },
-  {
-   "w": "stopped.",
+   "w": "ice",
    "key": true,
    "hot": true,
    "beat": 0,
-   "sent": "0.1",
-   "s": 2.293,
-   "e": 2.723
+   "sent": "0.0",
+   "s": 1.85,
+   "e": 2.001
   },
   {
-   "w": "Norway,",
+   "w": "that",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.024,
+   "e": 2.14
+  },
+  {
+   "w": "stopped",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.175,
+   "e": 2.442
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.477,
+   "e": 2.57
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.848,
+   "e": 2.976
+  },
+  {
+   "w": "what",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 3.022,
+   "e": 3.162
+  },
+  {
+   "w": "saved",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 3.208,
+   "e": 3.429
+  },
+  {
+   "w": "her.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 3.464,
+   "e": 3.58
+  },
+  {
+   "w": "May",
    "key": false,
    "beat": 1,
    "sent": "1.0",
-   "s": 3.015,
-   "e": 3.526
+   "s": 3.677,
+   "e": 3.805
   },
   {
-   "w": "nineteen",
+   "w": "1999,",
    "key": true,
    "beat": 1,
    "sent": "1.0",
-   "s": 3.689,
-   "e": 4.095
+   "s": 3.875,
+   "e": 4.722
   },
   {
-   "w": "ninety-nine.",
-   "key": true,
+   "w": "Norway.",
+   "key": false,
    "beat": 1,
    "sent": "1.0",
-   "s": 4.142,
-   "e": 4.769
+   "s": 4.908,
+   "e": 5.303
   },
   {
-   "w": "You're",
+   "w": "Anna",
    "key": false,
    "beat": 1,
    "sent": "1.1",
-   "s": 5.061,
-   "e": 5.27
+   "s": 5.395,
+   "e": 5.593
   },
   {
-   "w": "Anna,",
+   "w": "B\u00e5genholm,",
    "key": false,
    "beat": 1,
    "sent": "1.1",
-   "s": 5.328,
-   "e": 5.641
+   "s": 5.651,
+   "e": 6.15
   },
   {
    "w": "a",
    "key": false,
    "beat": 1,
    "sent": "1.1",
-   "s": 6.059,
-   "e": 6.129
+   "s": 6.382,
+   "e": 6.44
   },
   {
-   "w": "doctor.",
-   "key": true,
-   "beat": 1,
-   "sent": "1.1",
-   "s": 6.222,
-   "e": 6.663
-  },
-  {
-   "w": "Skiing",
+   "w": "young",
    "key": false,
    "beat": 1,
-   "sent": "1.2",
-   "s": 7.0,
-   "e": 7.407
+   "sent": "1.1",
+   "s": 6.51,
+   "e": 6.661
+  },
+  {
+   "w": "doctor,",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.707,
+   "e": 6.997
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.067,
+   "e": 7.172
+  },
+  {
+   "w": "skiing",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.323,
+   "e": 7.624
   },
   {
    "w": "with",
    "key": false,
    "beat": 1,
-   "sent": "1.2",
-   "s": 7.442,
-   "e": 7.569
+   "sent": "1.1",
+   "s": 7.659,
+   "e": 7.775
   },
   {
    "w": "two",
    "key": false,
    "beat": 1,
-   "sent": "1.2",
-   "s": 7.616,
-   "e": 7.778
+   "sent": "1.1",
+   "s": 7.81,
+   "e": 7.926
   },
   {
-   "w": "friends.",
+   "w": "friends,",
    "key": false,
    "beat": 1,
-   "sent": "1.2",
-   "s": 7.86,
-   "e": 8.243
+   "sent": "1.1",
+   "s": 7.984,
+   "e": 8.263
+  },
+  {
+   "w": "both",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.356,
+   "e": 8.565
+  },
+  {
+   "w": "doctors.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.6,
+   "e": 8.971
   },
   {
    "w": "By",
    "key": false,
    "beat": 2,
    "sent": "2.0",
-   "s": 8.555,
-   "e": 8.706
+   "s": 9.063,
+   "e": 9.191
   },
   {
    "w": "a",
    "key": false,
    "beat": 2,
    "sent": "2.0",
-   "s": 8.764,
-   "e": 8.787
+   "s": 9.237,
+   "e": 9.26
   },
   {
    "w": "waterfall,",
    "key": false,
    "beat": 2,
    "sent": "2.0",
-   "s": 8.834,
-   "e": 9.333
+   "s": 9.295,
+   "e": 9.713
   },
   {
-   "w": "you",
+   "w": "she",
    "key": false,
    "beat": 2,
    "sent": "2.0",
-   "s": 9.438,
-   "e": 9.531
+   "s": 9.957,
+   "e": 10.085
   },
   {
-   "w": "fall.",
+   "w": "slipped",
    "key": true,
    "hot": true,
    "beat": 2,
    "sent": "2.0",
-   "s": 9.612,
-   "e": 9.879
-  },
-  {
-   "w": "Head",
-   "key": false,
-   "beat": 2,
-   "sent": "2.1",
-   "s": 10.181,
-   "e": 10.379
-  },
-  {
-   "w": "first,",
-   "key": false,
-   "beat": 2,
-   "sent": "2.1",
-   "s": 10.448,
-   "e": 10.808
-  },
-  {
-   "w": "through",
-   "key": false,
-   "beat": 2,
-   "sent": "2.1",
-   "s": 10.994,
-   "e": 11.25
-  },
-  {
-   "w": "the",
-   "key": false,
-   "beat": 2,
-   "sent": "2.1",
-   "s": 11.273,
-   "e": 11.342
-  },
-  {
-   "w": "ice.",
-   "key": true,
-   "beat": 2,
-   "sent": "2.1",
-   "s": 11.412,
-   "e": 11.749
-  },
-  {
-   "w": "Stuck",
-   "key": false,
-   "beat": 2,
-   "sent": "2.2",
-   "s": 12.066,
-   "e": 12.321
-  },
-  {
-   "w": "between",
-   "key": false,
-   "beat": 2,
-   "sent": "2.2",
-   "s": 12.368,
-   "e": 12.693
-  },
-  {
-   "w": "ice",
-   "key": false,
-   "beat": 2,
-   "sent": "2.2",
-   "s": 12.774,
-   "e": 12.995
+   "s": 10.143,
+   "e": 10.41
   },
   {
    "w": "and",
    "key": false,
    "beat": 2,
-   "sent": "2.2",
-   "s": 13.03,
-   "e": 13.099
+   "sent": "2.0",
+   "s": 10.433,
+   "e": 10.503
+  },
+  {
+   "w": "went",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.538,
+   "e": 10.666
+  },
+  {
+   "w": "head",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.7,
+   "e": 10.84
+  },
+  {
+   "w": "first",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.909,
+   "e": 11.107
+  },
+  {
+   "w": "through",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.142,
+   "e": 11.327
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.351,
+   "e": 11.42
+  },
+  {
+   "w": "ice,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.467,
+   "e": 11.652
+  },
+  {
+   "w": "trapped",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.699,
+   "e": 11.943
+  },
+  {
+   "w": "between",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.977,
+   "e": 12.21
+  },
+  {
+   "w": "ice",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.279,
+   "e": 12.453
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.488,
+   "e": 12.57
   },
   {
    "w": "rock.",
-   "key": true,
+   "key": false,
    "beat": 2,
-   "sent": "2.2",
-   "s": 13.169,
-   "e": 13.436
+   "sent": "2.0",
+   "s": 12.639,
+   "e": 12.871
   },
   {
-   "w": "Your",
+   "w": "Her",
    "key": false,
    "beat": 3,
    "sent": "3.0",
-   "s": 13.728,
-   "e": 13.89
+   "s": 12.963,
+   "e": 13.079
   },
   {
    "w": "friends",
    "key": false,
    "beat": 3,
    "sent": "3.0",
-   "s": 13.948,
-   "e": 14.204
+   "s": 13.114,
+   "e": 13.358
   },
   {
-   "w": "grab",
+   "w": "grabbed",
    "key": false,
    "beat": 3,
    "sent": "3.0",
-   "s": 14.262,
-   "e": 14.54
+   "s": 13.404,
+   "e": 13.648
   },
   {
-   "w": "your",
+   "w": "her",
    "key": false,
    "beat": 3,
    "sent": "3.0",
-   "s": 14.598,
-   "e": 14.703
+   "s": 13.683,
+   "e": 13.753
   },
   {
-   "w": "skis.",
+   "w": "skis,",
    "key": true,
    "beat": 3,
    "sent": "3.0",
-   "s": 14.749,
-   "e": 15.202
+   "s": 13.788,
+   "e": 14.008
   },
   {
-   "w": "But",
+   "w": "but",
    "key": false,
    "beat": 3,
-   "sent": "3.1",
-   "s": 15.494,
-   "e": 15.656
+   "sent": "3.0",
+   "s": 14.055,
+   "e": 14.136
   },
   {
    "w": "they",
    "key": false,
    "beat": 3,
-   "sent": "3.1",
-   "s": 15.679,
-   "e": 15.819
+   "sent": "3.0",
+   "s": 14.159,
+   "e": 14.264
   },
   {
-   "w": "can't",
+   "w": "couldn't",
    "key": false,
    "beat": 3,
-   "sent": "3.1",
-   "s": 15.865,
-   "e": 16.062
+   "sent": "3.0",
+   "s": 14.287,
+   "e": 14.519
   },
   {
    "w": "pull",
    "key": false,
    "beat": 3,
-   "sent": "3.1",
-   "s": 16.097,
-   "e": 16.248
+   "sent": "3.0",
+   "s": 14.554,
+   "e": 14.693
   },
   {
-   "w": "you",
+   "w": "her",
    "key": false,
    "beat": 3,
-   "sent": "3.1",
-   "s": 16.306,
-   "e": 16.388
+   "sent": "3.0",
+   "s": 14.728,
+   "e": 14.798
   },
   {
    "w": "out.",
-   "key": true,
-   "hot": true,
+   "key": false,
    "beat": 3,
-   "sent": "3.1",
-   "s": 16.457,
-   "e": 16.655
+   "sent": "3.0",
+   "s": 14.856,
+   "e": 15.03
   },
   {
-   "w": "You",
+   "w": "Under",
    "key": false,
    "beat": 4,
    "sent": "4.0",
-   "s": 16.947,
-   "e": 17.075
+   "s": 15.122,
+   "e": 15.307
   },
   {
-   "w": "find",
+   "w": "the",
    "key": false,
    "beat": 4,
    "sent": "4.0",
-   "s": 17.133,
-   "e": 17.318
+   "s": 15.342,
+   "e": 15.412
   },
   {
-   "w": "a",
+   "w": "ice,",
    "key": false,
    "beat": 4,
    "sent": "4.0",
-   "s": 17.377,
-   "e": 17.4
+   "s": 15.481,
+   "e": 15.656
   },
   {
-   "w": "tiny",
+   "w": "she",
    "key": false,
    "beat": 4,
    "sent": "4.0",
-   "s": 17.435,
-   "e": 17.678
+   "s": 15.702,
+   "e": 15.795
+  },
+  {
+   "w": "found",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.865,
+   "e": 16.027
+  },
+  {
+   "w": "an",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.062,
+   "e": 16.12
+  },
+  {
+   "w": "air",
+   "key": true,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.166,
+   "e": 16.306
   },
   {
    "w": "pocket",
    "key": false,
    "beat": 4,
    "sent": "4.0",
-   "s": 17.736,
-   "e": 18.015
+   "s": 16.352,
+   "e": 16.561
   },
   {
-   "w": "of",
+   "w": "and",
    "key": false,
    "beat": 4,
    "sent": "4.0",
-   "s": 18.05,
-   "e": 18.096
+   "s": 16.596,
+   "e": 16.666
   },
   {
-   "w": "air.",
-   "key": true,
-   "beat": 4,
-   "sent": "4.0",
-   "s": 18.178,
-   "e": 18.398
-  },
-  {
-   "w": "The",
+   "w": "kept",
    "key": false,
    "beat": 4,
-   "sent": "4.1",
-   "s": 18.468,
-   "e": 18.549
+   "sent": "4.0",
+   "s": 16.712,
+   "e": 16.863
+  },
+  {
+   "w": "breathing,",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.909,
+   "e": 17.223
+  },
+  {
+   "w": "as",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.583,
+   "e": 17.687
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.734,
+   "e": 17.803
+  },
+  {
+   "w": "freezing",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.873,
+   "e": 18.198
   },
   {
    "w": "water",
    "key": false,
    "beat": 4,
-   "sent": "4.1",
-   "s": 18.596,
-   "e": 18.805
+   "sent": "4.0",
+   "s": 18.256,
+   "e": 18.465
   },
   {
-   "w": "is",
+   "w": "drained",
    "key": false,
    "beat": 4,
-   "sent": "4.1",
-   "s": 18.851,
-   "e": 18.921
+   "sent": "4.0",
+   "s": 18.512,
+   "e": 18.732
   },
   {
-   "w": "freezing.",
-   "key": true,
-   "hot": true,
+   "w": "her",
+   "key": false,
    "beat": 4,
-   "sent": "4.1",
-   "s": 18.99,
-   "e": 19.408
+   "sent": "4.0",
+   "s": 18.767,
+   "e": 18.848
   },
   {
-   "w": "Forty",
+   "w": "heat.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.906,
+   "e": 19.127
+  },
+  {
+   "w": "After",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 19.219,
+   "e": 19.463
+  },
+  {
+   "w": "forty",
    "key": true,
    "beat": 5,
    "sent": "5.0",
-   "s": 19.848,
-   "e": 20.196
+   "s": 19.532,
+   "e": 19.753
   },
   {
-   "w": "minutes.",
+   "w": "minutes,",
    "key": false,
    "beat": 5,
    "sent": "5.0",
-   "s": 20.254,
-   "e": 20.603
+   "s": 19.799,
+   "e": 20.032
   },
   {
-   "w": "You",
+   "w": "she",
    "key": false,
    "beat": 5,
-   "sent": "5.1",
-   "s": 20.95,
-   "e": 21.077
+   "sent": "5.0",
+   "s": 20.09,
+   "e": 20.183
   },
   {
-   "w": "stop",
+   "w": "stopped",
    "key": false,
    "beat": 5,
-   "sent": "5.1",
-   "s": 21.147,
-   "e": 21.437
+   "sent": "5.0",
+   "s": 20.229,
+   "e": 20.473
   },
   {
    "w": "moving.",
-   "key": true,
-   "hot": true,
-   "beat": 5,
-   "sent": "5.1",
-   "s": 21.507,
-   "e": 21.821
-  },
-  {
-   "w": "Your",
    "key": false,
    "beat": 5,
-   "sent": "5.2",
-   "s": 22.401,
-   "e": 22.598
+   "sent": "5.0",
+   "s": 20.508,
+   "e": 20.74
+  },
+  {
+   "w": "Her",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 21.145,
+   "e": 21.319
   },
   {
    "w": "heart",
    "key": false,
    "beat": 5,
-   "sent": "5.2",
-   "s": 22.656,
-   "e": 22.854
+   "sent": "5.1",
+   "s": 21.377,
+   "e": 21.528
   },
   {
-   "w": "stops.",
+   "w": "stopped.",
    "key": true,
    "hot": true,
    "beat": 5,
-   "sent": "5.2",
-   "s": 22.923,
-   "e": 23.353
+   "sent": "5.1",
+   "s": 21.563,
+   "e": 21.853
   },
   {
    "w": "Rescuers",
    "key": false,
    "beat": 6,
    "sent": "6.0",
-   "s": 23.66,
-   "e": 24.217
+   "s": 21.945,
+   "e": 22.328
   },
   {
-   "w": "come",
+   "w": "couldn't",
    "key": false,
    "beat": 6,
    "sent": "6.0",
-   "s": 24.275,
-   "e": 24.45
+   "s": 22.375,
+   "e": 22.642
   },
   {
-   "w": "with",
+   "w": "break",
    "key": false,
    "beat": 6,
    "sent": "6.0",
-   "s": 24.473,
-   "e": 24.601
+   "s": 22.677,
+   "e": 22.862
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 22.909,
+   "e": 22.99
+  },
+  {
+   "w": "ice,",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.048,
+   "e": 23.234
+  },
+  {
+   "w": "so",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.28,
+   "e": 23.408
   },
   {
    "w": "a",
    "key": false,
    "beat": 6,
    "sent": "6.0",
-   "s": 24.647,
-   "e": 24.682
+   "s": 23.466,
+   "e": 23.489
   },
   {
-   "w": "saw.",
+   "w": "second",
    "key": false,
    "beat": 6,
    "sent": "6.0",
-   "s": 24.763,
-   "e": 25.111
+   "s": 23.559,
+   "e": 23.791
   },
   {
-   "w": "It",
+   "w": "team",
    "key": false,
    "beat": 6,
-   "sent": "6.1",
-   "s": 25.438,
-   "e": 25.566
-  },
-  {
-   "w": "can't",
-   "key": false,
-   "beat": 6,
-   "sent": "6.1",
-   "s": 25.624,
-   "e": 25.868
-  },
-  {
-   "w": "free",
-   "key": true,
-   "hot": true,
-   "beat": 6,
-   "sent": "6.1",
-   "s": 25.926,
-   "e": 26.158
-  },
-  {
-   "w": "you.",
-   "key": false,
-   "beat": 6,
-   "sent": "6.1",
-   "s": 26.204,
-   "e": 26.367
-  },
-  {
-   "w": "So",
-   "key": false,
-   "beat": 6,
-   "sent": "6.2",
-   "s": 26.704,
-   "e": 26.832
-  },
-  {
-   "w": "they",
-   "key": false,
-   "beat": 6,
-   "sent": "6.2",
-   "s": 26.89,
-   "e": 27.006
+   "sent": "6.0",
+   "s": 23.826,
+   "e": 23.965
   },
   {
    "w": "cut",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 27.064,
-   "e": 27.203
+   "sent": "6.0",
+   "s": 24.012,
+   "e": 24.128
   },
   {
    "w": "a",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 27.238,
-   "e": 27.262
+   "sent": "6.0",
+   "s": 24.163,
+   "e": 24.186
   },
   {
    "w": "hole",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 27.308,
-   "e": 27.482
+   "sent": "6.0",
+   "s": 24.221,
+   "e": 24.36
   },
   {
-   "w": "downstream,",
+   "w": "downstream",
    "key": true,
    "beat": 6,
-   "sent": "6.2",
-   "s": 27.529,
-   "e": 28.167
+   "sent": "6.0",
+   "s": 24.395,
+   "e": 24.825
   },
   {
    "w": "and",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 28.237,
-   "e": 28.364
+   "sent": "6.0",
+   "s": 24.917,
+   "e": 25.08
   },
   {
-   "w": "pull",
+   "w": "pulled",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 28.434,
-   "e": 28.631
+   "sent": "6.0",
+   "s": 25.126,
+   "e": 25.324
   },
   {
-   "w": "you",
+   "w": "her",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 28.713,
-   "e": 28.794
+   "sent": "6.0",
+   "s": 25.347,
+   "e": 25.417
   },
   {
    "w": "out.",
    "key": false,
    "beat": 6,
-   "sent": "6.2",
-   "s": 28.875,
-   "e": 29.107
+   "sent": "6.0",
+   "s": 25.475,
+   "e": 25.637
   },
   {
    "w": "Eighty",
    "key": true,
    "beat": 7,
    "sent": "7.0",
-   "s": 29.399,
-   "e": 29.666
+   "s": 25.744,
+   "e": 25.976
   },
   {
    "w": "minutes",
    "key": false,
    "beat": 7,
    "sent": "7.0",
-   "s": 29.724,
-   "e": 30.002
+   "s": 26.011,
+   "e": 26.243
   },
   {
-   "w": "under.",
+   "w": "in",
    "key": false,
    "beat": 7,
    "sent": "7.0",
-   "s": 30.095,
-   "e": 30.478
+   "s": 26.278,
+   "e": 26.336
   },
   {
-   "w": "Your",
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 26.36,
+   "e": 26.429
+  },
+  {
+   "w": "water.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 26.464,
+   "e": 26.731
+  },
+  {
+   "w": "Her",
    "key": false,
    "beat": 7,
    "sent": "7.1",
-   "s": 30.81,
-   "e": 30.996
+   "s": 26.838,
+   "e": 26.954
   },
   {
    "w": "friends",
    "key": false,
    "beat": 7,
    "sent": "7.1",
-   "s": 31.054,
-   "e": 31.344
+   "s": 27.001,
+   "e": 27.256
   },
   {
-   "w": "start",
+   "w": "started",
    "key": false,
    "beat": 7,
    "sent": "7.1",
-   "s": 31.379,
-   "e": 31.634
+   "s": 27.291,
+   "e": 27.546
   },
   {
-   "w": "CPR.",
+   "w": "CPR,",
    "key": true,
    "beat": 7,
    "sent": "7.1",
-   "s": 31.704,
-   "e": 32.342
+   "s": 27.604,
+   "e": 28.138
   },
   {
-   "w": "An",
+   "w": "and",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.394,
+   "e": 28.51
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.568,
+   "e": 28.626
+  },
+  {
+   "w": "never",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.684,
+   "e": 28.87
+  },
+  {
+   "w": "stopped",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.916,
+   "e": 29.183
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.218,
+   "e": 29.264
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.299,
+   "e": 29.369
+  },
+  {
+   "w": "hour-long",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.427,
+   "e": 29.822
+  },
+  {
+   "w": "flight",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.891,
+   "e": 30.124
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.158,
+   "e": 30.217
+  },
+  {
+   "w": "Troms\u00f8.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.263,
+   "e": 30.739
+  },
+  {
+   "w": "\"She's",
    "key": false,
    "beat": 8,
    "sent": "8.0",
-   "s": 32.678,
-   "e": 32.818
+   "s": 31.039,
+   "e": 31.34
   },
   {
-   "w": "hour",
+   "w": "ice",
    "key": false,
    "beat": 8,
    "sent": "8.0",
-   "s": 32.887,
-   "e": 33.166
+   "s": 31.422,
+   "e": 31.607
   },
   {
-   "w": "by",
+   "w": "cold",
    "key": false,
    "beat": 8,
    "sent": "8.0",
-   "s": 33.236,
-   "e": 33.352
+   "s": 31.642,
+   "e": 31.886
   },
   {
-   "w": "helicopter.",
+   "w": "when",
    "key": false,
    "beat": 8,
    "sent": "8.0",
-   "s": 33.41,
-   "e": 34.048
+   "s": 31.921,
+   "e": 32.037
   },
   {
-   "w": "No",
+   "w": "I",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.083,
+   "e": 32.107
+  },
+  {
+   "w": "touch",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.188,
+   "e": 32.397
+  },
+  {
+   "w": "her",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.443,
+   "e": 32.525
+  },
+  {
+   "w": "skin,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.571,
+   "e": 32.919
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.535,
+   "e": 33.674
+  },
+  {
+   "w": "she",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.709,
+   "e": 33.79
+  },
+  {
+   "w": "looks",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.837,
+   "e": 34.034
+  },
+  {
+   "w": "absolutely",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 34.08,
+   "e": 34.684
+  },
+  {
+   "w": "dead.\"",
    "key": true,
    "hot": true,
    "beat": 8,
-   "sent": "8.1",
-   "s": 34.528,
-   "e": 34.702
+   "sent": "8.0",
+   "s": 34.742,
+   "e": 35.079
   },
   {
-   "w": "heartbeat.",
-   "key": false,
-   "beat": 8,
-   "sent": "8.1",
-   "s": 34.783,
-   "e": 35.248
-  },
-  {
-   "w": "The",
-   "key": false,
-   "beat": 8,
-   "sent": "8.2",
-   "s": 35.54,
-   "e": 35.68
-  },
-  {
-   "w": "whole",
-   "key": false,
-   "beat": 8,
-   "sent": "8.2",
-   "s": 35.738,
-   "e": 35.982
-  },
-  {
-   "w": "way.",
-   "key": false,
-   "beat": 8,
-   "sent": "8.2",
-   "s": 36.028,
-   "e": 36.295
-  },
-  {
-   "w": "Your",
+   "w": "Her",
    "key": false,
    "beat": 9,
    "sent": "9.0",
-   "s": 36.622,
-   "e": 36.808
+   "s": 35.324,
+   "e": 35.487
   },
   {
    "w": "body",
    "key": false,
    "beat": 9,
    "sent": "9.0",
-   "s": 36.866,
-   "e": 37.18
+   "s": 35.521,
+   "e": 35.707
   },
   {
-   "w": "is",
+   "w": "was",
    "key": false,
    "beat": 9,
    "sent": "9.0",
-   "s": 37.249,
-   "e": 37.377
+   "s": 35.754,
+   "e": 35.858
   },
   {
-   "w": "thirteen",
+   "w": "13.7\u00b0C.",
    "key": true,
    "beat": 9,
    "sent": "9.0",
-   "s": 37.435,
-   "e": 37.865
+   "s": 35.916,
+   "e": 37.182
   },
   {
-   "w": "point",
-   "key": true,
-   "beat": 9,
-   "sent": "9.0",
-   "s": 37.946,
-   "e": 38.178
-  },
-  {
-   "w": "seven",
-   "key": true,
-   "beat": 9,
-   "sent": "9.0",
-   "s": 38.259,
-   "e": 38.526
-  },
-  {
-   "w": "degrees.",
-   "key": false,
-   "beat": 9,
-   "sent": "9.0",
-   "s": 38.584,
-   "e": 39.084
-  },
-  {
-   "w": "A",
-   "key": false,
-   "beat": 9,
-   "sent": "9.1",
-   "s": 39.396,
-   "e": 39.466
-  },
-  {
-   "w": "machine",
-   "key": true,
-   "beat": 9,
-   "sent": "9.1",
-   "s": 39.536,
-   "e": 39.896
-  },
-  {
-   "w": "warms",
-   "key": false,
-   "beat": 9,
-   "sent": "9.1",
-   "s": 39.942,
-   "e": 40.256
-  },
-  {
-   "w": "your",
-   "key": false,
-   "beat": 9,
-   "sent": "9.1",
-   "s": 40.29,
-   "e": 40.407
-  },
-  {
-   "w": "blood.",
-   "key": false,
-   "beat": 9,
-   "sent": "9.1",
-   "s": 40.441,
-   "e": 40.708
-  },
-  {
-   "w": "Slowly.",
-   "key": false,
-   "beat": 9,
-   "sent": "9.2",
-   "s": 41.025,
-   "e": 41.49
-  },
-  {
-   "w": "Everyone",
+   "w": "But",
    "key": false,
    "beat": 10,
    "sent": "10.0",
-   "s": 41.782,
-   "e": 42.154
+   "s": 37.274,
+   "e": 37.413
   },
   {
-   "w": "watches",
+   "w": "doctors",
    "key": false,
    "beat": 10,
    "sent": "10.0",
-   "s": 42.2,
-   "e": 42.514
+   "s": 37.448,
+   "e": 37.738
   },
   {
-   "w": "the",
+   "w": "have",
    "key": false,
    "beat": 10,
    "sent": "10.0",
-   "s": 42.548,
-   "e": 42.618
+   "s": 37.773,
+   "e": 37.877
   },
   {
-   "w": "screen.",
+   "w": "a",
    "key": false,
    "beat": 10,
    "sent": "10.0",
-   "s": 42.653,
-   "e": 42.99
+   "s": 37.901,
+   "e": 37.924
   },
   {
-   "w": "Your",
+   "w": "saying:",
    "key": false,
    "beat": 10,
-   "sent": "10.1",
-   "s": 44.36,
-   "e": 44.592
-  },
-  {
-   "w": "heart",
-   "key": false,
-   "beat": 10,
-   "sent": "10.1",
-   "s": 44.639,
-   "e": 44.813
-  },
-  {
-   "w": "beats.",
-   "key": true,
-   "beat": 10,
-   "sent": "10.1",
-   "s": 44.859,
-   "e": 45.196
-  },
-  {
-   "w": "Ten",
-   "key": false,
-   "beat": 11,
-   "sent": "11.0",
-   "s": 45.518,
-   "e": 45.761
-  },
-  {
-   "w": "days",
-   "key": false,
-   "beat": 11,
-   "sent": "11.0",
-   "s": 45.808,
-   "e": 46.017
-  },
-  {
-   "w": "later,",
-   "key": false,
-   "beat": 11,
-   "sent": "11.0",
-   "s": 46.075,
-   "e": 46.388
-  },
-  {
-   "w": "you",
-   "key": false,
-   "beat": 11,
-   "sent": "11.0",
-   "s": 46.632,
-   "e": 46.737
-  },
-  {
-   "w": "wake",
-   "key": false,
-   "beat": 11,
-   "sent": "11.0",
-   "s": 46.806,
-   "e": 47.004
-  },
-  {
-   "w": "up.",
-   "key": false,
-   "beat": 11,
-   "sent": "11.0",
-   "s": 47.05,
-   "e": 47.19
-  },
-  {
-   "w": "Paralysed.",
-   "key": true,
-   "hot": true,
-   "beat": 11,
-   "sent": "11.1",
-   "s": 47.547,
-   "e": 48.266
-  },
-  {
-   "w": "Five",
-   "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 48.706,
-   "e": 49.008
-  },
-  {
-   "w": "months",
-   "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 49.054,
-   "e": 49.263
-  },
-  {
-   "w": "later,",
-   "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 49.31,
-   "e": 49.588
+   "sent": "10.0",
+   "s": 37.959,
+   "e": 38.249
   },
   {
    "w": "you're",
    "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 49.89,
-   "e": 50.064
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.574,
+   "e": 38.748
   },
   {
-   "w": "back",
+   "w": "not",
    "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 50.088,
-   "e": 50.215
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.783,
+   "e": 38.887
   },
   {
-   "w": "at",
+   "w": "dead",
    "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 50.262,
-   "e": 50.308
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.922,
+   "e": 39.062
   },
   {
-   "w": "the",
+   "w": "until",
    "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 50.331,
-   "e": 50.401
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.096,
+   "e": 39.259
   },
   {
-   "w": "hospital.",
+   "w": "you're",
    "key": false,
-   "beat": 11,
-   "sent": "11.2",
-   "s": 50.447,
-   "e": 50.889
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.305,
+   "e": 39.491
   },
   {
-   "w": "As",
+   "w": "warm",
+   "key": true,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.526,
+   "e": 39.747
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.805,
+   "e": 39.909
+  },
+  {
+   "w": "dead.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 39.967,
+   "e": 40.199
+  },
+  {
+   "w": "So",
    "key": false,
    "beat": 11,
-   "sent": "11.3",
-   "s": 51.364,
-   "e": 51.561
+   "sent": "11.0",
+   "s": 40.291,
+   "e": 40.384
+  },
+  {
+   "w": "they",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.43,
+   "e": 40.535
+  },
+  {
+   "w": "warmed",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.581,
+   "e": 40.802
+  },
+  {
+   "w": "her",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.837,
+   "e": 40.918
+  },
+  {
+   "w": "blood",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.964,
+   "e": 41.162
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 41.22,
+   "e": 41.289
   },
   {
    "w": "a",
    "key": false,
    "beat": 11,
-   "sent": "11.3",
-   "s": 51.596,
-   "e": 51.619
+   "sent": "11.0",
+   "s": 41.324,
+   "e": 41.347
   },
   {
-   "w": "doctor.",
+   "w": "machine.",
    "key": true,
    "beat": 11,
-   "sent": "11.3",
-   "s": 51.666,
-   "e": 52.061
+   "sent": "11.0",
+   "s": 41.382,
+   "e": 41.823
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 41.915,
+   "e": 42.008
+  },
+  {
+   "w": "cold",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 42.066,
+   "e": 42.252
+  },
+  {
+   "w": "had",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 42.287,
+   "e": 42.391
+  },
+  {
+   "w": "slowed",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 42.438,
+   "e": 42.681
+  },
+  {
+   "w": "her",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 42.716,
+   "e": 42.798
+  },
+  {
+   "w": "brain",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 42.832,
+   "e": 43.007
+  },
+  {
+   "w": "before",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 43.053,
+   "e": 43.297
+  },
+  {
+   "w": "her",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 43.344,
+   "e": 43.448
+  },
+  {
+   "w": "heart",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 43.518,
+   "e": 43.704
+  },
+  {
+   "w": "stopped,",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 43.738,
+   "e": 44.064
+  },
+  {
+   "w": "so",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 44.331,
+   "e": 44.435
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 44.482,
+   "e": 44.551
+  },
+  {
+   "w": "barely",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 44.598,
+   "e": 44.83
+  },
+  {
+   "w": "needed",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 44.865,
+   "e": 45.05
+  },
+  {
+   "w": "oxygen.",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.097,
+   "e": 45.526
+  },
+  {
+   "w": "Over",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 45.638,
+   "e": 45.836
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 45.882,
+   "e": 45.917
+  },
+  {
+   "w": "hundred",
+   "key": true,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 45.987,
+   "e": 46.23
+  },
+  {
+   "w": "staff,",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 46.288,
+   "e": 46.637
+  },
+  {
+   "w": "working",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 46.834,
+   "e": 47.101
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 47.136,
+   "e": 47.194
+  },
+  {
+   "w": "shifts.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 47.229,
+   "e": 47.554
+  },
+  {
+   "w": "At",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 48.804,
+   "e": 48.967
+  },
+  {
+   "w": "22:15,",
+   "key": true,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 49.001,
+   "e": 49.988
+  },
+  {
+   "w": "her",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 50.058,
+   "e": 50.174
+  },
+  {
+   "w": "heart",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 50.255,
+   "e": 50.429
+  },
+  {
+   "w": "beat.",
+   "key": true,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 50.464,
+   "e": 50.662
+  },
+  {
+   "w": "Ten",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 50.754,
+   "e": 50.963
+  },
+  {
+   "w": "days",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.009,
+   "e": 51.183
+  },
+  {
+   "w": "later",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.241,
+   "e": 51.427
+  },
+  {
+   "w": "she",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.485,
+   "e": 51.578
+  },
+  {
+   "w": "woke",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.648,
+   "e": 51.857
+  },
+  {
+   "w": "up,",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 51.891,
+   "e": 51.996
+  },
+  {
+   "w": "paralysed.",
+   "key": true,
+   "hot": true,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 52.135,
+   "e": 52.704
+  },
+  {
+   "w": "Today,",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 52.796,
+   "e": 53.156
+  },
+  {
+   "w": "she's",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 53.377,
+   "e": 53.586
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 53.621,
+   "e": 53.644
+  },
+  {
+   "w": "radiologist,",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 53.679,
+   "e": 54.213
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 54.271,
+   "e": 54.375
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 54.41,
+   "e": 54.48
+  },
+  {
+   "w": "hospital",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 54.526,
+   "e": 54.886
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 54.921,
+   "e": 55.025
+  },
+  {
+   "w": "refused",
+   "key": true,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 55.072,
+   "e": 55.455
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 55.478,
+   "e": 55.525
+  },
+  {
+   "w": "call",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 55.583,
+   "e": 55.757
+  },
+  {
+   "w": "her",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 55.803,
+   "e": 55.885
+  },
+  {
+   "w": "dead.",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 55.931,
+   "e": 56.152
+  },
+  {
+   "w": "Would",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.244,
+   "e": 56.395
+  },
+  {
+   "w": "you",
+   "key": true,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.43,
+   "e": 56.499
+  },
+  {
+   "w": "have",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.534,
+   "e": 56.639
+  },
+  {
+   "w": "kept",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.673,
+   "e": 56.836
+  },
+  {
+   "w": "going?",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 56.882,
+   "e": 57.138
   }
  ]
 }

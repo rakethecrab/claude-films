@@ -2,24 +2,36 @@
  "eleven": {
   "voice_id": "FSZ4QLofSALZxepAyq63",
   "model": "eleven_multilingual_v2",
-  "speed": 0.98,
+  "speed": 1.18,
   "stability": 0.33,
   "similarity": 0.8,
-  "style": 0.5,
-  "max_gap": 0.3
+  "style": 0.45,
+  "max_gap": 0.1,
+  "voices": {
+   "gilbert": {
+    "voice_id": "onwK4e9ZLuTAKqWW03F9",
+    "speed": 1.0,
+    "stability": 0.45,
+    "style": 0.3
+   }
+  }
  },
+ "_sources": "Wikipedia (Anna Bågenholm), CNN 2009 'From an icy slope, a medical miracle emerges' (Gilbert quote, radiologist at the hospital that saved her), CBS 2000, LiveScience, ScienceAlert, EM-MED, amphisciences (heart stopped nearly 3 h).",
  "beats": [
-  "{hook} You're under the ice. {stopped} And your heart has ^stopped^.",
-  "{backstory} Norway, *nineteen* *ninety-nine*. You're Anna, a *doctor*. Skiing with two friends.",
-  "{danger} By a waterfall, you ^fall^. {through} Head first, through the *ice*. {stuck} Stuck between ice and *rock*.",
-  "{skis} Your friends grab your *skis*. {hold} But they can't pull you ^out^.",
-  "{wait} You find a tiny pocket of *air*. {cold} The water is ^freezing^.",
-  "[0.4] {forty} *Forty* minutes. {dark} You stop ^moving^. [0.5] {flat} Your heart ^stops^.",
-  "{rescue} Rescuers come with a saw. {fail} It can't ^free^ you. {hole} So they cut a hole *downstream*, and pull you out.",
-  "{eighty} *Eighty* minutes under. {waitend} Your friends start *CPR*.",
-  "{heli} An hour by helicopter. [0.4] {nobeat} ^No^ heartbeat. {whole} The whole way.",
-  "{temp} Your body is *thirteen* *point* *seven* degrees. {machine} A *machine* warms your blood. {slow} Slowly.",
-  "{reach} Everyone watches the screen. [1.3] {grab} Your heart *beats*.",
-  "{wake} Ten days later, you wake up. {para} ^Paralysed^. [0.4] {payoff} Five months later, you're back at the hospital. [0.4] {home} As a *doctor*."
+  "{hook} Her heart stopped for over *three* *hours*, and the ^ice^ that stopped it is what saved her.",
+  "{backstory} May <nineteen ninety-nine|*1999*>, Norway. Anna Bågenholm, a young doctor, was skiing with two friends, both doctors.",
+  "{danger} By a waterfall, she ^slipped^ and went head first through the ice, trapped between ice and rock.",
+  "{skis} Her friends grabbed her *skis*, but they couldn't pull her out.",
+  "{wait} Under the ice, she found an *air* pocket and kept breathing, as the freezing water drained her heat.",
+  "{forty} After *forty* minutes, she stopped moving. [0.35] {flat} Her heart ^stopped^.",
+  "{rescue} Rescuers couldn't break the ice, so a second team cut a hole *downstream* and pulled her out.",
+  "{eighty} *Eighty* minutes in the water. {cpr} Her friends started *CPR*, and it never stopped on the hour-long flight to Tromsø.",
+  "{gilbert} @gilbert \"She's ice cold when I touch her skin, and she looks absolutely ^dead^.\"",
+  "{temp} Her body was <thirteen point seven degrees|*13.7°C*>.",
+  "{saying} But doctors have a saying: you're not dead until you're *warm* and dead.",
+  "{machine} So they warmed her blood in a *machine*. {why} The cold had slowed her brain before her heart stopped, so it barely needed oxygen.",
+  "{reach} Over a *hundred* staff, working in shifts. [1.2] {grab} At <ten fifteen that night|*22:15*>, her heart *beat*.",
+  "{wake} Ten days later she woke up, ^paralysed^. {payoff} Today, she's a radiologist, at the hospital that *refused* to call her dead.",
+  "{question} Would *you* have kept going?"
  ]
 }

@@ -12,7 +12,7 @@ import { Marks } from "./Marks";
 export type SetProps = { act: string; t: number; abs: number; dur: number };
 
 const WHIP = 20; // frames (~0.33 s, eased)
-const ShotView: React.FC<{ shot: Shot<BaseSpec>; sets: Record<string, React.FC<SetProps>>; motion: boolean }> = ({ shot, sets, motion }) => {
+export const ShotView: React.FC<{ shot: Shot<BaseSpec>; sets: Record<string, React.FC<SetProps>>; motion: boolean }> = ({ shot, sets, motion }) => {
   const fr = useCurrentFrame();
   const { spec } = shot;
   const SetC = sets[spec.set];
