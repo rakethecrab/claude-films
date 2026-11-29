@@ -91,8 +91,8 @@ export const Hud: React.FC<{ items: HudItem[] }> = ({ items }) => {
         return (
           <div key={i} style={{ display: "inline-flex", alignItems: "baseline", gap: 14, marginBottom: 12, padding: "10px 22px", borderRadius: 18, background: "rgba(8,10,20,0.62)",
             border: `2px solid ${c.hot ? "rgba(255,91,79,0.75)" : "rgba(255,255,255,0.18)"}`, fontFamily: "JetBrains Mono", fontWeight: 800, whiteSpace: "pre", filter: flash ? "brightness(1.8)" : undefined }}>
-            <span style={{ color: "#B4B9C4", fontSize: 30 }}>{c.label}</span>
-            <span style={{ color: c.hot ? "#FF5B4F" : "#F0EAD5", fontSize: 44, textShadow: c.hot ? "0 0 14px rgba(255,91,79,0.6)" : undefined }}>{c.value}</span>
+            <span style={{ color: "#C4C9D4", fontSize: 40 }}>{c.label}</span>
+            <span style={{ color: c.hot ? "#FF5B4F" : "#F0EAD5", fontSize: 62, textShadow: c.hot ? "0 0 14px rgba(255,91,79,0.6)" : undefined }}>{c.value}</span>
           </div>
         );
       })}
@@ -107,8 +107,8 @@ export const NameLabel: React.FC<{ name: string; role: string; from: number; to:
   const u = interpolate(frame, [from, from + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <div style={{ position: "absolute", left: 120, top: 1310, opacity: u, translate: `${(1 - u) * -30}px 0px` }}>
-      <div style={{ display: "inline-block", padding: "10px 22px", background: "#F0EAD5", color: "#10131F", fontFamily: INTER, fontWeight: 900, fontSize: 40, letterSpacing: "-0.01em", borderRadius: 10 }}>{name}</div>
-      <div style={{ marginTop: 8, fontFamily: INTER, fontWeight: 700, fontSize: 30, color: "#E8EEF8", textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{role}</div>
+      <div style={{ display: "inline-block", padding: "10px 22px", background: "#F0EAD5", color: "#10131F", fontFamily: INTER, fontWeight: 900, fontSize: 54, letterSpacing: "-0.01em", borderRadius: 12 }}>{name}</div>
+      <div style={{ marginTop: 8, fontFamily: INTER, fontWeight: 800, fontSize: 40, color: "#E8EEF8", textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>{role}</div>
     </div>
   );
 };
@@ -151,7 +151,8 @@ export const FullFilm: React.FC<{
       </FullStage>
       <Grade g={cur?.spec.grade} />
       {shots.filter((s) => s.spec.pop).map((s) => (
-        <KeywordPop key={s.i} text={s.spec.pop!} at={s.popAt} until={s.popUntil ?? s.to} size={s.spec.popSize ?? 140} x={s.spec.popX ?? 120} y={s.spec.popY ?? 330}
+        // a pop clears at the next cut, including an insert inside the same sentence (it must not land on new content)
+        <KeywordPop key={s.i} text={s.spec.pop!} at={s.i === 0 ? 0 : s.popAt} until={s.spec.insert && s.popAt < s.from + Math.round(s.spec.insert.at * FPS) ? s.from + Math.round(s.spec.insert.at * FPS) : s.to} size={s.spec.popSize ?? 140} x={s.spec.popX ?? 120} y={s.spec.popY ?? 330}
           color={POP_HEX[s.spec.popColor ?? "amber"]} />
       ))}
       <Hud items={hud(frame)} />

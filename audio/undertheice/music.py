@@ -4,6 +4,8 @@
 # hook / the fall / "stopped" / "dead" / the heartbeat, short DROP-OUTS before punch lines, a riser into the one silence
 # (cut dead; only the flatline is heard), and a lift to E MAJOR after the heartbeat. Wide stereo (pad, texture, hats),
 # bass and kick centred. Also `ambience()`: a quiet bed per place (wind, under-ice rumble, cabin, hospital room tone).
+import json
+import os
 import numpy as np
 from dsp import SR, ns, place, pan, lp, hp, bp, fades, tt, curve, colored, phase
 import instruments as I
@@ -15,9 +17,18 @@ BEAT = 60 / BPM
 TAU = 2 * np.pi
 
 
+def word_at(sent_tag, word, which="s"):
+    """time of a word inside a tagged sentence (so the hits land ON the words, not near them)"""
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "voice", "undertheice", "words.json")))
+    sid = next(x["id"] for x in d["sentences"] if x.get("tag") == sent_tag)
+    w = next(x for x in d["words"] if x["sent"] == sid and x["w"].strip('".,!?').lower() == word)
+    return w[which]
+
+
 def sub(f, dur, vel, r):
     t = tt(dur)
-    y = np.sin(TAU * f * t) + 0.18 * np.sin(2 * TAU * f * t)
+    # sine sub + 2nd/3rd harmonics so phone speakers still hear the bass line
+    y = np.sin(TAU * f * t) + 0.35 * np.sin(2 * TAU * f * t) + 0.18 * np.sin(3 * TAU * f * t)
     y = np.tanh(1.4 * y) * np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.15)
     return y * vel
 
@@ -47,7 +58,9 @@ def boom(vel, r, dur=2.2):
     t = tt(dur)
     f = 32 + 60 * np.exp(-t / 0.18)
     y = np.sin(phase(f)) * np.exp(-t / 0.7) + lp(r.standard_normal(len(t)), 180, 2) * np.exp(-t / 0.12) * 0.8
-    return fades(np.tanh(1.3 * y) * vel, 0.001, 0.2)
+    # a low-mid knock (120-250 Hz) on top, so the hit is felt on a phone too
+    y += bp(r.standard_normal(len(t)), 110, 260, 2) * np.exp(-t / 0.06) * 1.2 + np.sin(phase(2 * f)) * np.exp(-t / 0.25) * 0.5
+    return fades(np.tanh(1.6 * y) * vel, 0.001, 0.2)
 
 
 def riser(dur, r):
@@ -67,11 +80,12 @@ def build(marks, dur):
     out = np.zeros((2, N))
     # ---- sections (seconds)
     t_back, t_fall = s("backstory"), s("danger")
-    t_crack, t_drop = s("danger") + 0.48, s("danger") + 1.38
+    t_crack, t_drop = s("danger") - 0.067 + 0.8, s("danger") - 0.067 + 1.75
     t_flat, t_rescue, t_gil = s("flat"), s("rescue"), s("gilbert")
-    t_dead = s("gilbert") + 3.0
-    t_why, t_reach, t_reach_e = s("why"), s("reach"), e("reach")
-    t_beat = s("grab") - 0.07 + 0.32
+    t_dead = word_at("gilbert", "dead")
+    t_why, t_reach = s("why"), s("reach")
+    t_reach_e = next(x for x in S if x["text"].startswith("Still no pulse"))["e"]  # the silence starts after "pulse."
+    t_beat = word_at("grab", "beat")
     t_wake, t_end = s("wake"), dur
     # chords: E minor world; lifts to E major after the heartbeat
     Em, C, Am, B = [40, 47, 52, 55], [36, 43, 52, 55], [33, 45, 48, 52], [35, 47, 51, 54]
@@ -128,13 +142,12 @@ def build(marks, dur):
             k += 1
     drums(t_drop + 0.4, t_flat - 0.35, 0.55, 0.10, 0.0)     # under the ice: kick + hats
     drums(t_rescue, t_gil - 0.2, 0.7, 0.14, 0.18)          # the rescue drives
-    drums(t_why, t_reach - 0.1, 0.45, 0.09, 0.0)           # the explainer ticks along
     drums(t_beat + 0.8, t_end - 0.6, 0.5, 0.08, 0.12)      # alive again
     # ---- story hits (sub booms) and the riser into the silence
-    for th, v in ((0.05, 0.9), (t_crack, 0.8), (t_flat + 0.35, 1.0), (t_dead, 0.8), (t_beat, 1.0)):
+    for th, v in ((0.05, 0.7), (t_crack, 0.65), (t_flat + 0.35, 0.8), (t_dead, 0.65), (t_beat, 0.8)):
         place(out, np.stack([boom(v, r)] * 2), th)
     rs = riser(max(0.5, t_reach_e - t_reach + 0.1), r)
-    place(out, np.stack([rs * 0.6, rs * 0.6]), t_reach)
+    place(out, np.stack([rs * 1.6, rs * 1.6]), t_reach)   # loud enough that its cut into silence is felt
     # ---- the air texture (quiet, wide, never fully gone)
     n = N
     air = np.stack([bp(colored(n, r, 0.4), 3000, 11000, 2), bp(colored(n, r, 0.4), 3000, 11000, 2)]) * 0.05
@@ -148,10 +161,14 @@ def build(marks, dur):
     out = out * (1 - w) + muff * w * 1.15
     # ---- drop-outs before punch lines (0.25-0.4 s), and the ONE true silence (riser cut dead -> only the flatline)
     g = np.ones(Nn)
-    for a, b in ((t_flat - 0.35, t_flat + 0.3), (t_dead - 0.35, t_dead - 0.02), (s("payoff") + 2.1, s("payoff") + 2.35)):
+    t_ref = word_at("payoff", "refused")
+    for a, b in ((t_flat - 0.35, t_flat + 0.3), (t_dead - 0.35, t_dead - 0.02), (t_ref - 0.3, t_ref - 0.02)):
         g *= curve(Nn, [(0, 1.0), (a - 0.03, 1.0), (a, 0.08), (b, 0.08), (b + 0.03, 1.0), (dur, 1.0)])
     g *= curve(Nn, [(0, 1.0), (t_reach_e + 0.05, 1.0), (t_reach_e + 0.07, 0.0), (t_beat - 0.01, 0.0), (t_beat, 1.0), (dur, 1.0)])
     out = out * g[None, :]
+    # the tension curve: the middle sits lower, then builds (+4 dB) from "Hours passed" into the silence
+    arc = curve(Nn, [(0, 1.0), (t_drop, 1.0), (t_drop + 0.5, 0.8), (t_reach - 0.2, 0.8), (t_reach_e, 1.6), (t_reach_e + 0.07, 1.0), (dur, 1.0)])
+    out = out * arc[None, :]
     out[:, -ns(0.5):] *= np.linspace(1, 0, ns(0.5))[None, :]
     return out
 

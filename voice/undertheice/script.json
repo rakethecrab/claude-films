@@ -10,28 +10,29 @@
   "voices": {
    "gilbert": {
     "voice_id": "onwK4e9ZLuTAKqWW03F9",
-    "speed": 1.0,
+    "speed": 1.1,
     "stability": 0.45,
     "style": 0.3
    }
   }
  },
- "_sources": "Wikipedia (Anna Bågenholm), CNN 2009 'From an icy slope, a medical miracle emerges' (Gilbert quote, radiologist at the hospital that saved her), CBS 2000, LiveScience, ScienceAlert, EM-MED, amphisciences (heart stopped nearly 3 h).",
+ "_sources": "Wikipedia (Anna Bågenholm); CNN 2009 'From an icy slope, a medical miracle emerges' (Gilbert quote; radiologist at the hospital that saved her; >3 h after her heart stopped); LiveScience ('just over three hours'); CBS 2000 (age 29); EM-MED (refused to declare her dead until warm); ScienceAlert.",
  "beats": [
-  "{hook} Her heart stopped for over *three* *hours*, and the ^ice^ that stopped it is what saved her.",
-  "{backstory} May <nineteen ninety-nine|*1999*>, Norway. Anna Bågenholm, a young doctor, was skiing with two friends, both doctors.",
+  "{hook} Her heart stopped for over *three* *hours*, and doctors ^refused^ to call her dead.",
+  "{backstory} May <nineteen ninety-nine|*1999*>, Norway. Anna Bågenholm, a young doctor, was skiing with two friends, also doctors.",
   "{danger} By a waterfall, she ^slipped^ and went head first through the ice, trapped between ice and rock.",
   "{skis} Her friends grabbed her *skis*, but they couldn't pull her out.",
-  "{wait} Under the ice, she found an *air* pocket and kept breathing, as the freezing water drained her heat.",
+  "{wait} Under the ice, she found an *air* pocket and kept breathing, as the icy water drained her heat.",
   "{forty} After *forty* minutes, she stopped moving. [0.35] {flat} Her heart ^stopped^.",
   "{rescue} Rescuers couldn't break the ice, so a second team cut a hole *downstream* and pulled her out.",
-  "{eighty} *Eighty* minutes in the water. {cpr} Her friends started *CPR*, and it never stopped on the hour-long flight to Tromsø.",
+  "{eighty} *Eighty* minutes under. {cpr} Her friends started *CPR*, and it never stopped on the hour-long flight to Tromsø.",
   "{gilbert} @gilbert \"She's ice cold when I touch her skin, and she looks absolutely ^dead^.\"",
   "{temp} Her body was <thirteen point seven degrees|*13.7°C*>.",
   "{saying} But doctors have a saying: you're not dead until you're *warm* and dead.",
-  "{machine} So they warmed her blood in a *machine*. {why} The cold had slowed her brain before her heart stopped, so it barely needed oxygen.",
-  "{reach} Over a *hundred* staff, working in shifts. [1.2] {grab} At <ten fifteen that night|*22:15*>, her heart *beat*.",
+  "{machine} So they warmed her blood in a *machine*.",
+  "{reach} Hours passed. Still no ^pulse^. [1.0] {grab} At <ten fifteen that night|22:15>, her heart *beat*.",
+  "{why} The cold had slowed her brain first, so it barely needed oxygen.",
   "{wake} Ten days later she woke up, ^paralysed^. {payoff} Today, she's a radiologist, at the hospital that *refused* to call her dead.",
-  "{question} Would *you* have kept going?"
+  "{question} Would *you* have called her dead?"
  ]
 }
