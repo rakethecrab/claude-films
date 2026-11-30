@@ -78,6 +78,8 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
 
 - THE RAFT (Poon Lim, user's script, 2nd person): made 2026-11-30, media/the-raft.mp4 (50.8 s, not posted yet).
 
+- LOST IN THE SAHARA (Mauro Prosperi, user's script, 2nd person, LOOP ending): made 2026-11-30, media/lost-in-the-sahara.mp4 (49.6 s, not posted yet).
+
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
 - List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
