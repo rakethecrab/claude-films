@@ -88,7 +88,7 @@ export const LABELS = [
 // ---- sound events
 export const soundEvents = (): SoundEvent[] => {
   const ev: SoundEvent[] = [{ name: "vo_full", frame: 0 }];
-  for (const t of ["backstory", "father", "stream", "planes", "day9", "payoff", "name"]) ev.push({ name: "swoosh", frame: tl.shot(t).from - 8 });
+  for (const t of ["backstory", "father", "stream", "day9", "payoff", "name"]) ev.push({ name: "swoosh", frame: tl.shot(t).from - 8 });
   ev.push({ name: "fallwhoosh", frame: 0 });
   ev.push({ name: "bigcrack", frame: wf("storm", "lightning") });
   ev.push({ name: "blast", frame: wf("storm", "breaks") });
