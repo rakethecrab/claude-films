@@ -1,0 +1,1803 @@
+{
+ "duration": 56.757,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 5.144
+  },
+  {
+   "s": 5.416,
+   "e": 9.945
+  },
+  {
+   "s": 10.207,
+   "e": 14.381
+  },
+  {
+   "s": 14.623,
+   "e": 16.383
+  },
+  {
+   "s": 16.625,
+   "e": 18.831
+  },
+  {
+   "s": 19.073,
+   "e": 23.039
+  },
+  {
+   "s": 23.316,
+   "e": 25.174
+  },
+  {
+   "s": 25.444,
+   "e": 26.454
+  },
+  {
+   "s": 26.794,
+   "e": 28.268
+  },
+  {
+   "s": 28.51,
+   "e": 31.738
+  },
+  {
+   "s": 31.985,
+   "e": 34.929
+  },
+  {
+   "s": 35.236,
+   "e": 38.549
+  },
+  {
+   "s": 38.806,
+   "e": 39.99
+  },
+  {
+   "s": 40.83,
+   "e": 44.043
+  },
+  {
+   "s": 44.286,
+   "e": 51.029
+  },
+  {
+   "s": 51.419,
+   "e": 55.045
+  },
+  {
+   "s": 55.485,
+   "e": 56.402
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 2.024,
+   "text": "His air line snapped at the bottom of the sea.",
+   "tag": "hook"
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 2.276,
+   "e": 5.144,
+   "text": "He had five minutes of air, and he was down there for over thirty.",
+   "tag": "tease"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 5.416,
+   "e": 9.945,
+   "text": "In 2012, diver Chris Lemons was fixing pipes 90 metres under the North Sea.",
+   "tag": "backstory"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 10.207,
+   "e": 14.381,
+   "text": "Then the ship's computer failed, and the ship drifted away, dragging his line with it.",
+   "tag": "drift"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 14.623,
+   "e": 16.383,
+   "text": "It caught on the steel, and snapped.",
+   "tag": "snap"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 16.625,
+   "e": 18.831,
+   "text": "His only air now was a small tank on his back.",
+   "tag": "tank"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 19.073,
+   "e": 21.709,
+   "text": "He climbed back onto the structure, looking for the bell's lights.",
+   "tag": "dark"
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 22.064,
+   "e": 23.039,
+   "text": "There was only darkness.",
+   "tag": "black"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 23.316,
+   "e": 25.174,
+   "text": "He thought of his fianc\u00e9e, back home.",
+   "tag": "morag"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 25.444,
+   "e": 26.454,
+   "text": "\"I'm sorry, Morag.\"",
+   "tag": "quote"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 26.794,
+   "e": 28.268,
+   "text": "Then the tank ran empty.",
+   "tag": "empty"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 28.51,
+   "e": 31.738,
+   "text": "Up top, the crew couldn't go back for him until the ship was fixed.",
+   "tag": "wait"
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 31.985,
+   "e": 34.929,
+   "text": "When an underwater robot finally found him, he wasn't moving.",
+   "tag": "robot"
+  },
+  {
+   "id": "11.0",
+   "beat": 11,
+   "s": 35.236,
+   "e": 38.549,
+   "text": "Diver Dave Yuasa raced back down and dragged him to the bell.",
+   "tag": "dave"
+  },
+  {
+   "id": "12.0",
+   "beat": 12,
+   "s": 38.806,
+   "e": 39.99,
+   "text": "They thought they were too late.",
+   "tag": "reach"
+  },
+  {
+   "id": "13.0",
+   "beat": 13,
+   "s": 40.83,
+   "e": 42.792,
+   "text": "Then Duncan Allcock gave him two breaths.",
+   "tag": "grab"
+  },
+  {
+   "id": "13.1",
+   "beat": 13,
+   "s": 43.161,
+   "e": 44.043,
+   "text": "And Chris woke up.",
+   "tag": "wake"
+  },
+  {
+   "id": "14.0",
+   "beat": 14,
+   "s": 44.286,
+   "e": 49.357,
+   "text": "Doctors think the freezing water cooled his brain, while the oxygen-rich gas had filled his body.",
+   "tag": "why"
+  },
+  {
+   "id": "14.1",
+   "beat": 14,
+   "s": 49.624,
+   "e": 51.029,
+   "text": "But no one is really sure."
+  },
+  {
+   "id": "15.0",
+   "beat": 15,
+   "s": 51.419,
+   "e": 53.149,
+   "text": "Three weeks later, he was diving again.",
+   "tag": "payoff"
+  },
+  {
+   "id": "15.1",
+   "beat": 15,
+   "s": 53.594,
+   "e": 55.045,
+   "text": "And that April, he married Morag.",
+   "tag": "married"
+  },
+  {
+   "id": "16.0",
+   "beat": 16,
+   "s": 55.485,
+   "e": 56.402,
+   "text": "Would you go back down?",
+   "tag": "question"
+  }
+ ],
+ "words": [
+  {
+   "w": "His",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.294
+  },
+  {
+   "w": "air",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.329,
+   "e": 0.457
+  },
+  {
+   "w": "line",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.503,
+   "e": 0.689
+  },
+  {
+   "w": "snapped",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.724,
+   "e": 1.06
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.084,
+   "e": 1.13
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.153,
+   "e": 1.223
+  },
+  {
+   "w": "bottom",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.258,
+   "e": 1.502
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.548,
+   "e": 1.606
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.653,
+   "e": 1.722
+  },
+  {
+   "w": "sea.",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.769,
+   "e": 2.024
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.276,
+   "e": 2.369
+  },
+  {
+   "w": "had",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.415,
+   "e": 2.52
+  },
+  {
+   "w": "five",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.578,
+   "e": 2.845
+  },
+  {
+   "w": "minutes",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.88,
+   "e": 3.124
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.158,
+   "e": 3.216
+  },
+  {
+   "w": "air,",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.275,
+   "e": 3.449
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.692,
+   "e": 3.82
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.855,
+   "e": 3.901
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.936,
+   "e": 4.029
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.076,
+   "e": 4.227
+  },
+  {
+   "w": "there",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.261,
+   "e": 4.389
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.412,
+   "e": 4.505
+  },
+  {
+   "w": "over",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.552,
+   "e": 4.726
+  },
+  {
+   "w": "thirty.",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.784,
+   "e": 5.144
+  },
+  {
+   "w": "In",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.416,
+   "e": 5.544
+  },
+  {
+   "w": "2012,",
+   "key": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.602,
+   "e": 6.391
+  },
+  {
+   "w": "diver",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.613,
+   "e": 6.903
+  },
+  {
+   "w": "Chris",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.961,
+   "e": 7.147
+  },
+  {
+   "w": "Lemons",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.216,
+   "e": 7.472
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.518,
+   "e": 7.623
+  },
+  {
+   "w": "fixing",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.692,
+   "e": 7.983
+  },
+  {
+   "w": "pipes",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.041,
+   "e": 8.296
+  },
+  {
+   "w": "90 metres",
+   "key": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.412,
+   "e": 9.016
+  },
+  {
+   "w": "under",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 9.074,
+   "e": 9.26
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 9.306,
+   "e": 9.376
+  },
+  {
+   "w": "North",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 9.434,
+   "e": 9.666
+  },
+  {
+   "w": "Sea.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 9.724,
+   "e": 9.945
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.207,
+   "e": 10.508
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.671,
+   "e": 10.81
+  },
+  {
+   "w": "ship's",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.857,
+   "e": 11.089
+  },
+  {
+   "w": "computer",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.124,
+   "e": 11.484
+  },
+  {
+   "w": "failed,",
+   "key": true,
+   "hot": true,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.542,
+   "e": 11.89
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.082,
+   "e": 12.21
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.256,
+   "e": 12.326
+  },
+  {
+   "w": "ship",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.361,
+   "e": 12.558
+  },
+  {
+   "w": "drifted",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.616,
+   "e": 12.965
+  },
+  {
+   "w": "away,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.999,
+   "e": 13.243
+  },
+  {
+   "w": "dragging",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.313,
+   "e": 13.684
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.731,
+   "e": 13.824
+  },
+  {
+   "w": "line",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.882,
+   "e": 14.079
+  },
+  {
+   "w": "with",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 14.102,
+   "e": 14.23
+  },
+  {
+   "w": "it.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 14.276,
+   "e": 14.381
+  },
+  {
+   "w": "It",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.623,
+   "e": 14.739
+  },
+  {
+   "w": "caught",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.797,
+   "e": 15.018
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.053,
+   "e": 15.111
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.146,
+   "e": 15.215
+  },
+  {
+   "w": "steel,",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.25,
+   "e": 15.552
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.779,
+   "e": 15.918
+  },
+  {
+   "w": "snapped.",
+   "key": true,
+   "hot": true,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 16.0,
+   "e": 16.383
+  },
+  {
+   "w": "His",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.625,
+   "e": 16.776
+  },
+  {
+   "w": "only",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 16.822,
+   "e": 17.008
+  },
+  {
+   "w": "air",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.066,
+   "e": 17.205
+  },
+  {
+   "w": "now",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.263,
+   "e": 17.391
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.449,
+   "e": 17.565
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.612,
+   "e": 17.635
+  },
+  {
+   "w": "small",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.693,
+   "e": 17.972
+  },
+  {
+   "w": "tank",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.03,
+   "e": 18.273
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.332,
+   "e": 18.401
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.436,
+   "e": 18.529
+  },
+  {
+   "w": "back.",
+   "key": true,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.575,
+   "e": 18.831
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 19.073,
+   "e": 19.166
+  },
+  {
+   "w": "climbed",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 19.224,
+   "e": 19.514
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 19.572,
+   "e": 19.758
+  },
+  {
+   "w": "onto",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 19.828,
+   "e": 20.014
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 20.06,
+   "e": 20.13
+  },
+  {
+   "w": "structure,",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 20.165,
+   "e": 20.548
+  },
+  {
+   "w": "looking",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 20.594,
+   "e": 20.838
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 20.896,
+   "e": 20.977
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 21.0,
+   "e": 21.07
+  },
+  {
+   "w": "bell's",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 21.105,
+   "e": 21.337
+  },
+  {
+   "w": "lights.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 21.395,
+   "e": 21.709
+  },
+  {
+   "w": "There",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 22.064,
+   "e": 22.238
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 22.261,
+   "e": 22.343
+  },
+  {
+   "w": "only",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 22.389,
+   "e": 22.54
+  },
+  {
+   "w": "darkness.",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 22.586,
+   "e": 23.039
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.316,
+   "e": 23.409
+  },
+  {
+   "w": "thought",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.467,
+   "e": 23.653
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.688,
+   "e": 23.734
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.769,
+   "e": 23.85
+  },
+  {
+   "w": "fianc\u00e9e,",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.908,
+   "e": 24.535
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 24.617,
+   "e": 24.826
+  },
+  {
+   "w": "home.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 24.884,
+   "e": 25.174
+  },
+  {
+   "w": "\"I'm",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 25.444,
+   "e": 25.607
+  },
+  {
+   "w": "sorry,",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 25.676,
+   "e": 25.932
+  },
+  {
+   "w": "Morag.\"",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 25.978,
+   "e": 26.454
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 26.794,
+   "e": 27.049
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 27.096,
+   "e": 27.166
+  },
+  {
+   "w": "tank",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 27.224,
+   "e": 27.467
+  },
+  {
+   "w": "ran",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 27.572,
+   "e": 27.769
+  },
+  {
+   "w": "empty.",
+   "key": true,
+   "hot": true,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 27.874,
+   "e": 28.268
+  },
+  {
+   "w": "Up",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 28.51,
+   "e": 28.673
+  },
+  {
+   "w": "top,",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 28.743,
+   "e": 29.044
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 29.311,
+   "e": 29.404
+  },
+  {
+   "w": "crew",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 29.451,
+   "e": 29.625
+  },
+  {
+   "w": "couldn't",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 29.671,
+   "e": 29.915
+  },
+  {
+   "w": "go",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 29.95,
+   "e": 30.043
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 30.101,
+   "e": 30.275
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 30.333,
+   "e": 30.449
+  },
+  {
+   "w": "him",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 30.507,
+   "e": 30.589
+  },
+  {
+   "w": "until",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 30.635,
+   "e": 30.832
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 30.879,
+   "e": 30.948
+  },
+  {
+   "w": "ship",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 30.983,
+   "e": 31.169
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 31.227,
+   "e": 31.332
+  },
+  {
+   "w": "fixed.",
+   "key": true,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 31.401,
+   "e": 31.738
+  },
+  {
+   "w": "When",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 31.985,
+   "e": 32.159
+  },
+  {
+   "w": "an",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 32.206,
+   "e": 32.264
+  },
+  {
+   "w": "underwater",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 32.345,
+   "e": 32.821
+  },
+  {
+   "w": "robot",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 32.879,
+   "e": 33.169
+  },
+  {
+   "w": "finally",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 33.227,
+   "e": 33.552
+  },
+  {
+   "w": "found",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 33.61,
+   "e": 33.831
+  },
+  {
+   "w": "him,",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 33.877,
+   "e": 33.993
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 34.22,
+   "e": 34.29
+  },
+  {
+   "w": "wasn't",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 34.348,
+   "e": 34.592
+  },
+  {
+   "w": "moving.",
+   "key": true,
+   "hot": true,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 34.638,
+   "e": 34.929
+  },
+  {
+   "w": "Diver",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 35.236,
+   "e": 35.572
+  },
+  {
+   "w": "Dave",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 35.642,
+   "e": 35.909
+  },
+  {
+   "w": "Yuasa",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 35.944,
+   "e": 36.49
+  },
+  {
+   "w": "raced",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 36.727,
+   "e": 37.005
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 37.063,
+   "e": 37.238
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 37.296,
+   "e": 37.47
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 37.528,
+   "e": 37.598
+  },
+  {
+   "w": "dragged",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 37.656,
+   "e": 37.969
+  },
+  {
+   "w": "him",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 37.992,
+   "e": 38.062
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 38.097,
+   "e": 38.143
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 38.189,
+   "e": 38.259
+  },
+  {
+   "w": "bell.",
+   "key": true,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 38.306,
+   "e": 38.549
+  },
+  {
+   "w": "They",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 38.806,
+   "e": 38.968
+  },
+  {
+   "w": "thought",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 39.015,
+   "e": 39.224
+  },
+  {
+   "w": "they",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 39.247,
+   "e": 39.34
+  },
+  {
+   "w": "were",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 39.375,
+   "e": 39.491
+  },
+  {
+   "w": "too",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 39.514,
+   "e": 39.642
+  },
+  {
+   "w": "late.",
+   "key": true,
+   "hot": true,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 39.7,
+   "e": 39.99
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 40.83,
+   "e": 41.051
+  },
+  {
+   "w": "Duncan",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 41.109,
+   "e": 41.387
+  },
+  {
+   "w": "Allcock",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 41.445,
+   "e": 41.805
+  },
+  {
+   "w": "gave",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 41.852,
+   "e": 42.014
+  },
+  {
+   "w": "him",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 42.049,
+   "e": 42.142
+  },
+  {
+   "w": "two",
+   "key": false,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 42.2,
+   "e": 42.339
+  },
+  {
+   "w": "breaths.",
+   "key": true,
+   "beat": 13,
+   "sent": "13.0",
+   "s": 42.397,
+   "e": 42.792
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 43.161,
+   "e": 43.335
+  },
+  {
+   "w": "Chris",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 43.393,
+   "e": 43.591
+  },
+  {
+   "w": "woke",
+   "key": false,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 43.66,
+   "e": 43.881
+  },
+  {
+   "w": "up.",
+   "key": true,
+   "beat": 13,
+   "sent": "13.1",
+   "s": 43.927,
+   "e": 44.043
+  },
+  {
+   "w": "Doctors",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 44.286,
+   "e": 44.739
+  },
+  {
+   "w": "think",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 44.797,
+   "e": 45.018
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 45.076,
+   "e": 45.157
+  },
+  {
+   "w": "freezing",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 45.227,
+   "e": 45.61
+  },
+  {
+   "w": "water",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 45.668,
+   "e": 45.9
+  },
+  {
+   "w": "cooled",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 45.958,
+   "e": 46.202
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 46.237,
+   "e": 46.318
+  },
+  {
+   "w": "brain,",
+   "key": true,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 46.376,
+   "e": 46.724
+  },
+  {
+   "w": "while",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 46.965,
+   "e": 47.174
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 47.209,
+   "e": 47.278
+  },
+  {
+   "w": "oxygen-rich",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 47.336,
+   "e": 47.998
+  },
+  {
+   "w": "gas",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 48.056,
+   "e": 48.347
+  },
+  {
+   "w": "had",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 48.405,
+   "e": 48.509
+  },
+  {
+   "w": "filled",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 48.567,
+   "e": 48.834
+  },
+  {
+   "w": "his",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 48.869,
+   "e": 48.973
+  },
+  {
+   "w": "body.",
+   "key": false,
+   "beat": 14,
+   "sent": "14.0",
+   "s": 49.032,
+   "e": 49.357
+  },
+  {
+   "w": "But",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 49.624,
+   "e": 49.787
+  },
+  {
+   "w": "no",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 49.845,
+   "e": 49.961
+  },
+  {
+   "w": "one",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 50.031,
+   "e": 50.147
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 50.182,
+   "e": 50.263
+  },
+  {
+   "w": "really",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 50.321,
+   "e": 50.553
+  },
+  {
+   "w": "sure.",
+   "key": false,
+   "beat": 14,
+   "sent": "14.1",
+   "s": 50.623,
+   "e": 51.029
+  },
+  {
+   "w": "Three",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 51.419,
+   "e": 51.698
+  },
+  {
+   "w": "weeks",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 51.732,
+   "e": 51.941
+  },
+  {
+   "w": "later,",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 51.988,
+   "e": 52.22
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 52.29,
+   "e": 52.348
+  },
+  {
+   "w": "was",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 52.394,
+   "e": 52.51
+  },
+  {
+   "w": "diving",
+   "key": false,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 52.568,
+   "e": 52.859
+  },
+  {
+   "w": "again.",
+   "key": true,
+   "beat": 15,
+   "sent": "15.0",
+   "s": 52.905,
+   "e": 53.149
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 15,
+   "sent": "15.1",
+   "s": 53.594,
+   "e": 53.745
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 15,
+   "sent": "15.1",
+   "s": 53.78,
+   "e": 53.896
+  },
+  {
+   "w": "April,",
+   "key": false,
+   "beat": 15,
+   "sent": "15.1",
+   "s": 53.954,
+   "e": 54.209
+  },
+  {
+   "w": "he",
+   "key": false,
+   "beat": 15,
+   "sent": "15.1",
+   "s": 54.256,
+   "e": 54.314
+  },
+  {
+   "w": "married",
+   "key": false,
+   "beat": 15,
+   "sent": "15.1",
+   "s": 54.372,
+   "e": 54.639
+  },
+  {
+   "w": "Morag.",
+   "key": true,
+   "beat": 15,
+   "sent": "15.1",
+   "s": 54.685,
+   "e": 55.045
+  },
+  {
+   "w": "Would",
+   "key": false,
+   "beat": 16,
+   "sent": "16.0",
+   "s": 55.485,
+   "e": 55.694
+  },
+  {
+   "w": "you",
+   "key": true,
+   "beat": 16,
+   "sent": "16.0",
+   "s": 55.717,
+   "e": 55.787
+  },
+  {
+   "w": "go",
+   "key": false,
+   "beat": 16,
+   "sent": "16.0",
+   "s": 55.833,
+   "e": 55.915
+  },
+  {
+   "w": "back",
+   "key": false,
+   "beat": 16,
+   "sent": "16.0",
+   "s": 55.973,
+   "e": 56.135
+  },
+  {
+   "w": "down?",
+   "key": false,
+   "beat": 16,
+   "sent": "16.0",
+   "s": 56.182,
+   "e": 56.402
+  }
+ ]
+}

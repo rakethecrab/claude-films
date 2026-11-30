@@ -30,6 +30,14 @@ export const CAST = {
   colleague: { accessory: "glasses" as Accessory, color: "#9AA6C0", light: "#D5DCEA" },
   wife: { accessory: "hood" as Accessory, color: "#E58FA8", light: "#FFC6D6" },
   yama: { accessory: "cap" as Accessory, color: "#2E3A5A", light: "#6A7AA6" },
+  // LAST BREATH: the saturation divers (yellow / orange-red helmets), the bellman (headset), his fiancee (green hood), the ship's crew (cap)
+  lemons: { accessory: "helmet" as Accessory, color: "#F2C230", light: "#FFE38A" },
+  yuasa: { accessory: "helmet" as Accessory, color: "#E5603D", light: "#FFA88C" },
+  allcock: { accessory: "headset" as Accessory, color: "#3E8AD8", light: "#9CC8FF" },
+  morag: { accessory: "hood" as Accessory, color: "#5DBF8A", light: "#B4F0CE" },
+  crew: { accessory: "cap" as Accessory, color: "#C9503A", light: "#FF9C86" },
+  lemonsb: { accessory: "none" as Accessory, color: "#F2C230", light: "#FFE38A" },
+  groom: { accessory: "tie" as Accessory, color: "#F2C230", light: "#FFE38A" },
 };
 
 export type Pose = {

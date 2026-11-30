@@ -1,0 +1,41 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.1,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.25,
+  "comma_gap": 0.2,
+  "voices": {
+   "lemons": {
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "speed": 0.95,
+    "stability": 0.5,
+    "style": 0.35
+   }
+  }
+ },
+ "_sources": "Reader's Digest (rd.com 'A Deep Sea Diver Went Out on a Routine Job', readersdigest.co.uk 'Trapped under the North Sea': expected the bell's lights, only blackness; umbilical looped on a metal outcrop; climbed on top of the manifold; 'I'm sorry Morag' he called out; married Morag the April after); NBC Insider (DP failure, ROV, Yuasa sent back, Allcock two rescue breaths, divers accepting they were too late); Wikipedia Last Breath 2019/2025; CBC The Current (90 m, heliox, ~5 min bailout); Scottish Field (35 min on 6 min of air); Energy Voice (thought of fiancee Morag); Undercurrent / Tipton (cold brain theory). Time without gas varies 29-40 min -> 'over thirty'; depth 80-100 m -> ninety.",
+ "beats": [
+  "{hook} His air line snapped at the bottom of the *sea*. {tease} He had five minutes of air, and he was down there for over ^thirty^.",
+  "{backstory} In <twenty twelve|*2012*>, diver Chris Lemons was fixing pipes <ninety metres|*90 metres*> under the North Sea.",
+  "{drift} Then the ship's computer ^failed^, and the ship drifted away, dragging his line with it.",
+  "{snap} It caught on the steel, and ^snapped^.",
+  "{tank} His only air now was a small tank on his *back*.",
+  "{dark} He climbed back onto the structure, looking for the bell's lights. [0.3] {black} There was only ^darkness^.",
+  "{morag} He thought of his fiancée, back home.",
+  "[0.2] {quote} @lemons \"I'm sorry, Morag.\"",
+  "[0.3] {empty} Then the tank ran ^empty^.",
+  "{wait} Up top, the crew couldn't go back for him until the ship was *fixed*.",
+  "{robot} When an underwater robot finally found him, he wasn't ^moving^.",
+  "{dave} Diver Dave Yuasa raced back down and dragged him to the *bell*.",
+  "{reach} They thought they were too ^late^.",
+  "[0.8] {grab} Then Duncan Allcock gave him two *breaths*. [0.3] {wake} And Chris woke *up*.",
+  "{why} Doctors think the freezing water cooled his *brain*, while the oxygen-rich gas had filled his body. But no one is really sure.",
+  "[0.35] {payoff} Three weeks later, he was diving *again*. [0.4] {married} And that April, he married *Morag*.",
+  "[0.4] {question} Would *you* go back down?"
+ ]
+}

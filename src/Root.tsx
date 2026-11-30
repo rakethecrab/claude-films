@@ -12,12 +12,14 @@ import { Avatar, Banner } from "./films/brand/Brand";
 
 import { UnderTheIce, UNDERTHEICE_DURATION } from "./films/undertheice/UnderTheIce";
 import { TwoBombs, TWOBOMBS_DURATION } from "./films/twobombs/TwoBombs";
+import { LastAir, LASTAIR_DURATION } from "./films/lastair/LastAir";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="UnderTheIce" component={UnderTheIce} durationInFrames={UNDERTHEICE_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="TwoBombs" component={TwoBombs} durationInFrames={TWOBOMBS_DURATION} fps={60} width={1080} height={1920} />
+      <Composition id="LastAir" component={LastAir} durationInFrames={LASTAIR_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={60} width={800} height={800} />
       <Composition id="Banner" component={Banner} durationInFrames={1} fps={60} width={2560} height={1440} />
       <Composition id="Mailbox" component={Mailbox} durationInFrames={MAILBOX_DURATION} fps={60} width={1080} height={1920} />

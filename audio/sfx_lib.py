@@ -604,3 +604,75 @@ REGISTRY.update({
     "ring": (lambda r, e: ear_ring(r, e.get("dur", 2.5)), -24.0, 0.0),
     "trainclack": (lambda r, e: train_clack(r, e.get("dur", 3.0)), -20.0, 0.1),
 })
+
+
+# ---------------------------------------------------------------- LAST BREATH (diver, North Sea)
+def bridge_alarm(r, dur=2.0):
+    """a ship's bridge alarm: two-tone square-ish beeps, soft edges"""
+    t = tt(dur)
+    f = np.where((t * 2.5) % 1 < 0.5, 880, 660)
+    y = np.tanh(2.0 * np.sin(phase(f))) * (((t * 5) % 1) < 0.7)
+    return fades(lp(y, 3000, 2) * 0.6, 0.01, 0.1)
+
+
+def cable_snap(r):
+    """a steel-armoured line parting underwater: a crack + a low twang + a muffled thud"""
+    y = np.zeros(ns(1.4))
+    c = ice_crack(r)
+    y[: len(c)] += c * 0.8
+    t = tt(1.2)
+    tw = np.sin(phase(180 * np.exp(-t / 0.3) + 60)) * np.exp(-t / 0.35)
+    y[: len(tw)] += lp(tw, 900, 2) * 0.8
+    b = _body(r, 50, 0.9, 0.3)
+    y[: len(b)] += b
+    return fades(lp(y, 5000, 2), 0.0003, 0.2)
+
+
+def diver_breaths(r, dur=6.0, rate0=0.38, rate1=0.75, fade_out=False):
+    """breathing through a helmet demand valve: an inhale hiss, then an exhale of bubbles; the rate rises (panic)"""
+    n = ns(dur) + 3 * SR
+    y = np.zeros(n)
+    k = 0.0
+    while k < dur:
+        u = k / dur
+        rate = rate0 + (rate1 - rate0) * u
+        per = 1 / rate
+        g = (1 - u * 0.7) if fade_out else 1.0
+        inh = bp(colored(ns(per * 0.4), r, 0.3), 1500, 6000, 2)
+        inh *= np.sin(np.linspace(0, np.pi, len(inh))) * 0.5 * g
+        a = ns(k)
+        if a + len(inh) < n:
+            y[a:a + len(inh)] += inh
+        e = ns(k + per * 0.45)
+        for j in range(int(10 * g) + 2):
+            f = r.uniform(250, 900)
+            t2 = np.arange(ns(0.06)) / SR
+            blip = np.sin(TAU * f * (1 + 3 * t2) * t2) * np.exp(-t2 / 0.02) * 0.35 * g
+            aa = e + ns(r.uniform(0, per * 0.4))
+            if aa + len(blip) < n:
+                y[aa:aa + len(blip)] += blip
+        k += per
+    return fades(y[: ns(dur) + ns(0.3)], 0.05, 0.3)
+
+
+def sonar_ping(r):
+    """the ROV's sonar: a soft high ping with an underwater tail"""
+    t = tt(1.6)
+    y = np.sin(TAU * 1450 * t) * np.exp(-t / 0.35) + np.sin(TAU * 2900 * t) * np.exp(-t / 0.12) * 0.2
+    return fades(y * 0.7, 0.003, 0.3)
+
+
+def gasp(r):
+    """a sharp intake of air (waking up): a short rising breathy hiss"""
+    t = tt(0.45)
+    y = bp(colored(len(t), r, 0.2), 900, 5000, 2) * np.sin(np.pi * np.clip(t / 0.45, 0, 1)) ** 0.6
+    return fades(y, 0.01, 0.08)
+
+
+REGISTRY.update({
+    "alarm": (lambda r, e: bridge_alarm(r, e.get("dur", 2.0)), -24.0, 0.1),
+    "cablesnap": (lambda r, e: cable_snap(r), -6.0, 0.15),
+    "breaths": (lambda r, e: diver_breaths(r, e.get("dur", 6.0), fade_out=e.get("fade", False)), -20.0, 0.1),
+    "sonar": (lambda r, e: sonar_ping(r), -22.0, 0.4),
+    "gasp": (lambda r, e: gasp(r), -18.0, 0.1),
+})

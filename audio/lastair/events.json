@@ -1,0 +1,245 @@
+{
+ "film": "lastair",
+ "fps": 60,
+ "duration": 3441,
+ "marks": {
+  "DURATION": 3441,
+  "FPS": 60,
+  "QUESTION_FRAME": 3325
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "alarm",
+   "frame": 693,
+   "dur": 2.2
+  },
+  {
+   "name": "cablesnap",
+   "frame": 960
+  },
+  {
+   "name": "breaths",
+   "frame": 994,
+   "dur": 11.3
+  },
+  {
+   "name": "swoosh",
+   "frame": 1387
+  },
+  {
+   "name": "swoosh",
+   "frame": 1699
+  },
+  {
+   "name": "alarm",
+   "frame": 1707,
+   "dur": 1.4
+  },
+  {
+   "name": "sonar",
+   "frame": 1921
+  },
+  {
+   "name": "sonar",
+   "frame": 2017
+  },
+  {
+   "name": "swoosh",
+   "frame": 2316
+  },
+  {
+   "name": "gasp",
+   "frame": 2630
+  },
+  {
+   "name": "swoosh",
+   "frame": 3073
+  },
+  {
+   "name": "swoosh",
+   "frame": 3204
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 66,
+   "i": 0,
+   "set": "sea",
+   "act": "open"
+  },
+  {
+   "from": 66,
+   "to": 133,
+   "i": 0,
+   "set": "sea",
+   "act": "open"
+  },
+  {
+   "from": 133,
+   "to": 321,
+   "i": 1,
+   "set": "sea",
+   "act": "open"
+  },
+  {
+   "from": 321,
+   "to": 608,
+   "i": 2,
+   "set": "sea",
+   "act": "work"
+  },
+  {
+   "from": 608,
+   "to": 731,
+   "i": 3,
+   "set": "sea",
+   "act": "drift"
+  },
+  {
+   "from": 731,
+   "to": 873,
+   "i": 3,
+   "set": "sea",
+   "act": "drag"
+  },
+  {
+   "from": 873,
+   "to": 994,
+   "i": 4,
+   "set": "sea",
+   "act": "snap"
+  },
+  {
+   "from": 994,
+   "to": 1140,
+   "i": 5,
+   "set": "sea",
+   "act": "tank"
+  },
+  {
+   "from": 1140,
+   "to": 1320,
+   "i": 6,
+   "set": "sea",
+   "act": "climb"
+  },
+  {
+   "from": 1320,
+   "to": 1395,
+   "i": 7,
+   "set": "sea",
+   "act": "black"
+  },
+  {
+   "from": 1395,
+   "to": 1523,
+   "i": 8,
+   "set": "home",
+   "act": "home"
+  },
+  {
+   "from": 1523,
+   "to": 1604,
+   "i": 9,
+   "set": "sea",
+   "act": "quote"
+  },
+  {
+   "from": 1604,
+   "to": 1707,
+   "i": 10,
+   "set": "sea",
+   "act": "empty"
+  },
+  {
+   "from": 1707,
+   "to": 1809,
+   "i": 11,
+   "set": "bridge",
+   "act": "wait"
+  },
+  {
+   "from": 1809,
+   "to": 1915,
+   "i": 11,
+   "set": "bridge",
+   "act": "screen"
+  },
+  {
+   "from": 1915,
+   "to": 2110,
+   "i": 12,
+   "set": "sea",
+   "act": "rov"
+  },
+  {
+   "from": 2110,
+   "to": 2324,
+   "i": 13,
+   "set": "sea",
+   "act": "dave"
+  },
+  {
+   "from": 2324,
+   "to": 2446,
+   "i": 14,
+   "set": "bell",
+   "act": "late"
+  },
+  {
+   "from": 2446,
+   "to": 2518,
+   "i": 15,
+   "set": "bell",
+   "act": "breaths"
+  },
+  {
+   "from": 2518,
+   "to": 2586,
+   "i": 15,
+   "set": "bell",
+   "act": "breaths"
+  },
+  {
+   "from": 2586,
+   "to": 2653,
+   "i": 16,
+   "set": "bell",
+   "act": "wake"
+  },
+  {
+   "from": 2653,
+   "to": 3081,
+   "i": 17,
+   "set": "explain",
+   "act": "why"
+  },
+  {
+   "from": 3081,
+   "to": 3212,
+   "i": 19,
+   "set": "deck",
+   "act": "again"
+  },
+  {
+   "from": 3212,
+   "to": 3325,
+   "i": 20,
+   "set": "wedding",
+   "act": "wed"
+  },
+  {
+   "from": 3325,
+   "to": 3441,
+   "i": 21,
+   "set": "wedding",
+   "act": "end"
+  }
+ ]
+}

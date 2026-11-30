@@ -26,5 +26,13 @@
   "tail": 0.6,
   "format": "full",
   "title": "He Survived 2 Nuclear Bombs in 3 Days."
+ },
+ "lastair": {
+  "comp": "LastAir",
+  "out": "last-air",
+  "short": true,
+  "tail": 0.6,
+  "format": "full",
+  "title": "His Air Line Snapped on the Sea Floor. He Had 5 Minutes of Air."
  }
 }
