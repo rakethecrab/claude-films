@@ -1,0 +1,29 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person, 147 words). Facts: Wikipedia (Juliane Koepcke; LANSA Flight 508: 92 aboard, 91 died, ~3,000 m fall, still strapped to her seat row, broken collarbone, deep arm cut, one sandal, father's advice to follow water downstream, day 9 boat + petrol into the maggot-infested wound, lumbermen returned (sources differ: hours later / next day, so 'Then'), director of Panguana since 2000); BBC 2012; ExplorersWeb; Irish Times.",
+ "beats": [
+  "{hook} You fall <three kilometres|*3 km*> out of the sky, and *live*. {tease} Nobody is ^coming^. {ask} How do you not ^die^ out here?",
+  "[0.3] {backstory} Peru, Christmas Eve, <nineteen seventy-one|*1971*>. {age} You're <seventeen|*17*>. {storm} Lightning hits the plane, and it ^breaks^ apart.",
+  "[0.3] {wake} You wake on the jungle floor, still *strapped* to your seats. {bone} Broken ^collarbone^. {cut} A deep cut on your *arm*. {sandal} One *sandal*.",
+  "[0.8] {grab} The seat next to you is ^empty^.",
+  "[0.5] {father} Your father once told you: find *water*. {follow} Follow it downstream. {people} It leads to *people*.",
+  "{stream} So you walk into the *stream*.",
+  "[0.3] {planes} Planes fly overhead. {cantsee} They can't ^see^ you through the trees.",
+  "[0.3] {maggots} Your wound fills with ^maggots^.",
+  "[0.3] {day9} <Day nine|*Day 9*>. {boat} A boat, and *fuel*. {pour} You pour it into the wound. {crawl} The maggots crawl ^out^.",
+  "{owners} Then, the boat's owners come *back*.",
+  "[0.6] {payoff} <Ninety-two|*92*> people on that plane. [0.3] {one} *One* walked out.",
+  "[0.4] {name} You're Juliane Koepcke. {today} Today you run a research station in that same *rainforest*.",
+  "[0.4] {question} Would *you* have kept walking?"
+ ]
+}

@@ -11,7 +11,7 @@ export const BODY_BACK = "#CFCFD8";
 const INK = "#383646";
 export const ROPE_RED = "#E8574A";
 
-export type Accessory = "beanie" | "hood" | "helmet" | "cap" | "headset" | "glasses" | "tie" | "goggles" | "none";
+export type Accessory = "beanie" | "hood" | "helmet" | "cap" | "headset" | "glasses" | "tie" | "goggles" | "ponytail" | "none";
 export const CAST = {
   pip: { accessory: "beanie" as Accessory, color: "#3FC1B4", light: "#8FEBDF" },
   simon: { accessory: "hood" as Accessory, color: "#9C82F0", light: "#D7CBFF" },
@@ -38,6 +38,11 @@ export const CAST = {
   crew: { accessory: "cap" as Accessory, color: "#C9503A", light: "#FF9C86" },
   lemonsb: { accessory: "none" as Accessory, color: "#F2C230", light: "#FFE38A" },
   groom: { accessory: "tie" as Accessory, color: "#F2C230", light: "#FFE38A" },
+  // THE FALL: Juliane (a dark ponytail with a red band), her father (glasses), her mother (hood), the lumbermen (cap)
+  juliane: { accessory: "ponytail" as Accessory, color: "#4A3226", light: "#E5533D" },
+  father: { accessory: "glasses" as Accessory, color: "#6A5A44", light: "#B8A88A" },
+  mother: { accessory: "hood" as Accessory, color: "#C98AD8", light: "#EBC6F5" },
+  logger: { accessory: "cap" as Accessory, color: "#5A8A3A", light: "#A6D88A" },
 };
 
 export type Pose = {
@@ -360,6 +365,15 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
               <circle cx={hx} cy={hy} r={HEAD_R + 2} fill="none" stroke={cast.light} strokeWidth={6} />
               <rect x={hx - 9} y={hy - HEAD_R - 26} width={18} height={12} rx={4} fill="#FFF3D9" />
               <circle cx={hx - HEAD_R - 12} cy={hy + 8} r={8} fill={cast.light} />
+            </g>
+          )}
+          {cast.accessory === "ponytail" && (
+            <g>
+              {/* dark hair: a cap of hair over the top of the head + a ponytail at the back with a red band */}
+              <path d={`M ${hx - HEAD_R - 3} ${hy + 4} Q ${hx - HEAD_R - 4} ${hy - HEAD_R - 8} ${hx + 4} ${hy - HEAD_R - 6} Q ${hx + HEAD_R + 4} ${hy - HEAD_R + 2} ${hx + HEAD_R + 2} ${hy - 12}
+                Q ${hx + 6} ${hy - HEAD_R + 8} ${hx - HEAD_R + 10} ${hy + 2} Z`} fill={cast.color} />
+              <path d={`M ${hx - HEAD_R + 2} ${hy - 14} Q ${hx - HEAD_R - 40} ${hy - 4} ${hx - HEAD_R - 30} ${hy + 50} Q ${hx - HEAD_R - 14} ${hy + 20} ${hx - HEAD_R + 6} ${hy - 2} Z`} fill={cast.color} />
+              <circle cx={hx - HEAD_R - 4} cy={hy - 8} r={7} fill={cast.light} />
             </g>
           )}
           {cast.accessory === "cap" && (

@@ -34,5 +34,13 @@
   "tail": 0.6,
   "format": "full",
   "title": "His Air Line Snapped on the Sea Floor. He Had 5 Minutes of Air."
+ },
+ "fall": {
+  "comp": "TheFall",
+  "out": "the-fall",
+  "short": true,
+  "tail": 0.6,
+  "format": "full",
+  "title": "She Fell 3km Out of the Sky. Then She Had to Walk Out."
  }
 }

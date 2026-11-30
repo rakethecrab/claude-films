@@ -1,0 +1,17 @@
+{
+ "music_lu": -13.5,
+ "duck_db": -3.5,
+ "wind": false,
+ "v2_voice": true,
+ "pan_max": 0.5,
+ "sfx_reverb": 0.12,
+ "music_hall": 0.15,
+ "voice_chain": "natural",
+ "breaths": false,
+ "music_hp": 30,
+ "music_side": 1.0,
+ "music_dip": 2.5,
+ "sfx_hp": 40,
+ "sfx_gain": 0.0,
+ "amb_lu": -27.0
+}

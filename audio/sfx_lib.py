@@ -676,3 +676,59 @@ REGISTRY.update({
     "sonar": (lambda r, e: sonar_ping(r), -22.0, 0.4),
     "gasp": (lambda r, e: gasp(r), -18.0, 0.1),
 })
+
+
+# ---------------------------------------------------------------- THE FALL (Peru, 1971)
+def prop_plane(r, dur=2.6):
+    """a search plane passing high over the canopy: a propeller drone that rises and falls (doppler), muffled"""
+    t = tt(dur)
+    u = t / dur
+    f = 95 * (1.06 - 0.12 * u)
+    y = np.tanh(1.5 * np.sin(phase(f))) * 0.6 + np.sin(phase(2 * f)) * 0.3 + bp(colored(len(t), r, 0.8), 150, 1200, 2) * 0.5
+    y *= 0.5 + 0.5 * np.sin(phase(f / 4))
+    return fades(lp(y, 1500, 2) * np.sin(np.pi * u) ** 1.5, 0.05, 0.3)
+
+
+def wading(r, dur=1.5):
+    """slow steps through knee-deep water: a slosh every ~0.6 s"""
+    n = ns(dur) + SR
+    y = np.zeros(n)
+    k = 0.0
+    while k < dur:
+        a = ns(k)
+        sl = bp(colored(ns(0.35), r, 0.4), 300, 3000, 2) * np.exp(-np.arange(ns(0.35)) / SR / 0.1)
+        y[a:a + len(sl)] += sl
+        k += 0.62
+    return fades(y[: ns(dur) + ns(0.3)], 0.02, 0.2)
+
+
+def pouring(r, dur=1.2):
+    """liquid glugging out of a can: a trickle with glug bubbles"""
+    t = tt(dur)
+    y = bp(colored(len(t), r, 0.3), 800, 5000, 2) * 0.4
+    k = 0.0
+    while k < dur:
+        a = ns(k)
+        t2 = np.arange(ns(0.08)) / SR
+        g = np.sin(TAU * r.uniform(200, 400) * (1 + 2 * t2) * t2) * np.exp(-t2 / 0.03) * 0.6
+        if a + len(g) < len(y):
+            y[a:a + len(g)] += g
+        k += r.uniform(0.12, 0.2)
+    return fades(y, 0.03, 0.2)
+
+
+def door_knock(r):
+    """a wooden door / boards: two dull knocks"""
+    y = np.zeros(ns(0.6))
+    for a in (0.0, 0.2):
+        b = _body(r, 140, 0.15, 0.04)
+        y[ns(a):ns(a) + len(b)] += b
+    return fades(y, 0.001, 0.1)
+
+
+REGISTRY.update({
+    "plane": (lambda r, e: prop_plane(r, e.get("dur", 2.6)), -20.0, 0.2),
+    "wade": (lambda r, e: wading(r, e.get("dur", 1.5)), -21.0, 0.1),
+    "pour": (lambda r, e: pouring(r, e.get("dur", 1.2)), -20.0, 0.1),
+    "knock": (lambda r, e: door_knock(r), -16.0, 0.15),
+})
