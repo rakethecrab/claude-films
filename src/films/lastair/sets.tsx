@@ -105,8 +105,8 @@ const Sea: React.FC<SetProps> = ({ act, t, abs }) => {
   else if (act === "climb") {
     const up = ease(t, 0, 0.8, 0, 1);
     lem = up < 1
-      ? fig("lemons", abs, { x: 1320, y: TOP + 120 - up * 120, mode: "hang", lean: -10, hands: [[0, -120], [30, -140]], expr: "grimace" })
-      : fig("lemons", abs, { x: 1000 + ease(t, 0.8, 1.8, 120, 0), y: TOP, curve: 0.2, lean: -6, expr: t > 1.8 ? "shock" : "grimace", look: 0.2, headTilt: -10 - ease(t, 1.8, 2.4, 0, 22) });
+      ? fig("lemons", abs, { x: 1110, y: TOP + 120 - up * 120, mode: "hang", lean: -10, hands: [[0, -120], [30, -140]], expr: "grimace" })
+      : fig("lemons", abs, { x: 1000 + ease(t, 0.8, 1.8, 100, 0), y: TOP, curve: 0.2, lean: -6, expr: t > 1.8 ? "shock" : "grimace", look: 0.2, headTilt: -10 - ease(t, 1.8, 2.4, 0, 22) });
   } else if (act === "black") lem = fig("lemons", abs, { x: 1000, y: TOP, curve: 0.2, lean: -6, expr: "panic", look: 0.1, headTilt: -32, hands: [[-60, -170], [70, -180]] });
   else if (act === "quote") lem = fig("lemons", abs, { x: 990, y: TOP, mode: "kneel", lean: 20, expr: "cry", look: 0.3, headTilt: 14, eyeOpen: 0.6, hands: [[50, -110], [80, -100]] });
   else if (act === "empty") {
@@ -287,12 +287,6 @@ const Home: React.FC<SetProps> = ({ abs }) => {
           const u = (T * 0.8 + rand(i)) % 1;
           return <line key={i} x1={280 + rand(i + 2) * 440} y1={-100 + u * 520} x2={276 + rand(i + 2) * 440} y2={-70 + u * 520} stroke="#9FB4E8" strokeWidth={3} opacity={0.6} />;
         })}
-        {/* the photo on the wall: him in his yellow helmet */}
-        <g transform="translate(800 560) rotate(-3) scale(0.7)">
-          <rect x={-90} y={-110} width={180} height={220} fill="#F4EEDD" stroke="#8A6A4A" strokeWidth={10} />
-          <circle cx={0} cy={-10} r={44} fill="#F2C230" /><circle cx={0} cy={-10} r={30} fill="#F2F3F7" />
-          <rect x={-40} y={40} width={80} height={50} rx={20} fill="#F2F3F7" />
-        </g>
         <rect x={-1000} y={FLOOR} width={3900} height={1400} fill="#3E2E3A" />
         <rect x={500} y={560} width={420} height={26} rx={8} fill="#8A6A4A" />
         <rect x={530} y={586} width={20} height={FLOOR - 586} fill="#6A4C36" />
