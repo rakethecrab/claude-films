@@ -1,0 +1,293 @@
+{
+ "film": "raft",
+ "fps": 60,
+ "duration": 3045,
+ "marks": {
+  "DURATION": 3045,
+  "FPS": 60,
+  "QUESTION_FRAME": 2921
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "swoosh",
+   "frame": 372
+  },
+  {
+   "name": "blast",
+   "frame": 606
+  },
+  {
+   "name": "bigsplash",
+   "frame": 714
+  },
+  {
+   "name": "swoosh",
+   "frame": 761
+  },
+  {
+   "name": "bigsplash",
+   "frame": 769
+  },
+  {
+   "name": "swoosh",
+   "frame": 1196
+  },
+  {
+   "name": "plane",
+   "frame": 1923,
+   "dur": 2.4
+  },
+  {
+   "name": "swoosh",
+   "frame": 2076
+  },
+  {
+   "name": "snap",
+   "frame": 2205
+  },
+  {
+   "name": "chops2",
+   "frame": 2286,
+   "dur": 1
+  },
+  {
+   "name": "swoosh",
+   "frame": 2454
+  },
+  {
+   "name": "knock",
+   "frame": 2646
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 279,
+   "i": 0,
+   "set": "sea",
+   "act": "open"
+  },
+  {
+   "from": 279,
+   "to": 380,
+   "i": 1,
+   "set": "sea",
+   "act": "late"
+  },
+  {
+   "from": 380,
+   "to": 490,
+   "i": 2,
+   "set": "ship",
+   "act": "ship"
+  },
+  {
+   "from": 490,
+   "to": 591,
+   "i": 3,
+   "set": "ship",
+   "act": "deck"
+  },
+  {
+   "from": 591,
+   "to": 666,
+   "i": 4,
+   "set": "ship",
+   "act": "hit"
+  },
+  {
+   "from": 666,
+   "to": 769,
+   "i": 5,
+   "set": "ship",
+   "act": "sink"
+  },
+  {
+   "from": 769,
+   "to": 853,
+   "i": 6,
+   "set": "sea",
+   "act": "climb"
+  },
+  {
+   "from": 853,
+   "to": 926,
+   "i": 7,
+   "set": "planks",
+   "act": "items1"
+  },
+  {
+   "from": 926,
+   "to": 993,
+   "i": 8,
+   "set": "planks",
+   "act": "items2"
+  },
+  {
+   "from": 993,
+   "to": 1052,
+   "i": 9,
+   "set": "planks",
+   "act": "items3"
+  },
+  {
+   "from": 1052,
+   "to": 1127,
+   "i": 10,
+   "set": "planks",
+   "act": "items4"
+  },
+  {
+   "from": 1127,
+   "to": 1204,
+   "i": 11,
+   "set": "sea",
+   "act": "empty"
+  },
+  {
+   "from": 1204,
+   "to": 1269,
+   "i": 12,
+   "set": "planks",
+   "act": "ration"
+  },
+  {
+   "from": 1269,
+   "to": 1356,
+   "i": 13,
+   "set": "planks",
+   "act": "tally"
+  },
+  {
+   "from": 1356,
+   "to": 1451,
+   "i": 14,
+   "set": "sea",
+   "act": "drink"
+  },
+  {
+   "from": 1451,
+   "to": 1534,
+   "i": 15,
+   "set": "planks",
+   "act": "empty"
+  },
+  {
+   "from": 1534,
+   "to": 1636,
+   "i": 16,
+   "set": "planks",
+   "act": "wire"
+  },
+  {
+   "from": 1636,
+   "to": 1720,
+   "i": 16,
+   "set": "planks",
+   "act": "hook"
+  },
+  {
+   "from": 1720,
+   "to": 1786,
+   "i": 17,
+   "set": "planks",
+   "act": "fish"
+  },
+  {
+   "from": 1786,
+   "to": 1923,
+   "i": 18,
+   "set": "sea",
+   "act": "rain"
+  },
+  {
+   "from": 1923,
+   "to": 2014,
+   "i": 19,
+   "set": "sea",
+   "act": "ship"
+  },
+  {
+   "from": 2014,
+   "to": 2084,
+   "i": 20,
+   "set": "sea",
+   "act": "away"
+  },
+  {
+   "from": 2084,
+   "to": 2181,
+   "i": 21,
+   "set": "sea",
+   "act": "lapse"
+  },
+  {
+   "from": 2181,
+   "to": 2274,
+   "i": 22,
+   "set": "sea",
+   "act": "shark"
+  },
+  {
+   "from": 2274,
+   "to": 2371,
+   "i": 23,
+   "set": "sea",
+   "act": "fight"
+  },
+  {
+   "from": 2371,
+   "to": 2462,
+   "i": 24,
+   "set": "sea",
+   "act": "blood"
+  },
+  {
+   "from": 2462,
+   "to": 2564,
+   "i": 25,
+   "set": "sea",
+   "act": "boat"
+  },
+  {
+   "from": 2564,
+   "to": 2628,
+   "i": 26,
+   "set": "sea",
+   "act": "near"
+  },
+  {
+   "from": 2628,
+   "to": 2702,
+   "i": 27,
+   "set": "sea",
+   "act": "pull"
+  },
+  {
+   "from": 2702,
+   "to": 2774,
+   "i": 28,
+   "set": "sea",
+   "act": "saved"
+  },
+  {
+   "from": 2774,
+   "to": 2921,
+   "i": 29,
+   "set": "sea",
+   "act": "saved"
+  },
+  {
+   "from": 2921,
+   "to": 3045,
+   "i": 30,
+   "set": "sea",
+   "act": "end"
+  }
+ ]
+}

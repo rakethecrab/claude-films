@@ -1,0 +1,30 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person). Facts: Wikipedia (Poon Lim; SS Benlomond): torpedoed by U-172 on 23 Nov 1942, sank in ~2 minutes, sole survivor of 53; 8 ft wooden raft with tins of biscuits, a 40-litre water jug, chocolate, sugar, flares, smoke pots, a flashlight; hook from the flashlight's wire/spring; rain caught in the canvas of his life jacket; a freighter passed without stopping; food ran out ~day 55; caught a shark, drank its blood; rescued by three Brazilian fishermen near Belem, April 1943 (date varies 3-8 April). uboat.net (Benlomond); Guinness World Records ('The longest recorded survival alone on a raft is 133 days by Second Steward Poon Lim'); todayifoundout; Papers Past 1943.",
+ "beats": [
+  "{hook} You're alone on a wooden raft in the Atlantic, for <a hundred and thirty-three days|*133 days*>. {ask} How do you not ^die^ out here?",
+  "[0.3] {backstory} <November nineteen forty-two|*November 1942*>. {job} You're a steward on a cargo ship. {torpedo} A ^torpedo^ hits. {sinks} The ship goes down in ^minutes^.",
+  "[0.3] {raft} You swim to a raft. {items} Tins of biscuits. {jug} A jug of water. {flares} Some flares. {torch} A *torch*.",
+  "[0.7] {grab} Nobody else made it.",
+  "[0.4] {ration} You ration. {bisc} A few biscuits a day. {sips} A few mouthfuls of water.",
+  "[0.3] {low} Then the food runs ^low^.",
+  "{wire} You pull the wire out of the torch, and bend it into a *hook*. {fish} You catch a *fish*.",
+  "{rain} You catch rain in your life jacket.",
+  "[0.3] {ship} A ship comes close. [0.3] {nostop} It doesn't ^stop^.",
+  "[0.3] {weeks} Weeks become *months*.",
+  "[0.3] {shark} A ^shark^ hits your line. {fight} You fight it onto the raft. {blood} You drink its ^blood^.",
+  "[0.6] {payoff} <Day a hundred and thirty-three|*Day 133*>. {boat} A fishing boat. {pulled} They pull you *in*.",
+  "[0.4] {name} You're Poon Lim. {record} No one has survived longer alone on a raft.",
+  "[0.4] {question} Would *you* have kept fishing?"
+ ]
+}

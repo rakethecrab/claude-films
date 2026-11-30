@@ -43,6 +43,9 @@ export const CAST = {
   father: { accessory: "glasses" as Accessory, color: "#6A5A44", light: "#B8A88A" },
   mother: { accessory: "hood" as Accessory, color: "#C98AD8", light: "#EBC6F5" },
   logger: { accessory: "cap" as Accessory, color: "#5A8A3A", light: "#A6D88A" },
+  // THE RAFT: Poon Lim (a teal steward's cap), the Brazilian fishermen (straw-coloured caps)
+  poon: { accessory: "cap" as Accessory, color: "#2A8A9A", light: "#7AD8E0" },
+  fisher: { accessory: "cap" as Accessory, color: "#C9A24A", light: "#F2DA8A" },
 };
 
 export type Pose = {

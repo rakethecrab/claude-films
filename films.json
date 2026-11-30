@@ -42,5 +42,13 @@
   "tail": 0.6,
   "format": "full",
   "title": "She Fell 3km Out of the Sky. Then She Had to Walk Out."
+ },
+ "raft": {
+  "comp": "TheRaft",
+  "out": "the-raft",
+  "short": true,
+  "tail": 0.6,
+  "format": "full",
+  "title": "133 Days Alone on a Raft in the Middle of the Atlantic"
  }
 }
