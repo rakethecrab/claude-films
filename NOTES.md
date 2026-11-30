@@ -72,7 +72,7 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
   (github.com/thewh1teagle/kokoro-onnx releases), `voice/models/parakeet/`
   (sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 from github.com/k2-fsa/sherpa-onnx releases).
 
-- LAST BREATH (Chris Lemons, 2012): made 2026-11-30, out/last-air.mp4 + media/last-air.mp4 (57.4 s, not posted yet).
+- LAST BREATH (Chris Lemons, 2012): made 2026-11-30, out/last-air.mp4 + media/last-air.mp4 (57.4 s). Posted 2026-11-30: YouTube private https://youtube.com/shorts/D00-gJGgfl8 + TikTok inbox draft.
 
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
