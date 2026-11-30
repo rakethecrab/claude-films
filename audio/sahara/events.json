@@ -1,0 +1,256 @@
+{
+ "film": "sahara",
+ "fps": 60,
+ "duration": 2974,
+ "marks": {
+  "DURATION": 2974,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "swoosh",
+   "frame": 402
+  },
+  {
+   "name": "fallwhoosh",
+   "frame": 446
+  },
+  {
+   "name": "pour",
+   "frame": 862,
+   "dur": 0.8
+  },
+  {
+   "name": "swoosh",
+   "frame": 1039
+  },
+  {
+   "name": "plane",
+   "frame": 1501,
+   "dur": 2.6
+  },
+  {
+   "name": "swoosh",
+   "frame": 1893
+  },
+  {
+   "name": "swoosh",
+   "frame": 2100
+  },
+  {
+   "name": "swoosh",
+   "frame": 2402
+  },
+  {
+   "name": "chime",
+   "frame": 2569
+  },
+  {
+   "name": "swoosh",
+   "frame": 2619
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 221,
+   "i": 0,
+   "set": "dunes",
+   "act": "open"
+  },
+  {
+   "from": 221,
+   "to": 315,
+   "i": 1,
+   "set": "dunes",
+   "act": "wide"
+  },
+  {
+   "from": 315,
+   "to": 410,
+   "i": 2,
+   "set": "dunes",
+   "act": "open"
+  },
+  {
+   "from": 410,
+   "to": 530,
+   "i": 3,
+   "set": "race",
+   "act": "race"
+  },
+  {
+   "from": 530,
+   "to": 627,
+   "i": 4,
+   "set": "race",
+   "act": "storm"
+  },
+  {
+   "from": 627,
+   "to": 759,
+   "i": 5,
+   "set": "dunes",
+   "act": "settle"
+  },
+  {
+   "from": 759,
+   "to": 838,
+   "i": 6,
+   "set": "dunes",
+   "act": "alone"
+  },
+  {
+   "from": 838,
+   "to": 942,
+   "i": 7,
+   "set": "dunes",
+   "act": "bottle"
+  },
+  {
+   "from": 942,
+   "to": 1047,
+   "i": 8,
+   "set": "dunes",
+   "act": "away"
+  },
+  {
+   "from": 1047,
+   "to": 1218,
+   "i": 9,
+   "set": "shrine",
+   "act": "out"
+  },
+  {
+   "from": 1218,
+   "to": 1341,
+   "i": 11,
+   "set": "shrine",
+   "act": "bats"
+  },
+  {
+   "from": 1341,
+   "to": 1412,
+   "i": 12,
+   "set": "shrine",
+   "act": "eat"
+  },
+  {
+   "from": 1412,
+   "to": 1501,
+   "i": 13,
+   "set": "shrine",
+   "act": "eat"
+  },
+  {
+   "from": 1501,
+   "to": 1604,
+   "i": 14,
+   "set": "dunes",
+   "act": "plane"
+  },
+  {
+   "from": 1604,
+   "to": 1678,
+   "i": 15,
+   "set": "dunes",
+   "act": "nosee"
+  },
+  {
+   "from": 1678,
+   "to": 1782,
+   "i": 16,
+   "set": "dunes",
+   "act": "lapse"
+  },
+  {
+   "from": 1782,
+   "to": 1901,
+   "i": 17,
+   "set": "dunes",
+   "act": "noon"
+  },
+  {
+   "from": 1901,
+   "to": 2036,
+   "i": 18,
+   "set": "oasis",
+   "act": "puddle"
+  },
+  {
+   "from": 2036,
+   "to": 2108,
+   "i": 19,
+   "set": "oasis",
+   "act": "drink"
+  },
+  {
+   "from": 2108,
+   "to": 2190,
+   "i": 20,
+   "set": "camp",
+   "act": "goats"
+  },
+  {
+   "from": 2190,
+   "to": 2244,
+   "i": 21,
+   "set": "camp",
+   "act": "child"
+  },
+  {
+   "from": 2244,
+   "to": 2326,
+   "i": 22,
+   "set": "camp",
+   "act": "camp"
+  },
+  {
+   "from": 2326,
+   "to": 2410,
+   "i": 23,
+   "set": "camp",
+   "act": "milk"
+  },
+  {
+   "from": 2410,
+   "to": 2515,
+   "i": 24,
+   "set": "map",
+   "act": "map"
+  },
+  {
+   "from": 2515,
+   "to": 2627,
+   "i": 25,
+   "set": "map",
+   "act": "algeria"
+  },
+  {
+   "from": 2627,
+   "to": 2724,
+   "i": 26,
+   "set": "race",
+   "act": "finish"
+  },
+  {
+   "from": 2724,
+   "to": 2833,
+   "i": 27,
+   "set": "race",
+   "act": "again"
+  },
+  {
+   "from": 2833,
+   "to": 2974,
+   "i": 28,
+   "set": "dunes",
+   "act": "open"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person, loops into the opening). Facts: Wikipedia (Mauro Prosperi): 1994 Marathon des Sables, nine days lost, sandstorm, urine stored in his bottle, a marabout shrine with bats he ate raw, aircraft passed without seeing him, walked mornings/evenings, a puddle at an oasis on ~day 8, a nomad girl with goats, a Tuareg camp gave him goat's milk, ~290 km off course into Algeria, later ran the race again (six times). Also Offgridweb, AOL/Grunge, IBTimes, his first-person account ('nine and a half days').",
+ "beats": [
+  "{hook} <Nine days|*9 days*> lost in the ^Sahara^, drinking your own ^urine^. {nobody} Nobody knows where you are. {ask} How do you not ^die^ out here?",
+  "[0.3] {storm} The ^sandstorm^ hits mid-race. {hands} You can't see your own hands.",
+  "[0.3] {stops} When it stops, the route markers are ^gone^. {everyone} So is everyone else.",
+  "[0.3] {water} Your water is almost gone. {pee} You pee into the empty bottle.",
+  "[0.3] {shrine} You find a tiny shrine in the sand. Shade. {bats} And bats, sleeping in the roof.",
+  "{eat} You eat them raw. {blood} You drink their ^blood^.",
+  "[0.3] {plane} A search plane flies over. {nosee} It doesn't ^see^ you.",
+  "[0.3] {walk} You walk at dawn and dusk. {noon} At noon, you hide from the sun.",
+  "[0.4] {puddle} Then, a puddle at a dry oasis. {slow} You drink *slowly*.",
+  "[0.3] {goats} Then, goats. {child} A child. {camp} A camp of nomads. {milk} They give you *milk*.",
+  "[0.6] {payoff} You're not in Morocco anymore. {algeria} You've walked into ^Algeria^.",
+  "[0.4] {name} You're Mauro Prosperi. {again} Years later, you run that race *again*. [0.3] {loop} But the first time, you spent..."
+ ]
+}

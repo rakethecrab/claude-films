@@ -46,6 +46,9 @@ export const CAST = {
   // THE RAFT: Poon Lim (a teal steward's cap), the Brazilian fishermen (straw-coloured caps)
   poon: { accessory: "cap" as Accessory, color: "#2A8A9A", light: "#7AD8E0" },
   fisher: { accessory: "cap" as Accessory, color: "#C9A24A", light: "#F2DA8A" },
+  // LOST IN THE SAHARA: Mauro Prosperi (orange sand goggles on the forehead), the nomads (indigo hoods)
+  prosperi: { accessory: "goggles" as Accessory, color: "#E58A3A", light: "#FFC48F" },
+  nomad: { accessory: "hood" as Accessory, color: "#3A4A9A", light: "#8A9AE0" },
 };
 
 export type Pose = {

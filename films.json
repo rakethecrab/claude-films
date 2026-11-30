@@ -50,5 +50,13 @@
   "tail": 0.6,
   "format": "full",
   "title": "133 Days Alone on a Raft in the Middle of the Atlantic"
+ },
+ "sahara": {
+  "comp": "Sahara",
+  "out": "lost-in-the-sahara",
+  "short": true,
+  "tail": 0.25,
+  "format": "full",
+  "title": "9 Days Lost in the Sahara"
  }
 }

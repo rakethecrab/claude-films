@@ -1,0 +1,1464 @@
+{
+ "duration": 49.315,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 6.568
+  },
+  {
+   "s": 6.908,
+   "e": 10.172
+  },
+  {
+   "s": 10.522,
+   "e": 13.697
+  },
+  {
+   "s": 14.037,
+   "e": 17.17
+  },
+  {
+   "s": 17.51,
+   "e": 22.09
+  },
+  {
+   "s": 22.422,
+   "e": 24.719
+  },
+  {
+   "s": 25.089,
+   "e": 27.62
+  },
+  {
+   "s": 28.03,
+   "e": 31.29
+  },
+  {
+   "s": 31.75,
+   "e": 34.855
+  },
+  {
+   "s": 35.2,
+   "e": 39.591
+  },
+  {
+   "s": 40.236,
+   "e": 43.384
+  },
+  {
+   "s": 43.854,
+   "e": 48.965
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 3.413,
+   "text": "9 days lost in the Sahara, drinking your own urine.",
+   "tag": "hook"
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 3.745,
+   "e": 5.022,
+   "text": "Nobody knows where you are.",
+   "tag": "nobody"
+  },
+  {
+   "id": "0.2",
+   "beat": 0,
+   "s": 5.314,
+   "e": 6.568,
+   "text": "How do you not die out here?",
+   "tag": "ask"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 6.908,
+   "e": 8.603,
+   "text": "The sandstorm hits mid-race.",
+   "tag": "storm"
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 8.895,
+   "e": 10.172,
+   "text": "You can't see your own hands.",
+   "tag": "hands"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 10.522,
+   "e": 12.403,
+   "text": "When it stops, the route markers are gone.",
+   "tag": "stops"
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 12.71,
+   "e": 13.697,
+   "text": "So is everyone else.",
+   "tag": "everyone"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 14.037,
+   "e": 15.465,
+   "text": "Your water is almost gone.",
+   "tag": "water"
+  },
+  {
+   "id": "3.1",
+   "beat": 3,
+   "s": 15.765,
+   "e": 17.17,
+   "text": "You pee into the empty bottle.",
+   "tag": "pee"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 17.51,
+   "e": 19.251,
+   "text": "You find a tiny shrine in the sand.",
+   "tag": "shrine"
+  },
+  {
+   "id": "4.1",
+   "beat": 4,
+   "s": 19.568,
+   "e": 20.068,
+   "text": "Shade."
+  },
+  {
+   "id": "4.2",
+   "beat": 4,
+   "s": 20.36,
+   "e": 22.09,
+   "text": "And bats, sleeping in the roof.",
+   "tag": "bats"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 22.422,
+   "e": 23.281,
+   "text": "You eat them raw.",
+   "tag": "eat"
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 23.593,
+   "e": 24.719,
+   "text": "You drink their blood.",
+   "tag": "blood"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 25.089,
+   "e": 26.482,
+   "text": "A search plane flies over.",
+   "tag": "plane"
+  },
+  {
+   "id": "6.1",
+   "beat": 6,
+   "s": 26.807,
+   "e": 27.62,
+   "text": "It doesn't see you.",
+   "tag": "nosee"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 28.03,
+   "e": 29.458,
+   "text": "You walk at dawn and dusk.",
+   "tag": "walk"
+  },
+  {
+   "id": "7.1",
+   "beat": 7,
+   "s": 29.769,
+   "e": 31.29,
+   "text": "At noon, you hide from the sun.",
+   "tag": "noon"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 31.75,
+   "e": 33.666,
+   "text": "Then, a puddle at a dry oasis.",
+   "tag": "puddle"
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 33.996,
+   "e": 34.855,
+   "text": "You drink slowly.",
+   "tag": "slow"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 35.2,
+   "e": 36.23,
+   "text": "Then, goats.",
+   "tag": "goats"
+  },
+  {
+   "id": "9.1",
+   "beat": 9,
+   "s": 36.562,
+   "e": 37.165,
+   "text": "A child.",
+   "tag": "child"
+  },
+  {
+   "id": "9.2",
+   "beat": 9,
+   "s": 37.465,
+   "e": 38.533,
+   "text": "A camp of nomads.",
+   "tag": "camp"
+  },
+  {
+   "id": "9.3",
+   "beat": 9,
+   "s": 38.825,
+   "e": 39.591,
+   "text": "They give you milk.",
+   "tag": "milk"
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 40.236,
+   "e": 41.699,
+   "text": "You're not in Morocco anymore.",
+   "tag": "payoff"
+  },
+  {
+   "id": "10.1",
+   "beat": 10,
+   "s": 41.991,
+   "e": 43.384,
+   "text": "You've walked into Algeria.",
+   "tag": "algeria"
+  },
+  {
+   "id": "11.0",
+   "beat": 11,
+   "s": 43.854,
+   "e": 45.131,
+   "text": "You're Mauro Prosperi.",
+   "tag": "name"
+  },
+  {
+   "id": "11.1",
+   "beat": 11,
+   "s": 45.463,
+   "e": 46.891,
+   "text": "Years later, you run that race again.",
+   "tag": "again"
+  },
+  {
+   "id": "11.2",
+   "beat": 11,
+   "s": 47.282,
+   "e": 48.965,
+   "text": "But the first time, you spent...",
+   "tag": "loop"
+  }
+ ],
+ "words": [
+  {
+   "w": "9 days",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.747
+  },
+  {
+   "w": "lost",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.828,
+   "e": 1.095
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.142,
+   "e": 1.188
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.223,
+   "e": 1.293
+  },
+  {
+   "w": "Sahara,",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.339,
+   "e": 1.85
+  },
+  {
+   "w": "drinking",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.067,
+   "e": 2.415
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.473,
+   "e": 2.624
+  },
+  {
+   "w": "own",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.694,
+   "e": 2.926
+  },
+  {
+   "w": "urine.",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 3.007,
+   "e": 3.413
+  },
+  {
+   "w": "Nobody",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.745,
+   "e": 4.093
+  },
+  {
+   "w": "knows",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.139,
+   "e": 4.314
+  },
+  {
+   "w": "where",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.36,
+   "e": 4.522
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.569,
+   "e": 4.65
+  },
+  {
+   "w": "are.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.731,
+   "e": 5.022
+  },
+  {
+   "w": "How",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.314,
+   "e": 5.465
+  },
+  {
+   "w": "do",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.5,
+   "e": 5.546
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.581,
+   "e": 5.65
+  },
+  {
+   "w": "not",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.72,
+   "e": 5.836
+  },
+  {
+   "w": "die",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.883,
+   "e": 6.092
+  },
+  {
+   "w": "out",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 6.126,
+   "e": 6.243
+  },
+  {
+   "w": "here?",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 6.289,
+   "e": 6.568
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.908,
+   "e": 7.094
+  },
+  {
+   "w": "sandstorm",
+   "key": true,
+   "hot": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.14,
+   "e": 7.697
+  },
+  {
+   "w": "hits",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 7.756,
+   "e": 7.941
+  },
+  {
+   "w": "mid-race.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.023,
+   "e": 8.603
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.895,
+   "e": 9.022
+  },
+  {
+   "w": "can't",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.057,
+   "e": 9.266
+  },
+  {
+   "w": "see",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.313,
+   "e": 9.44
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.475,
+   "e": 9.591
+  },
+  {
+   "w": "own",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.638,
+   "e": 9.765
+  },
+  {
+   "w": "hands.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.823,
+   "e": 10.172
+  },
+  {
+   "w": "When",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.522,
+   "e": 10.731
+  },
+  {
+   "w": "it",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.777,
+   "e": 10.824
+  },
+  {
+   "w": "stops,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.87,
+   "e": 11.219
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.265,
+   "e": 11.346
+  },
+  {
+   "w": "route",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.416,
+   "e": 11.602
+  },
+  {
+   "w": "markers",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.625,
+   "e": 11.95
+  },
+  {
+   "w": "are",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 11.985,
+   "e": 12.078
+  },
+  {
+   "w": "gone.",
+   "key": true,
+   "hot": true,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.101,
+   "e": 12.403
+  },
+  {
+   "w": "So",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 12.71,
+   "e": 12.861
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 12.919,
+   "e": 12.977
+  },
+  {
+   "w": "everyone",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 13.023,
+   "e": 13.314
+  },
+  {
+   "w": "else.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 13.348,
+   "e": 13.697
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.037,
+   "e": 14.258
+  },
+  {
+   "w": "water",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.316,
+   "e": 14.548
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.594,
+   "e": 14.676
+  },
+  {
+   "w": "almost",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 14.722,
+   "e": 15.001
+  },
+  {
+   "w": "gone.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 15.059,
+   "e": 15.465
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 15.765,
+   "e": 15.904
+  },
+  {
+   "w": "pee",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 15.986,
+   "e": 16.16
+  },
+  {
+   "w": "into",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.206,
+   "e": 16.357
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.404,
+   "e": 16.473
+  },
+  {
+   "w": "empty",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.508,
+   "e": 16.705
+  },
+  {
+   "w": "bottle.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 16.752,
+   "e": 17.17
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.51,
+   "e": 17.626
+  },
+  {
+   "w": "find",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.684,
+   "e": 17.87
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.916,
+   "e": 17.94
+  },
+  {
+   "w": "tiny",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 17.986,
+   "e": 18.241
+  },
+  {
+   "w": "shrine",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.311,
+   "e": 18.659
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.694,
+   "e": 18.741
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.775,
+   "e": 18.845
+  },
+  {
+   "w": "sand.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 18.88,
+   "e": 19.251
+  },
+  {
+   "w": "Shade.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.1",
+   "s": 19.568,
+   "e": 20.068
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 20.36,
+   "e": 20.604
+  },
+  {
+   "w": "bats,",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 20.685,
+   "e": 21.092
+  },
+  {
+   "w": "sleeping",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 21.254,
+   "e": 21.602
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 21.637,
+   "e": 21.684
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 21.718,
+   "e": 21.788
+  },
+  {
+   "w": "roof.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.2",
+   "s": 21.823,
+   "e": 22.09
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 22.422,
+   "e": 22.561
+  },
+  {
+   "w": "eat",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 22.619,
+   "e": 22.735
+  },
+  {
+   "w": "them",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 22.77,
+   "e": 22.898
+  },
+  {
+   "w": "raw.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 22.968,
+   "e": 23.281
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 23.593,
+   "e": 23.756
+  },
+  {
+   "w": "drink",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 23.837,
+   "e": 24.081
+  },
+  {
+   "w": "their",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 24.15,
+   "e": 24.348
+  },
+  {
+   "w": "blood.",
+   "key": true,
+   "hot": true,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 24.394,
+   "e": 24.719
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.089,
+   "e": 25.217
+  },
+  {
+   "w": "search",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.298,
+   "e": 25.53
+  },
+  {
+   "w": "plane",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.577,
+   "e": 25.797
+  },
+  {
+   "w": "flies",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.844,
+   "e": 26.157
+  },
+  {
+   "w": "over.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 26.215,
+   "e": 26.482
+  },
+  {
+   "w": "It",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 26.807,
+   "e": 26.923
+  },
+  {
+   "w": "doesn't",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 26.958,
+   "e": 27.202
+  },
+  {
+   "w": "see",
+   "key": true,
+   "hot": true,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 27.248,
+   "e": 27.434
+  },
+  {
+   "w": "you.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 27.481,
+   "e": 27.62
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 28.03,
+   "e": 28.216
+  },
+  {
+   "w": "walk",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 28.285,
+   "e": 28.494
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 28.552,
+   "e": 28.622
+  },
+  {
+   "w": "dawn",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 28.68,
+   "e": 28.936
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 28.97,
+   "e": 29.04
+  },
+  {
+   "w": "dusk.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 29.11,
+   "e": 29.458
+  },
+  {
+   "w": "At",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.769,
+   "e": 29.931
+  },
+  {
+   "w": "noon,",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.001,
+   "e": 30.256
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.326,
+   "e": 30.419
+  },
+  {
+   "w": "hide",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.5,
+   "e": 30.698
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.721,
+   "e": 30.825
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.86,
+   "e": 30.93
+  },
+  {
+   "w": "sun.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 30.965,
+   "e": 31.29
+  },
+  {
+   "w": "Then,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 31.75,
+   "e": 32.029
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.098,
+   "e": 32.156
+  },
+  {
+   "w": "puddle",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.249,
+   "e": 32.551
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.586,
+   "e": 32.679
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.725,
+   "e": 32.748
+  },
+  {
+   "w": "dry",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 32.795,
+   "e": 33.074
+  },
+  {
+   "w": "oasis.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 33.132,
+   "e": 33.666
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 33.996,
+   "e": 34.123
+  },
+  {
+   "w": "drink",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 34.181,
+   "e": 34.402
+  },
+  {
+   "w": "slowly.",
+   "key": true,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 34.46,
+   "e": 34.855
+  },
+  {
+   "w": "Then,",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 35.2,
+   "e": 35.56
+  },
+  {
+   "w": "goats.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 35.847,
+   "e": 36.23
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 36.562,
+   "e": 36.678
+  },
+  {
+   "w": "child.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 36.736,
+   "e": 37.165
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 37.465,
+   "e": 37.547
+  },
+  {
+   "w": "camp",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 37.616,
+   "e": 37.837
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 37.883,
+   "e": 37.941
+  },
+  {
+   "w": "nomads.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.2",
+   "s": 38.011,
+   "e": 38.533
+  },
+  {
+   "w": "They",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 38.825,
+   "e": 38.988
+  },
+  {
+   "w": "give",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 39.034,
+   "e": 39.173
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 39.197,
+   "e": 39.266
+  },
+  {
+   "w": "milk.",
+   "key": true,
+   "beat": 9,
+   "sent": "9.3",
+   "s": 39.324,
+   "e": 39.591
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.236,
+   "e": 40.48
+  },
+  {
+   "w": "not",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.515,
+   "e": 40.608
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.642,
+   "e": 40.689
+  },
+  {
+   "w": "Morocco",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 40.747,
+   "e": 41.2
+  },
+  {
+   "w": "anymore.",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 41.258,
+   "e": 41.699
+  },
+  {
+   "w": "You've",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 41.991,
+   "e": 42.223
+  },
+  {
+   "w": "walked",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 42.258,
+   "e": 42.479
+  },
+  {
+   "w": "into",
+   "key": false,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 42.502,
+   "e": 42.641
+  },
+  {
+   "w": "Algeria.",
+   "key": true,
+   "hot": true,
+   "beat": 10,
+   "sent": "10.1",
+   "s": 42.722,
+   "e": 43.384
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 43.854,
+   "e": 44.109
+  },
+  {
+   "w": "Mauro",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 44.167,
+   "e": 44.481
+  },
+  {
+   "w": "Prosperi.",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 44.539,
+   "e": 45.131
+  },
+  {
+   "w": "Years",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.463,
+   "e": 45.707
+  },
+  {
+   "w": "later,",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.753,
+   "e": 45.939
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 45.997,
+   "e": 46.067
+  },
+  {
+   "w": "run",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 46.136,
+   "e": 46.264
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 46.299,
+   "e": 46.403
+  },
+  {
+   "w": "race",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 46.462,
+   "e": 46.67
+  },
+  {
+   "w": "again.",
+   "key": true,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 46.694,
+   "e": 46.891
+  },
+  {
+   "w": "But",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 47.282,
+   "e": 47.433
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 47.468,
+   "e": 47.537
+  },
+  {
+   "w": "first",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 47.595,
+   "e": 47.851
+  },
+  {
+   "w": "time,",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 47.886,
+   "e": 48.234
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 48.443,
+   "e": 48.559
+  },
+  {
+   "w": "spent...",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 48.629,
+   "e": 48.965
+  }
+ ]
+}
