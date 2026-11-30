@@ -82,3 +82,7 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
   Yamaguchi (both atomic bombs), Jan Baalsrud (Norway 1944, snow, own toes), Werner Franz (Hindenburg water tank),
   Alan Magee (22,000 ft fall, station roof), Phineas Gage (iron rod), Hiroo Onoda (29 years in the jungle), Violet
   Jessop (Titanic + Britannic), Roy Sullivan (7 lightning strikes).
+- List 5 (2026-11-30): Chris Lemons (diver, cut umbilical), Tim Lancaster (BA 5390 pilot out of windscreen), Ewa
+  Wisnierska (paraglider into a storm, 9.9 km), Mitsutaka Uchikoshi (24 days, 22 C body), Michael Benson (Kilauea crater),
+  Matt Suter (tornado, 1,307 ft), Hiromitsu Shinkawa (tsunami roof at sea), Maurice & Maralyn Bailey (117 days adrift),
+  the Robertson family (orcas sank their boat), Reshma Begum (17 days in rubble).
