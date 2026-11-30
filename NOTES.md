@@ -76,6 +76,8 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
 
 - THE FALL (Juliane Koepcke, user's script, 2nd person): made 2026-11-30, media/the-fall.mp4 (50.8 s). Posted 2026-11-30: YouTube private https://youtube.com/shorts/eJp9JR7mCvY + TikTok inbox draft.
 
+- THE RAFT (Poon Lim, user's script, 2nd person): made 2026-11-30, media/the-raft.mp4 (50.8 s, not posted yet).
+
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
 - List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
