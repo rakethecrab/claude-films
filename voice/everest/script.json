@@ -1,0 +1,37 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 0.95,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2,
+  "voices": {
+   "hall": {
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "speed": 0.9,
+    "stability": 0.6,
+    "style": 0.2
+   }
+  }
+ },
+ "_sources": "Script by the user (2nd person, first-person view, loops into the opening). Facts: Wikipedia (Lincoln Hall (climber)): left for dead at 8,700 m on 25 May 2006 descending from the summit, cerebral oedema, hallucinations; expedition leader Alexander Abramov ordered the Sherpas by radio to leave him (AAJ); family told he was dead (AOL/AP); found next morning by Dan Mazur, Andrew Brash, Myles Osborne, Jangbu Sherpa: no hat, no gloves, suit open; they gave up their summit (Reader's Digest, National Geographic); lost fingertips and a toe (NZ Herald). Quote as reported by NBC News, 2006: 'I imagine you guys are surprised to see me here.' Second voice = a library voice (Charlie), not his.",
+ "beats": [
+  "{hook} You're ^dead^. {radio} That's what your team radios down. {still} You're still on Everest, <eight thousand seven hundred metres|*8,700 m*> up. {ask} How do you not ^die^ out here?",
+  "{summit} You've just stood on the *summit*. {brain} Now your brain is ^swelling^. {see} You see things that aren't there.",
+  "{drag} Your guides drag you down for hours. {stop} You stop moving. {answer} You stop answering.",
+  "[0.5] {leave} The radio says, leave him.",
+  "{fade} Their footsteps fade.",
+  "[0.3] {night} Night. Wind. {noone} No one is coming back.",
+  "[0.3] {family} Down in the valley, your family is told you're ^gone^.",
+  "[0.4] {sunrise} Sunrise. {four} Four climbers on their way to the top see someone on the ridge.",
+  "[0.2] {nohat} No hat. {nogloves} No gloves. {jacket} Jacket open to the wind. {sitting} Sitting *up*.",
+  "[0.3] {look} You look at them and say:",
+  "[0.7] {quote} @hall \"I imagine you guys are surprised to see me here.\"",
+  "[0.5] {payoff} They give up their summit to carry you down. {fingers} You lose fingertips. {life} You keep your *life*.",
+  "[0.4] {name} You're Lincoln Hall. [0.3] {before} And the night before,"
+ ]
+}

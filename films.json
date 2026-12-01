@@ -66,5 +66,13 @@
   "tail": 0.25,
   "format": "full",
   "title": "The Other 4 Are Gone. She's Alone With Polar Bears."
+ },
+ "everest": {
+  "comp": "Everest",
+  "out": "on-the-ridge",
+  "short": true,
+  "tail": 0.25,
+  "format": "full",
+  "title": "Left for Dead at 8,700m on Everest. Then He Sat Up."
  }
 }

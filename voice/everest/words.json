@@ -1,0 +1,1416 @@
+{
+ "duration": 46.417,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 7.832
+  },
+  {
+   "s": 8.124,
+   "e": 12.646
+  },
+  {
+   "s": 12.938,
+   "e": 17.061
+  },
+  {
+   "s": 17.606,
+   "e": 18.848
+  },
+  {
+   "s": 19.158,
+   "e": 20.261
+  },
+  {
+   "s": 20.601,
+   "e": 22.94
+  },
+  {
+   "s": 23.295,
+   "e": 25.826
+  },
+  {
+   "s": 26.266,
+   "e": 30.028
+  },
+  {
+   "s": 30.268,
+   "e": 33.796
+  },
+  {
+   "s": 34.206,
+   "e": 35.251
+  },
+  {
+   "s": 36.071,
+   "e": 38.381
+  },
+  {
+   "s": 38.921,
+   "e": 43.461
+  },
+  {
+   "s": 43.901,
+   "e": 46.067
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 0.677,
+   "text": "You're dead.",
+   "tag": "hook"
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 0.974,
+   "e": 2.588,
+   "text": "That's what your team radios down.",
+   "tag": "radio"
+  },
+  {
+   "id": "0.2",
+   "beat": 0,
+   "s": 2.88,
+   "e": 5.945,
+   "text": "You're still on Everest, 8,700 m up.",
+   "tag": "still"
+  },
+  {
+   "id": "0.3",
+   "beat": 0,
+   "s": 6.287,
+   "e": 7.832,
+   "text": "How do you not die out here?",
+   "tag": "ask"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 8.124,
+   "e": 9.413,
+   "text": "You've just stood on the summit.",
+   "tag": "summit"
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 9.705,
+   "e": 10.901,
+   "text": "Now your brain is swelling.",
+   "tag": "brain"
+  },
+  {
+   "id": "1.2",
+   "beat": 1,
+   "s": 11.218,
+   "e": 12.646,
+   "text": "You see things that aren't there.",
+   "tag": "see"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 12.938,
+   "e": 14.773,
+   "text": "Your guides drag you down for hours.",
+   "tag": "drag"
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 15.108,
+   "e": 15.84,
+   "text": "You stop moving.",
+   "tag": "stop"
+  },
+  {
+   "id": "2.2",
+   "beat": 2,
+   "s": 16.167,
+   "e": 17.061,
+   "text": "You stop answering.",
+   "tag": "answer"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 17.606,
+   "e": 18.848,
+   "text": "The radio says, leave him.",
+   "tag": "leave"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 19.158,
+   "e": 20.261,
+   "text": "Their footsteps fade.",
+   "tag": "fade"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 20.601,
+   "e": 20.961,
+   "text": "Night.",
+   "tag": "night"
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 21.313,
+   "e": 21.754,
+   "text": "Wind."
+  },
+  {
+   "id": "5.2",
+   "beat": 5,
+   "s": 22.046,
+   "e": 22.94,
+   "text": "No one is coming back.",
+   "tag": "noone"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 23.295,
+   "e": 25.826,
+   "text": "Down in the valley, your family is told you're gone.",
+   "tag": "family"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 26.266,
+   "e": 26.916,
+   "text": "Sunrise.",
+   "tag": "sunrise"
+  },
+  {
+   "id": "7.1",
+   "beat": 7,
+   "s": 27.218,
+   "e": 30.028,
+   "text": "Four climbers on their way to the top see someone on the ridge.",
+   "tag": "four"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 30.268,
+   "e": 30.767,
+   "text": "No hat.",
+   "tag": "nohat"
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 31.077,
+   "e": 31.669,
+   "text": "No gloves.",
+   "tag": "nogloves"
+  },
+  {
+   "id": "8.2",
+   "beat": 8,
+   "s": 31.981,
+   "e": 33.014,
+   "text": "Jacket open to the wind.",
+   "tag": "jacket"
+  },
+  {
+   "id": "8.3",
+   "beat": 8,
+   "s": 33.343,
+   "e": 33.796,
+   "text": "Sitting up.",
+   "tag": "sitting"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 34.206,
+   "e": 35.251,
+   "text": "You look at them and say:",
+   "tag": "look"
+  },
+  {
+   "id": "10.0",
+   "beat": 10,
+   "s": 36.071,
+   "e": 38.381,
+   "text": "\"I imagine you guys are surprised to see me here.\"",
+   "tag": "quote"
+  },
+  {
+   "id": "11.0",
+   "beat": 11,
+   "s": 38.921,
+   "e": 40.721,
+   "text": "They give up their summit to carry you down.",
+   "tag": "payoff"
+  },
+  {
+   "id": "11.1",
+   "beat": 11,
+   "s": 41.013,
+   "e": 42.127,
+   "text": "You lose fingertips.",
+   "tag": "fingers"
+  },
+  {
+   "id": "11.2",
+   "beat": 11,
+   "s": 42.439,
+   "e": 43.461,
+   "text": "You keep your life.",
+   "tag": "life"
+  },
+  {
+   "id": "12.0",
+   "beat": 12,
+   "s": 43.901,
+   "e": 44.679,
+   "text": "You're Lincoln Hall.",
+   "tag": "name"
+  },
+  {
+   "id": "12.1",
+   "beat": 12,
+   "s": 45.069,
+   "e": 46.067,
+   "text": "And the night before,",
+   "tag": "before"
+  }
+ ],
+ "words": [
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.375
+  },
+  {
+   "w": "dead.",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.41,
+   "e": 0.677
+  },
+  {
+   "w": "That's",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 0.974,
+   "e": 1.23
+  },
+  {
+   "w": "what",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 1.264,
+   "e": 1.381
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 1.427,
+   "e": 1.566
+  },
+  {
+   "w": "team",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 1.613,
+   "e": 1.798
+  },
+  {
+   "w": "radios",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 1.857,
+   "e": 2.251
+  },
+  {
+   "w": "down.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 2.298,
+   "e": 2.588
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 2.88,
+   "e": 3.089
+  },
+  {
+   "w": "still",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 3.112,
+   "e": 3.309
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 3.356,
+   "e": 3.437
+  },
+  {
+   "w": "Everest,",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 3.507,
+   "e": 3.983
+  },
+  {
+   "w": "8,700 m",
+   "key": true,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 4.18,
+   "e": 5.736
+  },
+  {
+   "w": "up.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.2",
+   "s": 5.805,
+   "e": 5.945
+  },
+  {
+   "w": "How",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 6.287,
+   "e": 6.427
+  },
+  {
+   "w": "do",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 6.462,
+   "e": 6.52
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 6.554,
+   "e": 6.636
+  },
+  {
+   "w": "not",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 6.763,
+   "e": 7.03
+  },
+  {
+   "w": "die",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 7.088,
+   "e": 7.321
+  },
+  {
+   "w": "out",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 7.367,
+   "e": 7.506
+  },
+  {
+   "w": "here?",
+   "key": false,
+   "beat": 0,
+   "sent": "0.3",
+   "s": 7.553,
+   "e": 7.832
+  },
+  {
+   "w": "You've",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.124,
+   "e": 8.322
+  },
+  {
+   "w": "just",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.356,
+   "e": 8.519
+  },
+  {
+   "w": "stood",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.554,
+   "e": 8.809
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.844,
+   "e": 8.902
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 8.937,
+   "e": 9.007
+  },
+  {
+   "w": "summit.",
+   "key": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 9.053,
+   "e": 9.413
+  },
+  {
+   "w": "Now",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.705,
+   "e": 9.868
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 9.937,
+   "e": 10.065
+  },
+  {
+   "w": "brain",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 10.112,
+   "e": 10.309
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 10.367,
+   "e": 10.437
+  },
+  {
+   "w": "swelling.",
+   "key": true,
+   "hot": true,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 10.483,
+   "e": 10.901
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 11.218,
+   "e": 11.357
+  },
+  {
+   "w": "see",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 11.427,
+   "e": 11.578
+  },
+  {
+   "w": "things",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 11.624,
+   "e": 11.868
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 11.891,
+   "e": 11.996
+  },
+  {
+   "w": "aren't",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 12.019,
+   "e": 12.194
+  },
+  {
+   "w": "there.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.2",
+   "s": 12.24,
+   "e": 12.646
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 12.938,
+   "e": 13.124
+  },
+  {
+   "w": "guides",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.182,
+   "e": 13.507
+  },
+  {
+   "w": "drag",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.554,
+   "e": 13.786
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.821,
+   "e": 13.89
+  },
+  {
+   "w": "down",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 13.96,
+   "e": 14.134
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 14.192,
+   "e": 14.297
+  },
+  {
+   "w": "hours.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 14.355,
+   "e": 14.773
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 15.108,
+   "e": 15.224
+  },
+  {
+   "w": "stop",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 15.271,
+   "e": 15.468
+  },
+  {
+   "w": "moving.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 15.538,
+   "e": 15.84
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.167,
+   "e": 16.283
+  },
+  {
+   "w": "stop",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.329,
+   "e": 16.538
+  },
+  {
+   "w": "answering.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.2",
+   "s": 16.619,
+   "e": 17.061
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 17.606,
+   "e": 17.757
+  },
+  {
+   "w": "radio",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 17.803,
+   "e": 18.07
+  },
+  {
+   "w": "says,",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.128,
+   "e": 18.337
+  },
+  {
+   "w": "leave",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.43,
+   "e": 18.674
+  },
+  {
+   "w": "him.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 18.709,
+   "e": 18.848
+  },
+  {
+   "w": "Their",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.158,
+   "e": 19.344
+  },
+  {
+   "w": "footsteps",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.379,
+   "e": 19.797
+  },
+  {
+   "w": "fade.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 19.855,
+   "e": 20.261
+  },
+  {
+   "w": "Night.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 20.601,
+   "e": 20.961
+  },
+  {
+   "w": "Wind.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 21.313,
+   "e": 21.754
+  },
+  {
+   "w": "No",
+   "key": false,
+   "beat": 5,
+   "sent": "5.2",
+   "s": 22.046,
+   "e": 22.162
+  },
+  {
+   "w": "one",
+   "key": false,
+   "beat": 5,
+   "sent": "5.2",
+   "s": 22.221,
+   "e": 22.313
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 5,
+   "sent": "5.2",
+   "s": 22.337,
+   "e": 22.395
+  },
+  {
+   "w": "coming",
+   "key": false,
+   "beat": 5,
+   "sent": "5.2",
+   "s": 22.441,
+   "e": 22.65
+  },
+  {
+   "w": "back.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.2",
+   "s": 22.708,
+   "e": 22.94
+  },
+  {
+   "w": "Down",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.295,
+   "e": 23.55
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.585,
+   "e": 23.632
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.667,
+   "e": 23.736
+  },
+  {
+   "w": "valley,",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 23.783,
+   "e": 24.119
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 24.282,
+   "e": 24.433
+  },
+  {
+   "w": "family",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 24.514,
+   "e": 24.793
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 24.839,
+   "e": 24.909
+  },
+  {
+   "w": "told",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 24.955,
+   "e": 25.176
+  },
+  {
+   "w": "you're",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.222,
+   "e": 25.396
+  },
+  {
+   "w": "gone.",
+   "key": true,
+   "hot": true,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 25.42,
+   "e": 25.826
+  },
+  {
+   "w": "Sunrise.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 26.266,
+   "e": 26.916
+  },
+  {
+   "w": "Four",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 27.218,
+   "e": 27.462
+  },
+  {
+   "w": "climbers",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 27.52,
+   "e": 27.868
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 27.915,
+   "e": 27.961
+  },
+  {
+   "w": "their",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 27.996,
+   "e": 28.124
+  },
+  {
+   "w": "way",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.17,
+   "e": 28.286
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.333,
+   "e": 28.391
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.449,
+   "e": 28.518
+  },
+  {
+   "w": "top",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.553,
+   "e": 28.797
+  },
+  {
+   "w": "see",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 28.855,
+   "e": 29.018
+  },
+  {
+   "w": "someone",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.087,
+   "e": 29.412
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.459,
+   "e": 29.528
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.575,
+   "e": 29.645
+  },
+  {
+   "w": "ridge.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 29.691,
+   "e": 30.028
+  },
+  {
+   "w": "No",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 30.268,
+   "e": 30.431
+  },
+  {
+   "w": "hat.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 30.512,
+   "e": 30.767
+  },
+  {
+   "w": "No",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 31.077,
+   "e": 31.228
+  },
+  {
+   "w": "gloves.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 31.298,
+   "e": 31.669
+  },
+  {
+   "w": "Jacket",
+   "key": false,
+   "beat": 8,
+   "sent": "8.2",
+   "s": 31.981,
+   "e": 32.306
+  },
+  {
+   "w": "open",
+   "key": false,
+   "beat": 8,
+   "sent": "8.2",
+   "s": 32.352,
+   "e": 32.526
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 8,
+   "sent": "8.2",
+   "s": 32.561,
+   "e": 32.608
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 8,
+   "sent": "8.2",
+   "s": 32.654,
+   "e": 32.724
+  },
+  {
+   "w": "wind.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.2",
+   "s": 32.759,
+   "e": 33.014
+  },
+  {
+   "w": "Sitting",
+   "key": false,
+   "beat": 8,
+   "sent": "8.3",
+   "s": 33.343,
+   "e": 33.622
+  },
+  {
+   "w": "up.",
+   "key": true,
+   "beat": 8,
+   "sent": "8.3",
+   "s": 33.668,
+   "e": 33.796
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.206,
+   "e": 34.38
+  },
+  {
+   "w": "look",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.45,
+   "e": 34.589
+  },
+  {
+   "w": "at",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.624,
+   "e": 34.67
+  },
+  {
+   "w": "them",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.705,
+   "e": 34.81
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.845,
+   "e": 34.926
+  },
+  {
+   "w": "say:",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 34.972,
+   "e": 35.251
+  },
+  {
+   "w": "\"I",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 36.071,
+   "e": 36.152
+  },
+  {
+   "w": "imagine",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 36.28,
+   "e": 36.64
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 36.675,
+   "e": 36.744
+  },
+  {
+   "w": "guys",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 36.826,
+   "e": 37.081
+  },
+  {
+   "w": "are",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 37.116,
+   "e": 37.197
+  },
+  {
+   "w": "surprised",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 37.22,
+   "e": 37.65
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 37.673,
+   "e": 37.72
+  },
+  {
+   "w": "see",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 37.789,
+   "e": 37.94
+  },
+  {
+   "w": "me",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 37.975,
+   "e": 38.056
+  },
+  {
+   "w": "here.\"",
+   "key": false,
+   "beat": 10,
+   "sent": "10.0",
+   "s": 38.126,
+   "e": 38.381
+  },
+  {
+   "w": "They",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 38.921,
+   "e": 39.107
+  },
+  {
+   "w": "give",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 39.176,
+   "e": 39.327
+  },
+  {
+   "w": "up",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 39.362,
+   "e": 39.443
+  },
+  {
+   "w": "their",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 39.478,
+   "e": 39.618
+  },
+  {
+   "w": "summit",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 39.664,
+   "e": 39.908
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 39.931,
+   "e": 39.978
+  },
+  {
+   "w": "carry",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.036,
+   "e": 40.268
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.314,
+   "e": 40.395
+  },
+  {
+   "w": "down.",
+   "key": false,
+   "beat": 11,
+   "sent": "11.0",
+   "s": 40.454,
+   "e": 40.721
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 41.013,
+   "e": 41.14
+  },
+  {
+   "w": "lose",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 41.21,
+   "e": 41.419
+  },
+  {
+   "w": "fingertips.",
+   "key": false,
+   "beat": 11,
+   "sent": "11.1",
+   "s": 41.477,
+   "e": 42.127
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 42.439,
+   "e": 42.567
+  },
+  {
+   "w": "keep",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 42.636,
+   "e": 42.799
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 42.845,
+   "e": 42.961
+  },
+  {
+   "w": "life.",
+   "key": true,
+   "beat": 11,
+   "sent": "11.2",
+   "s": 43.019,
+   "e": 43.461
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 43.901,
+   "e": 44.122
+  },
+  {
+   "w": "Lincoln",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 44.145,
+   "e": 44.4
+  },
+  {
+   "w": "Hall.",
+   "key": false,
+   "beat": 12,
+   "sent": "12.0",
+   "s": 44.447,
+   "e": 44.679
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 45.069,
+   "e": 45.255
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 45.301,
+   "e": 45.371
+  },
+  {
+   "w": "night",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 45.406,
+   "e": 45.568
+  },
+  {
+   "w": "before,",
+   "key": false,
+   "beat": 12,
+   "sent": "12.1",
+   "s": 45.615,
+   "e": 46.067
+  }
+ ]
+}

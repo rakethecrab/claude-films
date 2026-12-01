@@ -53,6 +53,10 @@ export const CAST = {
   ada: { accessory: "hood" as Accessory, color: "#7A4A2E", light: "#EFE4D0" },
   expedition: { accessory: "cap" as Accessory, color: "#4A5A7A", light: "#9AAAD0" },
   bennett: { accessory: "cap" as Accessory, color: "#3A8AF2", light: "#9CC8FF" },
+  // ON THE RIDGE: Lincoln Hall (bare head: no hat, as found), the Sherpa guides (caps), Mazur's team (goggles)
+  lincoln: { accessory: "none" as Accessory, color: "#C0283A", light: "#FF8A80" },
+  guide: { accessory: "cap" as Accessory, color: "#E5A93B", light: "#FFD98A" },
+  climber: { accessory: "goggles" as Accessory, color: "#3A8AF2", light: "#9CC8FF" },
 };
 
 export type Pose = {

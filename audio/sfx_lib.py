@@ -732,3 +732,91 @@ REGISTRY.update({
     "pour": (lambda r, e: pouring(r, e.get("dur", 1.2)), -20.0, 0.1),
     "knock": (lambda r, e: door_knock(r), -16.0, 0.15),
 })
+
+
+# ---------------------------------------------------------------- ON THE RIDGE (Everest, first person)
+def radio_static(r, dur=1.0):
+    """a walkie-talkie burst: band-limited crackle with squelch clicks, gated"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    x = bp(colored(n, r, 0.1), 600, 3500, 2) * (0.6 + 0.4 * (r.random(n) > 0.6))
+    x *= 0.7 + 0.3 * np.sin(TAU * 7 * t + r.uniform(0, 6))
+    x[: ns(0.02)] += np.sign(r.standard_normal(ns(0.02))) * 0.8
+    return fades(np.tanh(2 * x), 0.003, 0.08)
+
+
+def heartbeat(r, dur=4.0, p0=1.0, p1=0.55):
+    """lub-dub, the period shrinking from p0 to p1 (it speeds up)"""
+    y = np.zeros(ns(dur) + SR)
+    k = 0.0
+    while k < dur:
+        per = p0 + (p1 - p0) * (k / dur)
+        for off, v in ((0, 1.0), (0.16, 0.7)):
+            b = _body(r, 52, 0.18, 0.06) * v
+            a = ns(k + off)
+            if a + len(b) < len(y):
+                y[a:a + len(b)] += b
+        k += per
+    return y[: ns(dur) + ns(0.3)]
+
+
+def murmur(r, dur=2.0):
+    """muffled, warped voices (hallucination): formant-ish noise bands that wobble, low-passed"""
+    t = tt(dur)
+    y = np.zeros(len(t))
+    for f0 in (300, 700, 1200):
+        y += bp(colored(len(t), r, 0.3), f0 * 0.8, f0 * 1.2, 2) * (0.5 + 0.5 * np.sin(TAU * (3 + f0 / 400) * t + r.uniform(0, 6)))
+    return fades(lp(y, 1400, 2) * np.sin(np.pi * t / dur), 0.1, 0.3)
+
+
+def footsteps_fading(r, dur=1.8):
+    """crunching footsteps in snow walking away (each quieter)"""
+    y = np.zeros(ns(dur) + SR)
+    k, i = 0.0, 0
+    while k < dur:
+        s = snow_step(r) * (1 - k / dur) ** 1.5
+        a = ns(k)
+        y[a:a + len(s)] += s[: len(y) - a]
+        k += 0.42
+        i += 1
+    return y[: ns(dur) + ns(0.3)]
+
+
+def phone_ring(r, dur=1.6):
+    """an old landline ring (two bells trilling), cut off abruptly"""
+    t = tt(dur)
+    y = (np.sin(TAU * 440 * t) + np.sin(TAU * 480 * t)) * (np.sin(TAU * 20 * t) > 0) * ((t % 0.9) < 0.6)
+    return fades(y * 0.5, 0.005, 0.005)
+
+
+def panting(r, dur=2.0):
+    """heavy breathing at altitude: fast breathy in/out"""
+    y = np.zeros(ns(dur) + SR)
+    k = 0.0
+    while k < dur:
+        for off, f0 in ((0, 1800), (0.3, 1100)):
+            b = bp(colored(ns(0.28), r, 0.2), f0 * 0.5, f0 * 2, 2) * np.sin(np.linspace(0, np.pi, ns(0.28))) * 0.6
+            a = ns(k + off)
+            if a + len(b) < len(y):
+                y[a:a + len(b)] += b
+        k += 0.62
+    return y[: ns(dur) + ns(0.3)]
+
+
+def hit_low(r):
+    """a hard, short cinematic hit for the close-ups"""
+    b = _body(r, 60, 0.5, 0.12)
+    c = bp(colored(ns(0.08), r, 0.2), 1500, 6000, 2) * np.exp(-np.arange(ns(0.08)) / SR / 0.015)
+    y = np.zeros(len(b)); y[: len(b)] += b; y[: len(c)] += c * 0.5
+    return fades(y, 0.0005, 0.1)
+
+
+REGISTRY.update({
+    "static": (lambda r, e: radio_static(r, e.get("dur", 1.0)), -12.0, 0.05),
+    "heartbeat": (lambda r, e: heartbeat(r, e.get("dur", 4.0)), -10.0, 0.05),
+    "murmur": (lambda r, e: murmur(r, e.get("dur", 2.0)), -22.0, 0.4),
+    "steps": (lambda r, e: footsteps_fading(r, e.get("dur", 1.8)), -14.0, 0.15),
+    "phone": (lambda r, e: phone_ring(r, e.get("dur", 1.6)), -20.0, 0.15),
+    "pant": (lambda r, e: panting(r, e.get("dur", 2.0)), -18.0, 0.1),
+    "hitlow": (lambda r, e: hit_low(r), -7.0, 0.1),
+})

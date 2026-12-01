@@ -1,0 +1,313 @@
+{
+ "film": "everest",
+ "fps": 60,
+ "duration": 2800,
+ "marks": {
+  "DURATION": 2800,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "static",
+   "frame": 0,
+   "dur": 0.9
+  },
+  {
+   "name": "static",
+   "frame": 84,
+   "dur": 0.6
+  },
+  {
+   "name": "heartbeat",
+   "frame": 373,
+   "dur": 6.65
+  },
+  {
+   "name": "ring",
+   "frame": 578,
+   "dur": 2.6
+  },
+  {
+   "name": "murmur",
+   "frame": 669,
+   "dur": 1.8
+  },
+  {
+   "name": "pant",
+   "frame": 772,
+   "dur": 2
+  },
+  {
+   "name": "creak",
+   "frame": 782
+  },
+  {
+   "name": "static",
+   "frame": 1052,
+   "dur": 0.35
+  },
+  {
+   "name": "steps",
+   "frame": 1145,
+   "dur": 1.6
+  },
+  {
+   "name": "phone",
+   "frame": 1404,
+   "dur": 2.1
+  },
+  {
+   "name": "steps",
+   "frame": 1629,
+   "dur": 2.4
+  },
+  {
+   "name": "hitlow",
+   "frame": 1815
+  },
+  {
+   "name": "hitlow",
+   "frame": 1864
+  },
+  {
+   "name": "hitlow",
+   "frame": 1918
+  },
+  {
+   "name": "static",
+   "frame": 2706,
+   "dur": 1
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 54,
+   "i": 0,
+   "set": "pov",
+   "act": "radio"
+  },
+  {
+   "from": 54,
+   "to": 169,
+   "i": 1,
+   "set": "pov",
+   "act": "boots"
+  },
+  {
+   "from": 169,
+   "to": 373,
+   "i": 2,
+   "set": "pov",
+   "act": "boots"
+  },
+  {
+   "from": 373,
+   "to": 483,
+   "i": 3,
+   "set": "pov",
+   "act": "blur"
+  },
+  {
+   "from": 483,
+   "to": 534,
+   "i": 4,
+   "set": "pov",
+   "act": "flags"
+  },
+  {
+   "from": 534,
+   "to": 578,
+   "i": 4,
+   "set": "pov",
+   "act": "warp"
+  },
+  {
+   "from": 578,
+   "to": 669,
+   "i": 5,
+   "set": "pov",
+   "act": "warp"
+  },
+  {
+   "from": 669,
+   "to": 714,
+   "i": 6,
+   "set": "pov",
+   "act": "halluc"
+  },
+  {
+   "from": 714,
+   "to": 772,
+   "i": 6,
+   "set": "pov",
+   "act": "ghost"
+  },
+  {
+   "from": 772,
+   "to": 832,
+   "i": 7,
+   "set": "pov",
+   "act": "drag"
+  },
+  {
+   "from": 832,
+   "to": 902,
+   "i": 7,
+   "set": "pov",
+   "act": "grab"
+  },
+  {
+   "from": 902,
+   "to": 966,
+   "i": 8,
+   "set": "pov",
+   "act": "grey"
+  },
+  {
+   "from": 966,
+   "to": 1052,
+   "i": 9,
+   "set": "pov",
+   "act": "face"
+  },
+  {
+   "from": 1052,
+   "to": 1145,
+   "i": 10,
+   "set": "pov",
+   "act": "radio2"
+  },
+  {
+   "from": 1145,
+   "to": 1232,
+   "i": 11,
+   "set": "pov",
+   "act": "walkaway"
+  },
+  {
+   "from": 1232,
+   "to": 1319,
+   "i": 12,
+   "set": "pov",
+   "act": "night"
+  },
+  {
+   "from": 1319,
+   "to": 1394,
+   "i": 14,
+   "set": "pov",
+   "act": "night"
+  },
+  {
+   "from": 1394,
+   "to": 1572,
+   "i": 15,
+   "set": "kitchen",
+   "act": "phone"
+  },
+  {
+   "from": 1572,
+   "to": 1629,
+   "i": 16,
+   "set": "climbers",
+   "act": "dawn"
+  },
+  {
+   "from": 1629,
+   "to": 1812,
+   "i": 17,
+   "set": "climbers",
+   "act": "spot"
+  },
+  {
+   "from": 1812,
+   "to": 1861,
+   "i": 18,
+   "set": "climbers",
+   "act": "close"
+  },
+  {
+   "from": 1861,
+   "to": 1915,
+   "i": 19,
+   "set": "climbers",
+   "act": "close"
+  },
+  {
+   "from": 1915,
+   "to": 1997,
+   "i": 20,
+   "set": "climbers",
+   "act": "close"
+  },
+  {
+   "from": 1997,
+   "to": 2048,
+   "i": 21,
+   "set": "climbers",
+   "act": "close"
+  },
+  {
+   "from": 2048,
+   "to": 2160,
+   "i": 22,
+   "set": "pov",
+   "act": "faces"
+  },
+  {
+   "from": 2160,
+   "to": 2331,
+   "i": 23,
+   "set": "pov",
+   "act": "faces"
+  },
+  {
+   "from": 2331,
+   "to": 2391,
+   "i": 24,
+   "set": "down",
+   "act": "turn"
+  },
+  {
+   "from": 2391,
+   "to": 2457,
+   "i": 24,
+   "set": "down",
+   "act": "carry"
+  },
+  {
+   "from": 2457,
+   "to": 2542,
+   "i": 25,
+   "set": "down",
+   "act": "hands"
+  },
+  {
+   "from": 2542,
+   "to": 2630,
+   "i": 26,
+   "set": "down",
+   "act": "wide"
+  },
+  {
+   "from": 2630,
+   "to": 2700,
+   "i": 27,
+   "set": "portrait",
+   "act": "portrait"
+  },
+  {
+   "from": 2700,
+   "to": 2800,
+   "i": 28,
+   "set": "pov",
+   "act": "radio"
+  }
+ ]
+}

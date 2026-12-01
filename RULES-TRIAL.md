@@ -13,3 +13,4 @@ into CLAUDE.md; until then CLAUDE.md stays as it is. First film made with them: 
    figures make people swipe. The retention graphs drop hardest at 0:04-0:10, where scenes settle into setup.
 4. **Sound design** (the user's point 8): breathing, a heartbeat, the impact, then silence before the turn. In the
    first 2 seconds sound stops a scroll almost as well as the picture. Music may be held back until late in the film.
+   The old cap of 16 SFX per minute does not apply to these trial films (ON THE RIDGE has ~19/min by design).
