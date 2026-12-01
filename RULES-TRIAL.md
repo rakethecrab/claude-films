@@ -14,3 +14,7 @@ into CLAUDE.md; until then CLAUDE.md stays as it is. First film made with them: 
 4. **Sound design** (the user's point 8): breathing, a heartbeat, the impact, then silence before the turn. In the
    first 2 seconds sound stops a scroll almost as well as the picture. Music may be held back until late in the film.
    The old cap of 16 SFX per minute does not apply to these trial films (ON THE RIDGE has ~19/min by design).
+5. **Update (user, ON THE RIDGE remake): first person only where it earns it**, not for the whole film: the
+   moments that only make sense from inside the head (hallucinations), the payoff where the viewer becomes "you"
+   (looking up at the rescuers), a short first-person beat early (the radio in your own glove), and the loop cut.
+   Everything else is shot in third person (medium shots, wides, close-ups) with a change every 1-2 s.
