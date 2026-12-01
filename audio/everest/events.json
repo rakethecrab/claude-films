@@ -89,50 +89,57 @@
    "from": 0,
    "to": 54,
    "i": 0,
-   "set": "pov",
-   "act": "radio"
+   "set": "ridge",
+   "act": "slumped"
   },
   {
    "from": 54,
+   "to": 105,
+   "i": 1,
+   "set": "ridge",
+   "act": "povradio"
+  },
+  {
+   "from": 105,
    "to": 169,
    "i": 1,
-   "set": "pov",
-   "act": "boots"
+   "set": "ridge",
+   "act": "guides"
   },
   {
    "from": 169,
    "to": 373,
    "i": 2,
-   "set": "pov",
-   "act": "boots"
+   "set": "ridge",
+   "act": "slumped"
   },
   {
    "from": 373,
    "to": 483,
    "i": 3,
-   "set": "pov",
-   "act": "blur"
+   "set": "ridge",
+   "act": "slumped"
   },
   {
    "from": 483,
-   "to": 534,
+   "to": 540,
    "i": 4,
-   "set": "pov",
-   "act": "flags"
+   "set": "ridge",
+   "act": "summit"
   },
   {
-   "from": 534,
+   "from": 540,
    "to": 578,
    "i": 4,
-   "set": "pov",
-   "act": "warp"
+   "set": "ridge",
+   "act": "stagger"
   },
   {
    "from": 578,
    "to": 669,
    "i": 5,
-   "set": "pov",
-   "act": "warp"
+   "set": "ridge",
+   "act": "stagger"
   },
   {
    "from": 669,
@@ -152,56 +159,56 @@
    "from": 772,
    "to": 832,
    "i": 7,
-   "set": "pov",
+   "set": "ridge",
    "act": "drag"
   },
   {
    "from": 832,
    "to": 902,
    "i": 7,
-   "set": "pov",
-   "act": "grab"
+   "set": "ridge",
+   "act": "drag"
   },
   {
    "from": 902,
    "to": 966,
    "i": 8,
-   "set": "pov",
-   "act": "grey"
+   "set": "ridge",
+   "act": "shake"
   },
   {
    "from": 966,
    "to": 1052,
    "i": 9,
-   "set": "pov",
-   "act": "face"
+   "set": "ridge",
+   "act": "drop"
   },
   {
    "from": 1052,
    "to": 1145,
    "i": 10,
-   "set": "pov",
-   "act": "radio2"
+   "set": "ridge",
+   "act": "listen"
   },
   {
    "from": 1145,
    "to": 1232,
    "i": 11,
-   "set": "pov",
+   "set": "ridge",
    "act": "walkaway"
   },
   {
    "from": 1232,
    "to": 1319,
    "i": 12,
-   "set": "pov",
+   "set": "ridge",
    "act": "night"
   },
   {
    "from": 1319,
    "to": 1394,
    "i": 14,
-   "set": "pov",
+   "set": "ridge",
    "act": "night"
   },
   {
@@ -264,8 +271,8 @@
    "from": 2160,
    "to": 2331,
    "i": 23,
-   "set": "pov",
-   "act": "faces"
+   "set": "climbers",
+   "act": "ots"
   },
   {
    "from": 2331,
@@ -306,8 +313,8 @@
    "from": 2700,
    "to": 2800,
    "i": 28,
-   "set": "pov",
-   "act": "radio"
+   "set": "ridge",
+   "act": "slumped"
   }
  ]
 }

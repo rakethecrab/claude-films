@@ -6,54 +6,58 @@ import words from "../../../voice/everest/words.json";
 import { BaseSpec, buildTimeline, C, f, SoundEvent } from "../../shared/v3/timeline";
 
 export { FPS } from "../../shared/v3/timeline";
-export type SetId = "pov" | "kitchen" | "climbers" | "down" | "portrait";
+export type SetId = "pov" | "ridge" | "kitchen" | "climbers" | "down" | "portrait";
 export type Spec = BaseSpec & { set: SetId };
 
-// pov world: the ridge/horizon at y ~300, the snow slope below, your boots at y ~1500, the radio at (960, 700)
-const RADIO = { set: "pov" as const, act: "radio", grade: "cold", cam: C(960, 760, 1.7), to: C(960, 700, 2.8), moveSecs: 0.35, ease: "out" as const, rumble: { from: 0, amp: 7 } };
+// REMAKE (user's shot list): third person on the ridge; first person (👁) only for the radio in his hand (0:01), the
+// hallucinations, the climbers standing over him, and the loop cut. Ridge world: Hall sits at (960, 840), the radio at
+// (1110, 836), the guides to the right; the summit pyramid to the left; the cloud sea far below (for the pull-back).
+const OPEN = { set: "ridge" as const, act: "slumped", grade: "cold", cam: C(980, 700, 2.0), to: C(1110, 800, 3.6), moveSecs: 0.35, ease: "out" as const, rumble: { from: 0, amp: 5 } };
 export const SPECS: Spec[] = [
-  // 0-3 COLD OPEN: the radio (static), your own frozen boots, tilt up to the ridge, the edges blur
-  { say: "You're dead", ...RADIO, pop: "DEAD", popColor: "red", popY: 440, popSize: 170 },
-  { say: "That's what", set: "pov", act: "boots", grade: "cold", cam: C(960, 1560, 1.5), to: C(960, 1520, 1.7), whip: "up" },
-  { say: "You're still", set: "pov", act: "boots", grade: "cold", cam: C(960, 1450, 1.4), to: C(960, 320, 1.1), moveSecs: 2.6, pop: "8,700 M", popColor: "white", popY: 440, popSize: 160 },
-  { say: "How do you", set: "pov", act: "blur", grade: "cold", cam: C(960, 340, 1.1), to: C(960, 300, 1.7), moveSecs: 1.6 },
-  // 4-6 the summit (a flash of prayer flags), the brain swelling (warp), hallucinations (flicker)
-  { say: "You've just", set: "pov", act: "flags", grade: "gold", cam: C(960, 300, 1.5), to: C(960, 280, 1.8), pop: "MAY 2006", popColor: "white", popY: 440, popSize: 130,
-    insert: { at: 0.85, act: "warp", grade: "red", cam: C(960, 320, 1.3), to: C(960, 320, 1.6) } },
-  { say: "Now your brain", set: "pov", act: "warp", grade: "red", cam: C(960, 360, 1.4), to: C(960, 360, 2.0), rumble: { from: 0, amp: 5 } },
+  // 0-3 COLD OPEN: slumped on the ridge, the radio crackling (snap zoom); YOUR radio, then the guides radioing down;
+  // a fast pull-back to the knife-edge; a slow push back in
+  { say: "You're dead", ...OPEN, pop: "DEAD", popColor: "red", popY: 440, popSize: 170 },
+  { say: "That's what", set: "ridge", act: "povradio", grade: "cold", cam: C(960, 760, 1.9), to: C(960, 720, 2.3), rumble: { from: 0, amp: 6 },
+    insert: { at: 0.85, act: "guides", cam: C(1500, 600, 2.0), to: C(1480, 600, 2.2) } },
+  { say: "You're still", set: "ridge", act: "slumped", grade: "cold", cam: C(960, 760, 1.6), to: C(960, 900, 0.3), moveSecs: 1.1, ease: "out", pop: "8,700 M", popColor: "white", popY: 440, popSize: 160 },
+  { say: "How do you", set: "ridge", act: "slumped", grade: "cold", cam: C(960, 900, 0.3), to: C(960, 760, 0.75), moveSecs: 1.6 },
+  // 4-6 the summit (one second, arms raised), staggering, holding his head; 👁 the hallucinations
+  { say: "You've just", set: "ridge", act: "summit", grade: "gold", cam: C(960, 560, 1.6), to: C(960, 560, 1.8), pop: "MAY 2006", popColor: "white", popY: 440, popSize: 130,
+    insert: { at: 0.95, act: "stagger", grade: "red", cam: C(940, 600, 2.0), to: C(940, 600, 2.3), rumble: { from: 0, amp: 4 } } },
+  { say: "Now your brain", set: "ridge", act: "stagger", grade: "red", cam: C(940, 560, 2.6), to: C(940, 560, 3.2), rumble: { from: 0, amp: 6 } },
   { say: "You see things", set: "pov", act: "halluc", grade: "night", cam: C(960, 420, 1.2), to: C(1000, 420, 1.4),
     insert: { at: 0.75, act: "ghost", cam: C(1150, 480, 2.0), to: C(1150, 480, 2.3) } },
-  // 7-9 dragged down (the sky and snow swap places; hands grab your jacket), grey, a face leans in
-  { say: "Your guides", set: "pov", act: "drag", grade: "cold", cam: C(960, 300, 1.2, -28), to: C(960, 900, 1.3, 24), moveSecs: 1.0, rumble: { from: 0, amp: 9 },
-    insert: { at: 1.0, act: "grab", cam: C(960, 700, 1.6, 8), to: C(960, 700, 1.8, -6), rumble: { from: 0, amp: 7 } } },
-  { say: "You stop moving", set: "pov", act: "grey", cam: C(960, 640, 1.6), to: C(960, 620, 2.0) },
-  { say: "You stop answering", set: "pov", act: "face", cam: C(960, 560, 2.4), to: C(960, 560, 2.8) },
-  // 10-14 the radio in someone else's hand; footsteps walking away; night, wind (time-lapse)
-  { say: "The radio says", set: "pov", act: "radio2", grade: "night", cam: C(960, 700, 2.2), to: C(960, 700, 2.5) },
-  { say: "Their footsteps", set: "pov", act: "walkaway", grade: "night", cam: C(960, 820, 1.4), to: C(960, 760, 1.7) },
-  { say: "Night", set: "pov", act: "night", grade: "night", cam: C(960, 300, 0.9), to: C(960, 300, 1.2), moveSecs: 2.4 },
-  { say: "Wind", set: "pov", act: "night", merge: true, cam: C(960, 300, 1.2) },
-  { say: "No one", set: "pov", act: "night", grade: "night", cam: C(960, 360, 1.3), to: C(960, 380, 1.6), rumble: { from: 0, amp: 4 } },
-  // 15 the kitchen at home (warm): the phone rings
+  // 7-11 the guides haul him (the sun lowering), shake him, his head drops, the radio, they walk away
+  { say: "Your guides", set: "ridge", act: "drag", grade: "warm", cam: C(960, 640, 1.5), to: C(1000, 640, 1.6),
+    insert: { at: 1.0, act: "drag", cam: C(1100, 560, 0.9), to: C(1100, 560, 0.95) } },
+  { say: "You stop moving", set: "ridge", act: "shake", grade: "night", cam: C(1020, 660, 2.6), to: C(1020, 660, 2.8), rumble: { from: 0, amp: 3 } },
+  { say: "You stop answering", set: "ridge", act: "drop", grade: "night", cam: C(960, 640, 3.2), to: C(960, 660, 3.5) },
+  { say: "The radio says", set: "ridge", act: "listen", grade: "night", cam: C(1080, 520, 3.0), to: C(1080, 520, 3.2) },
+  { say: "Their footsteps", set: "ridge", act: "walkaway", grade: "night", cam: C(1200, 760, 1.0), to: C(1250, 760, 1.1) },
+  // 12-14 night (time-lapse, the camera locked on him)
+  { say: "Night", set: "ridge", act: "night", grade: "night", cam: C(980, 700, 1.8), to: C(980, 700, 1.9) },
+  { say: "Wind", set: "ridge", act: "night", merge: true, cam: C(980, 700, 1.9) },
+  { say: "No one", set: "ridge", act: "night", grade: "night", cam: C(980, 700, 2.4), to: C(980, 700, 2.9), rumble: { from: 0, amp: 4 } },
+  // 15 home (warm): the phone
   { say: "Down in the valley", set: "kitchen", act: "phone", grade: "warm", cam: C(960, 640, 1.5), to: C(960, 680, 2.4), moveSecs: 2.6 },
-  // 16-21 THEIR VIEW at sunrise: headlamps, a shape on the ridge, three hard cuts, the whole figure sitting up
-  { say: "Sunrise", set: "climbers", act: "dawn", grade: "gold", cam: C(960, 420, 1.0), to: C(960, 400, 1.15) },
-  { say: "Four climbers", set: "climbers", act: "spot", grade: "gold", cam: C(1000, 420, 1.0), to: C(1180, 470, 2.4), moveAt: 1.2, moveSecs: 1.6 },
+  // 16-21 dawn: four headlamps climbing; one points; zoom to the shape; three hard close-ups; sitting upright
+  { say: "Sunrise", set: "climbers", act: "dawn", grade: "gold", cam: C(820, 620, 0.9), to: C(840, 600, 1.0) },
+  { say: "Four climbers", set: "climbers", act: "spot", grade: "gold", cam: C(700, 800, 1.3), to: C(1180, 470, 2.4), moveAt: 1.3, moveSecs: 1.4 },
   { say: "No hat", set: "climbers", act: "close", grade: "cold", cam: C(1190, 500, 4.2), hit: 0.05 },
   { say: "No gloves", set: "climbers", act: "close", grade: "cold", cam: C(1250, 470, 3.8), hit: 0.05 },
   { say: "Jacket open", set: "climbers", act: "close", grade: "cold", cam: C(1180, 420, 3.2), to: C(1180, 420, 3.4), hit: 0.05 },
   { say: "Sitting up", set: "climbers", act: "close", grade: "gold", cam: C(1180, 440, 1.9), hit: 0.05 },
-  // 22-23 YOUR VIEW: their stunned faces; the quote (a slow push)
+  // 22 👁 his view: the four standing over him, stunned; 23 over the shoulder: he looks up at them, calm (the quote)
   { say: "You look", set: "pov", act: "faces", grade: "gold", cam: C(960, 560, 1.4), to: C(960, 540, 1.6) },
-  { say: "\"I imagine", set: "pov", act: "faces", grade: "gold", cam: C(960, 520, 1.6), to: C(960, 500, 2.3), moveSecs: 2.4 },
-  // 24-26 they turn their backs on the summit; your bandaged hands; a sunrise wide
+  { say: "\"I imagine", set: "climbers", act: "ots", grade: "gold", cam: C(1160, 360, 1.5), to: C(1180, 400, 2.1), moveSecs: 2.4 },
+  // 24-26 they give up the summit and carry him down; bandaged hands; a sunrise wide
   { say: "They give up", set: "down", act: "turn", grade: "gold", cam: C(960, 520, 1.3), to: C(960, 540, 1.5),
     insert: { at: 1.0, act: "carry", cam: C(960, 600, 1.0), to: C(1000, 640, 1.15) } },
   { say: "You lose", set: "down", act: "hands", grade: "warm", cam: C(960, 640, 1.6), to: C(960, 640, 1.8) },
   { say: "You keep", set: "down", act: "wide", grade: "gold", cam: C(960, 300, 0.9), to: C(960, 300, 0.75) },
-  // 27-28 his name (once), and the LOOP back to the radio
+  // 27-28 his name (once), and the LOOP back to the opening frame
   { say: "You're Lincoln", set: "portrait", act: "portrait", grade: "warm", cam: C(960, 600, 2.2), to: C(960, 600, 2.4) },
-  { say: "And the night", ...RADIO, rumble: { from: 0.4, amp: 7 } },
+  { say: "And the night", ...OPEN, rumble: { from: 0.3, amp: 5 } },
 ];
 
 const tl = buildTimeline(words, SPECS, 0.25);
