@@ -16,6 +16,7 @@ import { LastAir, LASTAIR_DURATION } from "./films/lastair/LastAir";
 import { TheFall, THEFALL_DURATION } from "./films/fall/TheFall";
 import { TheRaft, THERAFT_DURATION } from "./films/raft/TheRaft";
 import { Sahara, SAHARA_DURATION } from "./films/sahara/Sahara";
+import { Wrangel, WRANGEL_DURATION } from "./films/wrangel/Wrangel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="TheFall" component={TheFall} durationInFrames={THEFALL_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="TheRaft" component={TheRaft} durationInFrames={THERAFT_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Sahara" component={Sahara} durationInFrames={SAHARA_DURATION} fps={60} width={1080} height={1920} />
+      <Composition id="Wrangel" component={Wrangel} durationInFrames={WRANGEL_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={60} width={800} height={800} />
       <Composition id="Banner" component={Banner} durationInFrames={1} fps={60} width={2560} height={1440} />
       <Composition id="Mailbox" component={Mailbox} durationInFrames={MAILBOX_DURATION} fps={60} width={1080} height={1920} />

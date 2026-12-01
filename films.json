@@ -58,5 +58,13 @@
   "tail": 0.25,
   "format": "full",
   "title": "9 Days Lost in the Sahara"
+ },
+ "wrangel": {
+  "comp": "Wrangel",
+  "out": "alone-on-wrangel",
+  "short": true,
+  "tail": 0.25,
+  "format": "full",
+  "title": "The Other 4 Are Gone. She's Alone With Polar Bears."
  }
 }

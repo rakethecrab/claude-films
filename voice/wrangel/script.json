@@ -1,0 +1,28 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 0.9,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person, loops into the opening). Facts: NPS (Ada Blackjack: stranded on Wrangel Island): four men Crawford, Knight, Maurer, Galle; three left across the sea ice for Siberia in Jan 1923 and were never seen again; Knight died of scurvy (23 June 1923, Dartmouth), she could not move him and built a wall of boxes; hired as seamstress, no hunting experience, taught herself to shoot, trapped foxes, shot birds (History.com); a bear and cub outside her tent (diary, 28 June); observation platform on top of the storage tent; diary March-August 1923 (Dartmouth); rescued by the Donaldson (Harold Noice), August 1923; went to earn money for her son Bennett (tuberculosis). Wikipedia (Ada Blackjack).",
+ "beats": [
+  "{hook} The other <four|*4*> are ^gone^. {alone} You're alone on an Arctic island, with polar ^bears^. {ask} How do you not ^die^ out here?",
+  "[0.3] {last} The last man with you dies of ^scurvy^ in his tent. {move} You can't move him. {wall} So you build a wall of boxes around him.",
+  "[0.3] {left} Months ago, three men walked out across the sea ice to get *help*. {never} They never came ^back^.",
+  "[0.3] {sew} You were hired to *sew*. {hunted} You've never hunted.",
+  "{learn} So you learn. [0.25] {shoot} You teach yourself to *shoot*. [0.25] {traps} You set traps for foxes. [0.25] {birds} You shoot birds.",
+  "[0.4] {bear} A polar ^bear^ comes to your tent.",
+  "{platform} You build a platform on top of the stores, so you can see them coming.",
+  "{diary} You write in your *diary* every day.",
+  "[0.3] {summer} Summer comes. [0.3] {ice} The ice breaks up.",
+  "[0.6] {ship} Then, a *ship*.",
+  "[0.4] {name} You're Ada Blackjack. {son} You came here to earn money for your sick *son*. {home} You go home to *him*.",
+  "[0.3] {loop} But first..."
+ ]
+}

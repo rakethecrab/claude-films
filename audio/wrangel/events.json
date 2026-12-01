@@ -1,0 +1,230 @@
+{
+ "film": "wrangel",
+ "fps": 60,
+ "duration": 2698,
+ "marks": {
+  "DURATION": 2698,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "swoosh",
+   "frame": 378
+  },
+  {
+   "name": "knock",
+   "frame": 647
+  },
+  {
+   "name": "swoosh",
+   "frame": 755
+  },
+  {
+   "name": "swoosh",
+   "frame": 1055
+  },
+  {
+   "name": "swoosh",
+   "frame": 1213
+  },
+  {
+   "name": "bone",
+   "frame": 1325
+  },
+  {
+   "name": "bone",
+   "frame": 1360
+  },
+  {
+   "name": "swoosh",
+   "frame": 2021
+  },
+  {
+   "name": "bigcrack",
+   "frame": 2107
+  },
+  {
+   "name": "chime",
+   "frame": 2224
+  },
+  {
+   "name": "swoosh",
+   "frame": 2298
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 97,
+   "i": 0,
+   "set": "island",
+   "act": "tracks"
+  },
+  {
+   "from": 97,
+   "to": 285,
+   "i": 1,
+   "set": "island",
+   "act": "ridge"
+  },
+  {
+   "from": 285,
+   "to": 386,
+   "i": 2,
+   "set": "island",
+   "act": "face"
+  },
+  {
+   "from": 386,
+   "to": 552,
+   "i": 3,
+   "set": "tent",
+   "act": "bag"
+  },
+  {
+   "from": 552,
+   "to": 617,
+   "i": 4,
+   "set": "tent",
+   "act": "cry"
+  },
+  {
+   "from": 617,
+   "to": 763,
+   "i": 5,
+   "set": "tent",
+   "act": "boxes"
+  },
+  {
+   "from": 763,
+   "to": 983,
+   "i": 6,
+   "set": "ice",
+   "act": "walk"
+  },
+  {
+   "from": 983,
+   "to": 1063,
+   "i": 7,
+   "set": "ice",
+   "act": "gone"
+  },
+  {
+   "from": 1063,
+   "to": 1148,
+   "i": 8,
+   "set": "close",
+   "act": "needle"
+  },
+  {
+   "from": 1148,
+   "to": 1221,
+   "i": 9,
+   "set": "close",
+   "act": "rifle"
+  },
+  {
+   "from": 1221,
+   "to": 1285,
+   "i": 10,
+   "set": "island",
+   "act": "aim"
+  },
+  {
+   "from": 1285,
+   "to": 1378,
+   "i": 11,
+   "set": "island",
+   "act": "shoot"
+  },
+  {
+   "from": 1378,
+   "to": 1480,
+   "i": 12,
+   "set": "island",
+   "act": "trap"
+  },
+  {
+   "from": 1480,
+   "to": 1566,
+   "i": 13,
+   "set": "island",
+   "act": "birds"
+  },
+  {
+   "from": 1566,
+   "to": 1678,
+   "i": 14,
+   "set": "island",
+   "act": "bear"
+  },
+  {
+   "from": 1678,
+   "to": 1896,
+   "i": 15,
+   "set": "island",
+   "act": "platform"
+  },
+  {
+   "from": 1896,
+   "to": 2029,
+   "i": 16,
+   "set": "close",
+   "act": "diary"
+  },
+  {
+   "from": 2029,
+   "to": 2097,
+   "i": 17,
+   "set": "island",
+   "act": "melt"
+  },
+  {
+   "from": 2097,
+   "to": 2204,
+   "i": 18,
+   "set": "island",
+   "act": "melt"
+  },
+  {
+   "from": 2204,
+   "to": 2306,
+   "i": 19,
+   "set": "island",
+   "act": "ship"
+  },
+  {
+   "from": 2306,
+   "to": 2396,
+   "i": 20,
+   "set": "home",
+   "act": "portrait"
+  },
+  {
+   "from": 2396,
+   "to": 2543,
+   "i": 21,
+   "set": "home",
+   "act": "son"
+  },
+  {
+   "from": 2543,
+   "to": 2618,
+   "i": 22,
+   "set": "home",
+   "act": "hug"
+  },
+  {
+   "from": 2618,
+   "to": 2698,
+   "i": 23,
+   "set": "island",
+   "act": "tracks"
+  }
+ ]
+}

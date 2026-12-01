@@ -49,6 +49,10 @@ export const CAST = {
   // LOST IN THE SAHARA: Mauro Prosperi (orange sand goggles on the forehead), the nomads (indigo hoods)
   prosperi: { accessory: "goggles" as Accessory, color: "#E58A3A", light: "#FFC48F" },
   nomad: { accessory: "hood" as Accessory, color: "#3A4A9A", light: "#8A9AE0" },
+  // ALONE ON WRANGEL ISLAND: Ada Blackjack (a brown parka hood with a fur ruff), the expedition men (caps), her son Bennett
+  ada: { accessory: "hood" as Accessory, color: "#7A4A2E", light: "#EFE4D0" },
+  expedition: { accessory: "cap" as Accessory, color: "#4A5A7A", light: "#9AAAD0" },
+  bennett: { accessory: "cap" as Accessory, color: "#3A8AF2", light: "#9CC8FF" },
 };
 
 export type Pose = {
