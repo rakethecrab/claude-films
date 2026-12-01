@@ -20,6 +20,13 @@ export const CAST = {
   fred: { accessory: "headset" as Accessory, color: "#E8873A", light: "#FFC48F" },
   eng: { accessory: "glasses" as Accessory, color: "#7F93BF", light: "#C9D6F2" },
   eng2: { accessory: "tie" as Accessory, color: "#B23A48", light: "#E57A86" },
+  // mountain crews (hooded): guides and a rescue team
+  g1: { accessory: "hood" as Accessory, color: "#E8873A", light: "#FFC48F" },
+  g2: { accessory: "hood" as Accessory, color: "#D9B23A", light: "#FFE08A" },
+  r1: { accessory: "hood" as Accessory, color: "#D9534F", light: "#FF9A94" },
+  r2: { accessory: "hood" as Accessory, color: "#4F86E0", light: "#A9C6FF" },
+  r3: { accessory: "hood" as Accessory, color: "#4FB06A", light: "#9BE3AE" },
+  r4: { accessory: "hood" as Accessory, color: "#C27FE0", light: "#E6C2FF" },
 };
 
 export type Pose = {
@@ -30,6 +37,8 @@ export type Pose = {
   hands?: [number, number][];
   brow: number; browArch: number; mouth: number; mouthOpen: number; eyeOpen: number; look: number; headTilt: number;
   brokenLeg: boolean; headlamp: number; ropeItem: boolean;
+  /** hide the accessory (e.g. the hat is off; the story shows it lying nearby) */
+  bare?: boolean;
   who: keyof typeof CAST; warm: number; t: number;
 };
 export const basePose: Pose = {
@@ -187,7 +196,7 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
   const id = useId().replace(/:/g, "");
   const p = { ...basePose, ...pose };
   const sk = skeleton(p);
-  const cast = CAST[p.who];
+  const cast = p.bare ? { ...CAST[p.who], accessory: "none" as Accessory } : CAST[p.who];
   const moving = p.stride > 1;
   const breathe = moving || p.mode === "crawl" ? 1 : 1 + Math.sin(p.t / 26) * 0.006;
   const squash = p.squash * breathe;

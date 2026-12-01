@@ -22,7 +22,10 @@ const ShotView: React.FC<{ shot: Shot<BaseSpec>; sets: Record<string, React.FC<S
   // camera: an explicit move (spec.to) wins; otherwise, with motion on, the camera is never still: a slow push-in
   // with a small drift across the whole cut, plus an optional whip-pan in from one side.
   let keys: CamKey[];
-  if (spec.to) keys = [{ f: 0, ...spec.cam }, { f: Math.round((spec.moveSecs ?? 1) * FPS), ...spec.to }];
+  if (spec.to) {
+    const m0 = Math.round((spec.moveAt ?? 0) * FPS);
+    keys = [{ f: 0, ...spec.cam }, ...(m0 > 0 ? [{ f: m0, ...spec.cam }] : []), { f: m0 + Math.round((spec.moveSecs ?? 1) * FPS), ...spec.to }];
+  }
   else if (motion) {
     const dir = shot.i % 2 ? 1 : -1;
     const end = { x: spec.cam.x + dir * 40, y: spec.cam.y - 10, z: spec.cam.z * 1.09 };

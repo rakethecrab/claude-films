@@ -1,0 +1,15 @@
+{
+ "music_lu": -12.0,
+ "duck_db": -2.0,
+ "wind": false,
+ "v2_voice": true,
+ "pan_max": 0.35,
+ "sfx_reverb": 0.1,
+ "music_hall": 0.12,
+ "voice_chain": "light",
+ "breaths": false,
+ "silence": [
+  "look",
+  "quote"
+ ]
+}

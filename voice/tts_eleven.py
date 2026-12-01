@@ -19,18 +19,23 @@ CACHE = os.path.join(HERE, film, "eleven_cache")
 os.makedirs(CACHE, exist_ok=True)
 
 
-def tts(text, prev, nxt):
+def tts(text, prev, nxt, ov=None):
+    # ov = per-line overrides, e.g. a second (library) voice for one quoted line: "voices": {"quote": {"voice_id": ...}}
+    V = {**E, **(ov or {})}
     body = {
-        "text": text, "model_id": E.get("model", "eleven_multilingual_v2"),
+        "text": text, "model_id": V.get("model", "eleven_multilingual_v2"),
         "previous_text": prev, "next_text": nxt,
-        "voice_settings": {"stability": E.get("stability", 0.35), "similarity_boost": E.get("similarity", 0.8),
-                           "style": E.get("style", 0.35), "use_speaker_boost": True, "speed": E.get("speed", 0.9)},
+        "voice_settings": {"stability": V.get("stability", 0.35), "similarity_boost": V.get("similarity", 0.8),
+                           "style": V.get("style", 0.35), "use_speaker_boost": True, "speed": V.get("speed", 0.9)},
     }
-    key = hashlib.md5((E["voice_id"] + json.dumps(body, sort_keys=True)).encode()).hexdigest()  # the voice is part of the key
+    if ov:  # a different speaker: no context from the narrator's lines
+        body["previous_text"], body["next_text"] = "", ""
+    vid = V["voice_id"]
+    key = hashlib.md5((vid + json.dumps(body, sort_keys=True)).encode()).hexdigest()  # the voice is part of the key
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):
         return json.load(open(path))
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{E['voice_id']}/with-timestamps?output_format=mp3_44100_128"
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128"
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"})
@@ -55,7 +60,7 @@ def decode(b64):
 # not by number. Tags are stripped before synthesis (they never change the audio or the cache).
 PAUSE = re.compile(r"^\[(\d+(?:\.\d+)?)\]\s*")
 TAG = re.compile(r"\{(\w+)\}\s*")
-beats = [re.split(r"(?<=[.!?])\s+", b.strip()) for b in cfg["beats"]]
+beats = [re.split(r"(?<=[.!?])\s+|(?<=:)\s+(?=\[|\{)", b.strip()) for b in cfg["beats"]]  # "say: [1.0] {quote} ..." splits too
 flat, pauses, tags = [], {}, {}
 for bi, b in enumerate(beats):
     for si, s in enumerate(b):
@@ -78,7 +83,7 @@ parts.append(np.zeros(int(0.12 * SR)))
 for n, (bi, si, sent) in enumerate(flat):
     prev = " ".join(clean(x[2]) for x in flat[max(0, n - 3):n])
     nxt = " ".join(clean(x[2]) for x in flat[n + 1:n + 3])
-    d = tts(clean(sent), prev, nxt)
+    d = tts(clean(sent), prev, nxt, E.get("voices", {}).get(tags.get(n)))
     a = decode(d["audio_base64"])
     al = d["alignment"]
     chars, cs, ce = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]

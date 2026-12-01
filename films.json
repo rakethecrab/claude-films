@@ -10,5 +10,11 @@
   "out": "mailbox",
   "short": true,
   "tail": 1.5
+ },
+ "leftfordead": {
+  "comp": "LeftForDead",
+  "out": "leftfordead",
+  "short": true,
+  "tail": 0.4
  }
 }

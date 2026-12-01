@@ -1,0 +1,41 @@
+{
+ "film": "leftfordead",
+ "fps": 60,
+ "duration": 3279,
+ "marks": {
+  "DURATION": 3279,
+  "FLIP_FRAME": 2302,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "air",
+   "frame": 501
+  },
+  {
+   "name": "air",
+   "frame": 1581
+  },
+  {
+   "name": "thump",
+   "frame": 2059
+  },
+  {
+   "name": "thump",
+   "frame": 2117
+  },
+  {
+   "name": "thump",
+   "frame": 2201
+  },
+  {
+   "name": "thump",
+   "frame": 2300
+  }
+ ]
+}

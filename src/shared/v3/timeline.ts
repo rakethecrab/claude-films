@@ -12,6 +12,8 @@ export type ShotMark =
   | { type: "arrow"; from: [number, number]; to: [number, number]; bend?: number; color?: PopColor; at?: number };
 export type BaseSpec = {
   set: string; act: string; cam: Cam; to?: Cam; moveSecs?: number;
+  /** seconds into the shot before the explicit move (`to`) starts (e.g. hold the medium, then snap-zoom) */
+  moveAt?: number;
   pop?: string; popColor?: PopColor; popSize?: number; popX?: number; popY?: number; hit?: number;
   /** optional safety check: the sentence must start with these words (catches a shot list that drifted) */
   say?: string;

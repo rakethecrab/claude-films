@@ -10,9 +10,12 @@ import { Mailbox, MAILBOX_DURATION } from "./films/mailbox/Mailbox";
 
 import { Avatar, Banner } from "./films/brand/Brand";
 
+import { LeftForDead, LEFTFORDEAD_DURATION } from "./films/leftfordead/LeftForDead";
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="LeftForDead" component={LeftForDead} durationInFrames={LEFTFORDEAD_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={60} width={800} height={800} />
       <Composition id="Banner" component={Banner} durationInFrames={1} fps={60} width={2560} height={1440} />
       <Composition id="Mailbox" component={Mailbox} durationInFrames={MAILBOX_DURATION} fps={60} width={1080} height={1920} />
