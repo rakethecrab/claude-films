@@ -82,6 +82,8 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
 
 - ALONE ON WRANGEL ISLAND (Ada Blackjack, user's script, 2nd person, LOOP ending): made 2026-12-01, media/alone-on-wrangel.mp4 (45.0 s, not posted yet).
 
+- ON THE RIDGE (Lincoln Hall, user's script, FIRST-PERSON trial rules RULES-TRIAL.md, LOOP ending): made 2026-12-01, media/on-the-ridge.mp4 (46.7 s, not posted yet).
+
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
 - List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
