@@ -59,8 +59,12 @@ export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], 
     if (!opts.splitLongerThan || len <= opts.splitLongerThan || sh.spec.to) { CUTS.push({ ...sh, popUntil: sh.to }); return; }
     const mid = sh.from + Math.round((sh.to - sh.from) / 2);
     const c = sh.spec.cam;
-    const tight = k % 2 === 0;
-    const cam2: Cam = { x: c.x + (tight ? 60 : -60), y: c.y + (tight ? -20 : 10), z: c.z * (tight ? 1.32 : 0.8) };
+    // the extra cut must help the viewer read the scene: a close shot is followed by a WIDER one that shows where
+    // we are and what is happening; only an already-wide shot may push in, and never into a face close-up.
+    const wide = c.z >= 1.3 || k % 2 === 0;
+    const cam2: Cam = wide
+      ? { x: c.x + (k % 2 ? -50 : 50), y: c.y + 30, z: Math.max(0.75, Math.min(c.z * 0.7, 1.1)) }
+      : { x: c.x + (k % 2 ? 40 : -40), y: c.y - 15, z: Math.min(c.z * 1.2, 1.3) };
     CUTS.push({ ...sh, to: mid, popUntil: sh.to });
     CUTS.push({ ...sh, spec: { ...sh.spec, cam: cam2, hit: undefined, marks: undefined }, from: mid, tOffset: (mid - sh.from) / FPS, popUntil: sh.to, popAt: sh.popAt });
   });
@@ -69,6 +73,10 @@ export function buildTimeline<S extends BaseSpec>(words: WordsJson, specs: S[], 
     if (i < 0) throw new Error(`no line tagged {${tag}} in script.json`);
     return i;
   };
+  // framing check: most cuts must show the situation, not just a face
+  const close = CUTS.filter((c) => c.spec.cam.z > 1.8).length;
+  if (CUTS.length > 6 && close / CUTS.length > 0.25)
+    console.warn(`framing: ${close}/${CUTS.length} cuts are close-ups (zoom > 1.8); keep it under 25 % so viewers can tell what is happening`);
   return {
     SENTS, WORDS, SHOTS, CUTS, KEY_COLORS, DURATION, missing: SENTS.length - specs.length,
     idx,

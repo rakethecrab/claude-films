@@ -9,6 +9,9 @@ export type Spec = BaseSpec & { set: SetId };
 
 // one entry per narrated sentence, in order. While drafting, missing entries repeat the last one.
 // Use `whip: "left" | "right" | "up" | "down"` on about 1 cut in 3 (fast whip-pan in, with motion blur).
+// FRAMING: most cuts are wide/medium (zoom 0.8-1.4) and show WHO, WHERE and WHAT is happening (the character AND
+// the thing they react to in the same frame). Face close-ups (zoom > 1.8) only for 1-2 emotional beats per scene;
+// never two close-ups in a row. Inserts (an object filling the frame) only right after a wide that set it up.
 // Add `say: "First words"` to any entry to make the build fail if the shot list drifts from the script.
 export const SPECS: Spec[] = [
   { set: "stage", act: "hook", cam: C(960, 540, 1.6) },

@@ -41,7 +41,8 @@ These rules may evolve: whenever a change makes the films look or sound better, 
 - Check new poses on the `FigureSheet` composition.
 
 ## EDITING & CAMERA
-- **FAST cuts**: a hard cut on every narrated sentence (4 frames before its first word), **and** any sentence longer than 1.6 s gets a second, re-framed cut of the same moment (`buildTimeline(..., { splitLongerThan: 1.6 })` → `CUTS`). Aim for a new picture about every second. Re-frame between cuts: wide → medium → close-up → insert.
+- **Viewers must always see what is happening** (user feedback: too many tight shots on "you" made scenes unreadable). **Most cuts are wide or medium** (zoom ~0.8–1.4) showing the character AND what they are dealing with in one frame (the water and the ceiling, the gauge and the crew, the boat and the waves). **Face close-ups (zoom > 1.8) only for 1–2 emotional beats per scene, never two in a row, under 25 % of cuts** (the timeline warns). Inserts (an object filling the frame) only right after a wide shot that showed where it is. Second-person narration does not mean point-of-view framing.
+- **FAST cuts**: a hard cut on every narrated sentence (4 frames before its first word), **and** any sentence longer than 1.6 s gets a second, re-framed cut of the same moment (`buildTimeline(..., { splitLongerThan: 1.6 })` → `CUTS`). Aim for a new picture about every second. Re-frame between cuts; the automatic second cut always opens WIDER after a close shot.
 - **The camera always moves** (`<VerticalFilm motion>`): every cut has a slow push-in with a slight drift, and about **1 cut in 3 is a whip-pan** in from one side (`whip: "left" | "right" | "up" | "down"`). **Motion blur** follows the camera's speed automatically (strong on whips, invisible on slow pushes).
 - Never the old "settle" zoom-out on cuts (the user disliked it). Explicit moves (`to:`) still work for reveals. Impact kicks only on 2–3 real hits.
 - **Camera shake** (`rumble:`) stays subtle (≈ 6 px).
