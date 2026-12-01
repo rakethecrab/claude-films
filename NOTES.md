@@ -80,6 +80,8 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
 
 - LOST IN THE SAHARA (Mauro Prosperi, user's script, 2nd person, LOOP ending): made 2026-11-30, media/lost-in-the-sahara.mp4 (49.6 s). Posted 2026-11-30: YouTube private https://youtube.com/shorts/ynwUxVDj3ak, re-uploaded 2026-12-01 as https://youtube.com/shorts/8nc8goIcG70 (private) + TikTok inbox draft. (TikTok direct posting as SELF_ONLY is refused: the API app is unaudited and the account is public, so TikTok gets inbox drafts.)
 
+- ALONE ON WRANGEL ISLAND (Ada Blackjack, user's script, 2nd person, LOOP ending): made 2026-12-01, media/alone-on-wrangel.mp4 (45.0 s, not posted yet).
+
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
 - List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
