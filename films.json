@@ -90,5 +90,13 @@
   "tail": 0.25,
   "format": "full",
   "title": "A Volcano Wiped Out His City of Nearly 30,000. Jail Saved Him."
+ },
+ "martunis": {
+  "comp": "Martunis",
+  "out": "21-days",
+  "short": true,
+  "tail": 0.25,
+  "format": "full",
+  "title": "21 Days Alone After a Tsunami. He Was 7."
  }
 }

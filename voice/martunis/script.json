@@ -1,0 +1,26 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person, trial rules, loop). Facts: Wikipedia (Martunis); Save the Children (The boy on the beach: 7 years old, found in a swampy area near a beach three weeks after the tsunami by a British TV crew with fishermen, dehydrated, covered in mosquito bites); TIME, ESPN, Eurosport 2015 (21 days; Portugal shirt; Ronaldo visited him in 2005 and invited him and his father to Portugal). '19 days' not found -> 21. How he stayed afloat / what he ate varies by source (sofa, noodles) -> cut.",
+ "beats": [
+  "{hook} You're <seven|*7*>, alone in a flooded swamp for <twenty-one|*21*> days.",
+  "{ask} How do you not ^die^ out here?",
+  "{shirt} You're wearing your favourite football *shirt*.",
+  "[0.3] {sea} Then the ^sea^ comes.",
+  "{wave} A wave carries you far from home.",
+  "[0.3] {nocome} Day after day, no one comes.",
+  "[0.5] {day21} <Day twenty-one|*Day 21*>. {spot} Someone spots a boy in a football shirt.",
+  "[0.3] {dad} Your dad is *alive*. [0.3] {comes} He comes for you.",
+  "[0.3] {ronaldo} Months later, Cristiano Ronaldo flies out to meet you.",
+  "[0.4] {name} You're Martunis. [0.3] {loop} And on the day the sea came,"
+ ]
+}

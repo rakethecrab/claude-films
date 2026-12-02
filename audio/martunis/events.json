@@ -1,0 +1,153 @@
+{
+ "film": "martunis",
+ "fps": 60,
+ "duration": 1551,
+ "marks": {
+  "DURATION": 1551,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "wade",
+   "frame": 0,
+   "dur": 2.8
+  },
+  {
+   "name": "heartbeat",
+   "frame": 218,
+   "dur": 1.4
+  },
+  {
+   "name": "thump",
+   "frame": 320
+  },
+  {
+   "name": "blast",
+   "frame": 483
+  },
+  {
+   "name": "bigsplash",
+   "frame": 536
+  },
+  {
+   "name": "steps",
+   "frame": 873,
+   "dur": 0.8
+  },
+  {
+   "name": "wade",
+   "frame": 1001,
+   "dur": 1.4
+  },
+  {
+   "name": "wade",
+   "frame": 1426,
+   "dur": 1.6
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 198,
+   "i": 0,
+   "set": "swamp",
+   "act": "wade"
+  },
+  {
+   "from": 198,
+   "to": 300,
+   "i": 1,
+   "set": "swamp",
+   "act": "wide"
+  },
+  {
+   "from": 300,
+   "to": 433,
+   "i": 2,
+   "set": "street",
+   "act": "play"
+  },
+  {
+   "from": 433,
+   "to": 536,
+   "i": 3,
+   "set": "street",
+   "act": "sea"
+  },
+  {
+   "from": 536,
+   "to": 669,
+   "i": 4,
+   "set": "wave",
+   "act": "swept"
+  },
+  {
+   "from": 669,
+   "to": 802,
+   "i": 5,
+   "set": "swamp",
+   "act": "days"
+  },
+  {
+   "from": 802,
+   "to": 873,
+   "i": 6,
+   "set": "swamp",
+   "act": "lookup"
+  },
+  {
+   "from": 873,
+   "to": 939,
+   "i": 7,
+   "set": "swamp",
+   "act": "spot"
+  },
+  {
+   "from": 939,
+   "to": 1001,
+   "i": 7,
+   "set": "swamp",
+   "act": "lookup"
+  },
+  {
+   "from": 1001,
+   "to": 1075,
+   "i": 8,
+   "set": "swamp",
+   "act": "dad"
+  },
+  {
+   "from": 1075,
+   "to": 1148,
+   "i": 9,
+   "set": "swamp",
+   "act": "hug"
+  },
+  {
+   "from": 1148,
+   "to": 1331,
+   "i": 10,
+   "set": "stadium",
+   "act": "meet"
+  },
+  {
+   "from": 1331,
+   "to": 1426,
+   "i": 11,
+   "set": "stadium",
+   "act": "smile"
+  },
+  {
+   "from": 1426,
+   "to": 1551,
+   "i": 12,
+   "set": "swamp",
+   "act": "wade"
+  }
+ ]
+}

@@ -61,6 +61,11 @@ export const CAST = {
   // THE CELL: Ludger Sylbaris (dark skin, a bright red shirt), the rescuers (caps)
   sylbaris: { accessory: "none" as Accessory, color: "#D8202E", light: "#FF6A6A", skin: "#7A4E34", skinBack: "#5E3A26", skinHi: "#A27050", shirt: "#E0222E", shirtBack: "#A8161F" },
   rescuer2: { accessory: "cap" as Accessory, color: "#5A6A8A", light: "#A8B8D8" },
+  // 21 DAYS: Martunis (a red-and-green Portugal football shirt), his dad, the footballer (generic, no likeness), the boy's friends
+  martunis: { accessory: "none" as Accessory, color: "#D8202E", light: "#FF6A6A", skin: "#9A6A48", skinBack: "#7A5236", skinHi: "#C08A64", shirt: "#D8202E", shirtBack: "#1E7A3E" },
+  dad: { accessory: "cap" as Accessory, color: "#3A5A8A", light: "#8AAAD8", skin: "#8A5C3C", skinBack: "#6A442C", skinHi: "#B07A56", shirt: "#E9E2D2", shirtBack: "#C9C0AE" },
+  footballer: { accessory: "none" as Accessory, color: "#D8202E", light: "#FF6A6A", skin: "#D8B08A", skinBack: "#B88E6A", skinHi: "#F2D0AE", shirt: "#D8202E", shirtBack: "#1E7A3E" },
+  kid: { accessory: "cap" as Accessory, color: "#F2C230", light: "#FFE38A", skin: "#9A6A48", skinBack: "#7A5236", skinHi: "#C08A64", shirt: "#3A8AF2", shirtBack: "#2A6AC0" },
   lesly: { accessory: "ponytail" as Accessory, color: "#1A1418", light: "#F2C230" },
   sister: { accessory: "ponytail" as Accessory, color: "#1A1418", light: "#5DBF8A" },
   brother: { accessory: "cap" as Accessory, color: "#C0283A", light: "#FF8A80" },

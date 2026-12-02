@@ -1,0 +1,755 @@
+{
+ "duration": 25.608,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 3.059
+  },
+  {
+   "s": 3.371,
+   "e": 4.694
+  },
+  {
+   "s": 5.061,
+   "e": 6.942
+  },
+  {
+   "s": 7.282,
+   "e": 8.696
+  },
+  {
+   "s": 8.998,
+   "e": 10.879
+  },
+  {
+   "s": 11.219,
+   "e": 12.856
+  },
+  {
+   "s": 13.441,
+   "e": 16.408
+  },
+  {
+   "s": 16.748,
+   "e": 18.79
+  },
+  {
+   "s": 19.2,
+   "e": 21.754
+  },
+  {
+   "s": 22.249,
+   "e": 25.268
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 3.059,
+   "text": "You're 7, alone in a flooded swamp for 21 days.",
+   "tag": "hook"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 3.371,
+   "e": 4.694,
+   "text": "How do you not die out here?",
+   "tag": "ask"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 5.061,
+   "e": 6.942,
+   "text": "You're wearing your favourite football shirt.",
+   "tag": "shirt"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 7.282,
+   "e": 8.696,
+   "text": "Then the sea comes.",
+   "tag": "sea"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 8.998,
+   "e": 10.879,
+   "text": "A wave carries you far from home.",
+   "tag": "wave"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 11.219,
+   "e": 12.856,
+   "text": "Day after day, no one comes.",
+   "tag": "nocome"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 13.441,
+   "e": 14.323,
+   "text": "Day 21.",
+   "tag": "day21"
+  },
+  {
+   "id": "6.1",
+   "beat": 6,
+   "s": 14.62,
+   "e": 16.408,
+   "text": "Someone spots a boy in a football shirt.",
+   "tag": "spot"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 16.748,
+   "e": 17.63,
+   "text": "Your dad is alive.",
+   "tag": "dad"
+  },
+  {
+   "id": "7.1",
+   "beat": 7,
+   "s": 17.989,
+   "e": 18.79,
+   "text": "He comes for you.",
+   "tag": "comes"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 19.2,
+   "e": 21.754,
+   "text": "Months later, Cristiano Ronaldo flies out to meet you.",
+   "tag": "ronaldo"
+  },
+  {
+   "id": "9.0",
+   "beat": 9,
+   "s": 22.249,
+   "e": 23.468,
+   "text": "You're Martunis.",
+   "tag": "name"
+  },
+  {
+   "id": "9.1",
+   "beat": 9,
+   "s": 23.828,
+   "e": 25.268,
+   "text": "And on the day the sea came,",
+   "tag": "loop"
+  }
+ ],
+ "words": [
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.364
+  },
+  {
+   "w": "7,",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.399,
+   "e": 0.7
+  },
+  {
+   "w": "alone",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.912,
+   "e": 1.237
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.271,
+   "e": 1.318
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.364,
+   "e": 1.388
+  },
+  {
+   "w": "flooded",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.457,
+   "e": 1.771
+  },
+  {
+   "w": "swamp",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.805,
+   "e": 2.073
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.119,
+   "e": 2.212
+  },
+  {
+   "w": "21",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.27,
+   "e": 2.699
+  },
+  {
+   "w": "days.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.734,
+   "e": 3.059
+  },
+  {
+   "w": "How",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.371,
+   "e": 3.522
+  },
+  {
+   "w": "do",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.557,
+   "e": 3.603
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.661,
+   "e": 3.742
+  },
+  {
+   "w": "not",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 3.812,
+   "e": 3.963
+  },
+  {
+   "w": "die",
+   "key": true,
+   "hot": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.009,
+   "e": 4.195
+  },
+  {
+   "w": "out",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.242,
+   "e": 4.369
+  },
+  {
+   "w": "here?",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.416,
+   "e": 4.694
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 5.061,
+   "e": 5.27
+  },
+  {
+   "w": "wearing",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 5.293,
+   "e": 5.572
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 5.618,
+   "e": 5.758
+  },
+  {
+   "w": "favourite",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 5.839,
+   "e": 6.211
+  },
+  {
+   "w": "football",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 6.245,
+   "e": 6.605
+  },
+  {
+   "w": "shirt.",
+   "key": true,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 6.675,
+   "e": 6.942
+  },
+  {
+   "w": "Then",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 7.282,
+   "e": 7.63
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 7.872,
+   "e": 8.023
+  },
+  {
+   "w": "sea",
+   "key": true,
+   "hot": true,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 8.093,
+   "e": 8.278
+  },
+  {
+   "w": "comes.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 8.348,
+   "e": 8.696
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 8.998,
+   "e": 9.091
+  },
+  {
+   "w": "wave",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 9.184,
+   "e": 9.486
+  },
+  {
+   "w": "carries",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 9.532,
+   "e": 9.845
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 9.892,
+   "e": 9.973
+  },
+  {
+   "w": "far",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 10.054,
+   "e": 10.275
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 10.345,
+   "e": 10.484
+  },
+  {
+   "w": "home.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 10.542,
+   "e": 10.879
+  },
+  {
+   "w": "Day",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 11.219,
+   "e": 11.44
+  },
+  {
+   "w": "after",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 11.486,
+   "e": 11.718
+  },
+  {
+   "w": "day,",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 11.776,
+   "e": 12.02
+  },
+  {
+   "w": "no",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 12.101,
+   "e": 12.229
+  },
+  {
+   "w": "one",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 12.31,
+   "e": 12.45
+  },
+  {
+   "w": "comes.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 12.496,
+   "e": 12.856
+  },
+  {
+   "w": "Day 21.",
+   "key": true,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 13.441,
+   "e": 14.323
+  },
+  {
+   "w": "Someone",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 14.62,
+   "e": 14.957
+  },
+  {
+   "w": "spots",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 14.98,
+   "e": 15.27
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 15.305,
+   "e": 15.34
+  },
+  {
+   "w": "boy",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 15.386,
+   "e": 15.549
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 15.584,
+   "e": 15.63
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 15.665,
+   "e": 15.7
+  },
+  {
+   "w": "football",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 15.746,
+   "e": 16.095
+  },
+  {
+   "w": "shirt.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 16.141,
+   "e": 16.408
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 16.748,
+   "e": 16.934
+  },
+  {
+   "w": "dad",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 16.98,
+   "e": 17.131
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 17.166,
+   "e": 17.236
+  },
+  {
+   "w": "alive.",
+   "key": true,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 17.294,
+   "e": 17.63
+  },
+  {
+   "w": "He",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 17.989,
+   "e": 18.152
+  },
+  {
+   "w": "comes",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 18.221,
+   "e": 18.43
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 18.488,
+   "e": 18.604
+  },
+  {
+   "w": "you.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.1",
+   "s": 18.662,
+   "e": 18.79
+  },
+  {
+   "w": "Months",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 19.2,
+   "e": 19.513
+  },
+  {
+   "w": "later,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 19.583,
+   "e": 19.804
+  },
+  {
+   "w": "Cristiano",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 19.862,
+   "e": 20.315
+  },
+  {
+   "w": "Ronaldo",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 20.373,
+   "e": 20.709
+  },
+  {
+   "w": "flies",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 20.802,
+   "e": 21.174
+  },
+  {
+   "w": "out",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 21.209,
+   "e": 21.336
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 21.359,
+   "e": 21.406
+  },
+  {
+   "w": "meet",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 21.452,
+   "e": 21.592
+  },
+  {
+   "w": "you.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 21.626,
+   "e": 21.754
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 22.249,
+   "e": 22.632
+  },
+  {
+   "w": "Martunis.",
+   "key": false,
+   "beat": 9,
+   "sent": "9.0",
+   "s": 22.76,
+   "e": 23.468
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 23.828,
+   "e": 24.025
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 24.095,
+   "e": 24.165
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 24.211,
+   "e": 24.281
+  },
+  {
+   "w": "day",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 24.327,
+   "e": 24.455
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 24.513,
+   "e": 24.583
+  },
+  {
+   "w": "sea",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 24.641,
+   "e": 24.826
+  },
+  {
+   "w": "came,",
+   "key": false,
+   "beat": 9,
+   "sent": "9.1",
+   "s": 24.885,
+   "e": 25.268
+  }
+ ]
+}
