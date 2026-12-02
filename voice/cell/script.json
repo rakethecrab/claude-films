@@ -1,0 +1,25 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person, trial rules, loops into the opening). Facts: Wikipedia (Ludger Sylbaris; 1902 eruption of Mount Pelee; Leon Compere-Leandre): 8 May 1902, Saint-Pierre, Martinique; ~26,000-30,000 people (nearly 30,000 dead); a stone, partly underground solitary cell with small openings; eruption just before 8 am (USGS 7:52, Scientific American 7:50); rescuers heard him four days later; one of 2-3 known survivors; badly burned (kept off-screen). USGS Volcano Watch; Scientific American blog; amusingplanet; Atlas Obscura.",
+ "beats": [
+  "{hook} A volcano is about to wipe out your city of nearly <thirty thousand|*30,000*> people.",
+  "{locked} You're locked in a jail ^cell^. {ask} How do you not ^die^ in here?",
+  "{walls} Your cell is thick stone, with one tiny opening for air.",
+  "[0.3] {eight} Just before <eight|*8*> in the morning. {explodes} The mountain ^explodes^.",
+  "{cloud} A cloud of burning gas rolls over the city.",
+  "{heat} Heat blasts through the opening. {breath} You hold your *breath*.",
+  "[0.8] {silence} Then, silence.",
+  "[0.4] {rescue} Four days later, rescuers hear you shouting from the ruins.",
+  "[0.4] {name} You're Ludger Sylbaris. [0.3] {loop} And that morning,"
+ ]
+}

@@ -138,7 +138,9 @@ export const FullFilm: React.FC<{
   labels?: { name: string; role: string; from: number; to: number }[]; end?: { from: number; question: string };
   /** a LOOP film (the last line runs into the first): no fade to black at the end */
   loop?: boolean;
-}> = ({ shots, cuts, sets, words, keyColors, duration, audio, hud, labels = [], end, loop }) => {
+  /** false = no word-by-word captions (the film carries its own short shot captions as pops) */
+  wordCaptions?: boolean;
+}> = ({ shots, cuts, sets, words, keyColors, duration, audio, hud, labels = [], end, loop, wordCaptions = true }) => {
   const frame = useCurrentFrame();
   const cur = cuts.find((c) => frame >= c.from && frame < c.to) ?? cuts[cuts.length - 1];
   const fadeOut = interpolate(frame, [duration - 14, duration - 1], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
@@ -159,7 +161,7 @@ export const FullFilm: React.FC<{
       ))}
       <Hud items={hud(frame)} />
       {labels.map((l, i) => <NameLabel key={i} {...l} />)}
-      <FullCaptions words={words} keyColors={keyColors} />
+      {wordCaptions && <FullCaptions words={words} keyColors={keyColors} />}
       {end && <EndCard {...end} />}
       {!loop && <AbsoluteFill style={{ background: "#000", opacity: fadeOut }} />}
       <Audio src={staticFile(audio)} />

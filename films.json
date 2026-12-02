@@ -82,5 +82,13 @@
   "tail": 0.25,
   "format": "full",
   "title": "13 Years Old, 40 Days in the Amazon, With a Baby"
+ },
+ "cell": {
+  "comp": "Cell",
+  "out": "the-cell",
+  "short": true,
+  "tail": 0.25,
+  "format": "full",
+  "title": "A Volcano Wiped Out His City of Nearly 30,000. Jail Saved Him."
  }
 }

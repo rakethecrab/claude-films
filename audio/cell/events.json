@@ -1,0 +1,165 @@
+{
+ "film": "cell",
+ "fps": 60,
+ "duration": 1708,
+ "marks": {
+  "DURATION": 1708,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "chops",
+   "frame": 2,
+   "dur": 1.4
+  },
+  {
+   "name": "clang",
+   "frame": 245
+  },
+  {
+   "name": "heartbeat",
+   "frame": 350,
+   "dur": 1.8
+  },
+  {
+   "name": "scrape",
+   "frame": 470
+  },
+  {
+   "name": "blast",
+   "frame": 748
+  },
+  {
+   "name": "fallwhoosh",
+   "frame": 826
+  },
+  {
+   "name": "pant",
+   "frame": 1011,
+   "dur": 1.2
+  },
+  {
+   "name": "thump",
+   "frame": 1295
+  },
+  {
+   "name": "steps",
+   "frame": 1429,
+   "dur": 1.2
+  },
+  {
+   "name": "creak",
+   "frame": 1525
+  },
+  {
+   "name": "chops",
+   "frame": 1620,
+   "dur": 1
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 239,
+   "i": 0,
+   "set": "cell",
+   "act": "bars"
+  },
+  {
+   "from": 239,
+   "to": 330,
+   "i": 1,
+   "set": "cell",
+   "act": "slam"
+  },
+  {
+   "from": 330,
+   "to": 430,
+   "i": 2,
+   "set": "cell",
+   "act": "sweat"
+  },
+  {
+   "from": 430,
+   "to": 636,
+   "i": 3,
+   "set": "cell",
+   "act": "wall"
+  },
+  {
+   "from": 636,
+   "to": 738,
+   "i": 4,
+   "set": "outside",
+   "act": "calm"
+  },
+  {
+   "from": 738,
+   "to": 826,
+   "i": 5,
+   "set": "outside",
+   "act": "blast"
+  },
+  {
+   "from": 826,
+   "to": 991,
+   "i": 6,
+   "set": "outside",
+   "act": "cloud"
+  },
+  {
+   "from": 991,
+   "to": 1119,
+   "i": 7,
+   "set": "cell",
+   "act": "heat"
+  },
+  {
+   "from": 1119,
+   "to": 1225,
+   "i": 8,
+   "set": "cell",
+   "act": "hold"
+  },
+  {
+   "from": 1225,
+   "to": 1329,
+   "i": 9,
+   "set": "cell",
+   "act": "silence"
+  },
+  {
+   "from": 1329,
+   "to": 1425,
+   "i": 10,
+   "set": "ruins",
+   "act": "hear"
+  },
+  {
+   "from": 1425,
+   "to": 1519,
+   "i": 10,
+   "set": "ruins",
+   "act": "arm"
+  },
+  {
+   "from": 1519,
+   "to": 1616,
+   "i": 11,
+   "set": "cell",
+   "act": "door"
+  },
+  {
+   "from": 1616,
+   "to": 1708,
+   "i": 12,
+   "set": "cell",
+   "act": "bars"
+  }
+ ]
+}

@@ -58,6 +58,9 @@ export const CAST = {
   guide: { accessory: "cap" as Accessory, color: "#E5A93B", light: "#FFD98A" },
   climber: { accessory: "goggles" as Accessory, color: "#3A8AF2", light: "#9CC8FF" },
   // 40 DAYS: Lesly (a black ponytail, yellow band), her sister (green band), her brother (small red cap), the searchers (green caps)
+  // THE CELL: Ludger Sylbaris (dark skin, a bright red shirt), the rescuers (caps)
+  sylbaris: { accessory: "none" as Accessory, color: "#D8202E", light: "#FF6A6A", skin: "#7A4E34", skinBack: "#5E3A26", skinHi: "#A27050", shirt: "#E0222E", shirtBack: "#A8161F" },
+  rescuer2: { accessory: "cap" as Accessory, color: "#5A6A8A", light: "#A8B8D8" },
   lesly: { accessory: "ponytail" as Accessory, color: "#1A1418", light: "#F2C230" },
   sister: { accessory: "ponytail" as Accessory, color: "#1A1418", light: "#5DBF8A" },
   brother: { accessory: "cap" as Accessory, color: "#C0283A", light: "#FF8A80" },
@@ -233,6 +236,9 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
   const p = { ...basePose, ...pose };
   const sk = skeleton(p);
   const cast = CAST[p.who];
+  // optional per-character skin tone and shirt (THE CELL: Ludger Sylbaris, dark skin, a red shirt)
+  const look = cast as { skin?: string; skinBack?: string; skinHi?: string; shirt?: string; shirtBack?: string };
+  const SKIN = look.skin ?? BODY, SKIN_B = look.skinBack ?? BODY_BACK;
   const moving = p.stride > 1;
   const breathe = moving || p.mode === "crawl" ? 1 : 1 + Math.sin(p.t / 26) * 0.006;
   const squash = p.squash * breathe;
@@ -282,9 +288,9 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
           </feMerge>
         </filter>
         <linearGradient id={`${id}h`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="70%" stopColor={BODY} />
-          <stop offset="100%" stopColor="#DCDCE5" />
+          <stop offset="0%" stopColor={look.skinHi ?? "#FFFFFF"} />
+          <stop offset="70%" stopColor={SKIN} />
+          <stop offset="100%" stopColor={look.skin ? SKIN_B : "#DCDCE5"} />
         </linearGradient>
         <radialGradient id={`${id}s`}>
           <stop offset="0%" stopColor="rgba(5,8,20,0.45)" />
@@ -300,14 +306,15 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
       </defs>
       {p.mode !== "hang" && <ellipse cx={(shL + shR) / 2} cy={2} rx={(shR - shL) / 2 + 12} ry={9} fill={`url(#${id}s)`} />}
       <g filter={`url(#${id}g)`}>
-        {limb(sk.hip, sk.legs[0].knee, sk.legs[0].foot, BODY_BACK)}
-        {foot(sk.legs[0], BODY_BACK)}
-        {limb(sk.shoulder, sk.arms[0].elbow, sk.arms[0].hand, BODY_BACK)}
+        {limb(sk.hip, sk.legs[0].knee, sk.legs[0].foot, SKIN_B)}
+        {foot(sk.legs[0], SKIN_B)}
+        {limb(sk.shoulder, sk.arms[0].elbow, sk.arms[0].hand, SKIN_B)}
+        {look.shirt && <path d={`M ${sk.shoulder[0]} ${sk.shoulder[1]} L ${(sk.shoulder[0] + sk.arms[0].elbow[0]) / 2} ${(sk.shoulder[1] + sk.arms[0].elbow[1]) / 2}`} stroke={look.shirtBack ?? look.shirt} strokeWidth={LIMB + 8} strokeLinecap="round" />}
         {cast.accessory === "helmet" && (
           <path d={`M ${sk.hip[0] - 30} ${sk.hip[1] - 26} L ${sk.neck[0] - 30} ${sk.neck[1] + 14}`} stroke="#9AA6C0" strokeWidth={30} strokeLinecap="round" />
         )}
         {/* torso: one thick curved stroke */}
-        <path d={`M ${sk.hip[0]} ${sk.hip[1]} Q ${sk.spineCtrl[0]} ${sk.spineCtrl[1]} ${sk.neck[0]} ${sk.neck[1]}`} stroke={BODY} strokeWidth={TORSO_W} strokeLinecap="round" fill="none" />
+        <path d={`M ${sk.hip[0]} ${sk.hip[1]} Q ${sk.spineCtrl[0]} ${sk.spineCtrl[1]} ${sk.neck[0]} ${sk.neck[1]}`} stroke={look.shirt ?? SKIN} strokeWidth={TORSO_W} strokeLinecap="round" fill="none" />
         {p.ropeItem && (
           <g>
             <path d={`M ${sk.hip[0] - 18} ${sk.hip[1] + 2} L ${sk.hip[0] + 18} ${sk.hip[1] - 2}`} stroke={ROPE_RED} strokeWidth={4} strokeLinecap="round" />
@@ -317,8 +324,8 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
         {cast.accessory === "tie" && (
           <path d={`M ${sk.neck[0] + 6} ${sk.neck[1] + 6} L ${sk.neck[0] + 14} ${sk.neck[1] + 34} L ${sk.neck[0] + 4} ${sk.neck[1] + 62} L ${sk.neck[0] - 4} ${sk.neck[1] + 34} Z`} fill={cast.color} stroke={cast.light} strokeWidth={2} />
         )}
-        {limb(sk.hip, sk.legs[1].knee, sk.legs[1].foot, BODY)}
-        {foot(sk.legs[1], BODY)}
+        {limb(sk.hip, sk.legs[1].knee, sk.legs[1].foot, SKIN)}
+        {foot(sk.legs[1], SKIN)}
         <g transform={`rotate(${sk.headAngle} ${hx} ${hy + HEAD_R * 0.7})`}>
           {cast.accessory === "helmet" && <circle cx={hx} cy={hy} r={HEAD_R + 17} fill={cast.color} stroke={cast.light} strokeWidth={3} />}
           <circle cx={hx} cy={hy} r={HEAD_R} fill={`url(#${id}h)`} />
@@ -433,7 +440,8 @@ export const Figure: React.FC<{ pose: Partial<Pose> }> = ({ pose }) => {
             </g>
           )}
         </g>
-        {limb(sk.shoulder, sk.arms[1].elbow, sk.arms[1].hand, BODY)}
+        {limb(sk.shoulder, sk.arms[1].elbow, sk.arms[1].hand, SKIN)}
+        {look.shirt && <path d={`M ${sk.shoulder[0]} ${sk.shoulder[1]} L ${(sk.shoulder[0] + sk.arms[1].elbow[0]) / 2} ${(sk.shoulder[1] + sk.arms[1].elbow[1]) / 2}`} stroke={look.shirt} strokeWidth={LIMB + 8} strokeLinecap="round" />}
       </g>
     </g>
   );

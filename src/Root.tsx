@@ -19,6 +19,7 @@ import { Sahara, SAHARA_DURATION } from "./films/sahara/Sahara";
 import { Wrangel, WRANGEL_DURATION } from "./films/wrangel/Wrangel";
 import { Everest, EVEREST_DURATION } from "./films/everest/Everest";
 import { Amazon, AMAZON_DURATION } from "./films/amazon/Amazon";
+import { Cell, CELL_DURATION } from "./films/cell/Cell";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -32,6 +33,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Wrangel" component={Wrangel} durationInFrames={WRANGEL_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Everest" component={Everest} durationInFrames={EVEREST_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Amazon" component={Amazon} durationInFrames={AMAZON_DURATION} fps={60} width={1080} height={1920} />
+      <Composition id="Cell" component={Cell} durationInFrames={CELL_DURATION} fps={60} width={1080} height={1920} />
       <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={60} width={800} height={800} />
       <Composition id="Banner" component={Banner} durationInFrames={1} fps={60} width={2560} height={1440} />
       <Composition id="Mailbox" component={Mailbox} durationInFrames={MAILBOX_DURATION} fps={60} width={1080} height={1920} />

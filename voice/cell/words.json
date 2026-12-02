@@ -1,0 +1,808 @@
+{
+ "duration": 28.216,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 3.754
+  },
+  {
+   "s": 4.046,
+   "e": 6.936
+  },
+  {
+   "s": 7.228,
+   "e": 10.27
+  },
+  {
+   "s": 10.67,
+   "e": 13.546
+  },
+  {
+   "s": 13.838,
+   "e": 16.299
+  },
+  {
+   "s": 16.591,
+   "e": 19.646
+  },
+  {
+   "s": 20.486,
+   "e": 21.778
+  },
+  {
+   "s": 22.218,
+   "e": 24.923
+  },
+  {
+   "s": 25.378,
+   "e": 27.787
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 3.754,
+   "text": "A volcano is about to wipe out your city of nearly 30,000 people.",
+   "tag": "hook"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 4.046,
+   "e": 5.254,
+   "text": "You're locked in a jail cell.",
+   "tag": "locked"
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 5.566,
+   "e": 6.936,
+   "text": "How do you not die in here?",
+   "tag": "ask"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 7.228,
+   "e": 10.27,
+   "text": "Your cell is thick stone, with one tiny opening for air.",
+   "tag": "walls"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 10.67,
+   "e": 12.04,
+   "text": "Just before 8 in the morning.",
+   "tag": "eight"
+  },
+  {
+   "id": "3.1",
+   "beat": 3,
+   "s": 12.362,
+   "e": 13.546,
+   "text": "The mountain explodes.",
+   "tag": "explodes"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 13.838,
+   "e": 16.299,
+   "text": "A cloud of burning gas rolls over the city.",
+   "tag": "cloud"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 16.591,
+   "e": 18.425,
+   "text": "Heat blasts through the opening.",
+   "tag": "heat"
+  },
+  {
+   "id": "5.1",
+   "beat": 5,
+   "s": 18.717,
+   "e": 19.646,
+   "text": "You hold your breath.",
+   "tag": "breath"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 20.486,
+   "e": 21.778,
+   "text": "Then, silence.",
+   "tag": "silence"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 22.218,
+   "e": 24.923,
+   "text": "Four days later, rescuers hear you shouting from the ruins.",
+   "tag": "rescue"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 25.378,
+   "e": 26.643,
+   "text": "You're Ludger Sylbaris.",
+   "tag": "name"
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 26.998,
+   "e": 27.787,
+   "text": "And that morning,",
+   "tag": "loop"
+  }
+ ],
+ "words": [
+  {
+   "w": "A",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.201
+  },
+  {
+   "w": "volcano",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.283,
+   "e": 0.759
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.817,
+   "e": 0.886
+  },
+  {
+   "w": "about",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.921,
+   "e": 1.13
+  },
+  {
+   "w": "to",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.165,
+   "e": 1.211
+  },
+  {
+   "w": "wipe",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.269,
+   "e": 1.478
+  },
+  {
+   "w": "out",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.513,
+   "e": 1.629
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.676,
+   "e": 1.815
+  },
+  {
+   "w": "city",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.885,
+   "e": 2.094
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.14,
+   "e": 2.187
+  },
+  {
+   "w": "nearly",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.233,
+   "e": 2.477
+  },
+  {
+   "w": "30,000",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.535,
+   "e": 3.255
+  },
+  {
+   "w": "people.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 3.313,
+   "e": 3.754
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.046,
+   "e": 4.244
+  },
+  {
+   "w": "locked",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.279,
+   "e": 4.488
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.511,
+   "e": 4.569
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.604,
+   "e": 4.639
+  },
+  {
+   "w": "jail",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.697,
+   "e": 4.929
+  },
+  {
+   "w": "cell.",
+   "key": true,
+   "hot": true,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 4.987,
+   "e": 5.254
+  },
+  {
+   "w": "How",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 5.566,
+   "e": 5.693
+  },
+  {
+   "w": "do",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 5.728,
+   "e": 5.775
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 5.821,
+   "e": 5.902
+  },
+  {
+   "w": "not",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 5.995,
+   "e": 6.193
+  },
+  {
+   "w": "die",
+   "key": true,
+   "hot": true,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.251,
+   "e": 6.471
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.518,
+   "e": 6.576
+  },
+  {
+   "w": "here?",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 6.645,
+   "e": 6.936
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 7.228,
+   "e": 7.437
+  },
+  {
+   "w": "cell",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 7.495,
+   "e": 7.762
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 7.832,
+   "e": 7.936
+  },
+  {
+   "w": "thick",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.017,
+   "e": 8.25
+  },
+  {
+   "w": "stone,",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.296,
+   "e": 8.598
+  },
+  {
+   "w": "with",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.644,
+   "e": 8.795
+  },
+  {
+   "w": "one",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 8.877,
+   "e": 9.074
+  },
+  {
+   "w": "tiny",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.12,
+   "e": 9.411
+  },
+  {
+   "w": "opening",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.469,
+   "e": 9.771
+  },
+  {
+   "w": "for",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.829,
+   "e": 9.945
+  },
+  {
+   "w": "air.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.014,
+   "e": 10.27
+  },
+  {
+   "w": "Just",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 10.67,
+   "e": 10.891
+  },
+  {
+   "w": "before",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 10.937,
+   "e": 11.262
+  },
+  {
+   "w": "8",
+   "key": true,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 11.32,
+   "e": 11.494
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 11.518,
+   "e": 11.564
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 11.599,
+   "e": 11.668
+  },
+  {
+   "w": "morning.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 11.703,
+   "e": 12.04
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 12.362,
+   "e": 12.489
+  },
+  {
+   "w": "mountain",
+   "key": false,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 12.547,
+   "e": 12.838
+  },
+  {
+   "w": "explodes.",
+   "key": true,
+   "hot": true,
+   "beat": 3,
+   "sent": "3.1",
+   "s": 12.896,
+   "e": 13.546
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 13.838,
+   "e": 13.919
+  },
+  {
+   "w": "cloud",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 14.012,
+   "e": 14.337
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 14.372,
+   "e": 14.43
+  },
+  {
+   "w": "burning",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 14.511,
+   "e": 14.836
+  },
+  {
+   "w": "gas",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 14.918,
+   "e": 15.266
+  },
+  {
+   "w": "rolls",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.359,
+   "e": 15.637
+  },
+  {
+   "w": "over",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.684,
+   "e": 15.835
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.881,
+   "e": 15.951
+  },
+  {
+   "w": "city.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.997,
+   "e": 16.299
+  },
+  {
+   "w": "Heat",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 16.591,
+   "e": 16.87
+  },
+  {
+   "w": "blasts",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 17.021,
+   "e": 17.566
+  },
+  {
+   "w": "through",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 17.624,
+   "e": 17.856
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 17.891,
+   "e": 17.961
+  },
+  {
+   "w": "opening.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 18.031,
+   "e": 18.425
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 18.717,
+   "e": 18.868
+  },
+  {
+   "w": "hold",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 18.949,
+   "e": 19.158
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 19.216,
+   "e": 19.309
+  },
+  {
+   "w": "breath.",
+   "key": true,
+   "beat": 5,
+   "sent": "5.1",
+   "s": 19.344,
+   "e": 19.646
+  },
+  {
+   "w": "Then,",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 20.486,
+   "e": 20.846
+  },
+  {
+   "w": "silence.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 21.128,
+   "e": 21.778
+  },
+  {
+   "w": "Four",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 22.218,
+   "e": 22.45
+  },
+  {
+   "w": "days",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 22.497,
+   "e": 22.659
+  },
+  {
+   "w": "later,",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 22.706,
+   "e": 22.949
+  },
+  {
+   "w": "rescuers",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.042,
+   "e": 23.518
+  },
+  {
+   "w": "hear",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.565,
+   "e": 23.716
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.774,
+   "e": 23.843
+  },
+  {
+   "w": "shouting",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.913,
+   "e": 24.227
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 24.261,
+   "e": 24.377
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 24.412,
+   "e": 24.482
+  },
+  {
+   "w": "ruins.",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 24.517,
+   "e": 24.923
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 25.378,
+   "e": 25.645
+  },
+  {
+   "w": "Ludger",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 25.703,
+   "e": 25.993
+  },
+  {
+   "w": "Sylbaris.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 26.063,
+   "e": 26.643
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 26.998,
+   "e": 27.161
+  },
+  {
+   "w": "that",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 27.219,
+   "e": 27.381
+  },
+  {
+   "w": "morning,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 27.439,
+   "e": 27.787
+  }
+ ]
+}
