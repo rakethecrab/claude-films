@@ -88,6 +88,8 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
 
 - THE CELL (Ludger Sylbaris, Mount Pelee 1902, user's script, trial rules, shot captions instead of word captions, LOOP ending): made 2026-12-02, media/the-cell.mp4 (28.5 s). Posted 2026-12-02: YouTube private https://youtube.com/shorts/Iu3hCxADE9w + TikTok inbox draft. Figure now supports skin/shirt per character (CAST.skin, .shirt).
 
+- 21 DAYS (Martunis, 2004 tsunami, user's script, trial rules, shot captions, LOOP): made 2026-12-02, media/21-days.mp4 (25.9 s, not posted yet). 19 -> 21 days and the noodles line cut (sources disagree).
+
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
 - List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
