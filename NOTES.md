@@ -84,6 +84,8 @@ Every new film copies this recipe. Final file: `out/air-pocket-59s.mp4` (58.9 s,
 
 - ON THE RIDGE (Lincoln Hall, user's script, FIRST-PERSON trial rules RULES-TRIAL.md, LOOP ending): made 2026-12-01, media/on-the-ridge.mp4 (46.7 s). Posted 2026-12-02 (the remake): YouTube private https://youtube.com/shorts/_awxxzX0uVU + TikTok inbox draft. REMADE 2026-12-01 from the user's shot list: third person on the ridge, first person only for the radio in his glove (0:01), the hallucinations, the climbers' faces and the loop cut (out/on-the-ridge-v2.mp4 = media/on-the-ridge.mp4).
 
+- 40 DAYS (Lesly, Colombian Amazon 2023, user's script, trial rules, LOOP ending): made 2026-12-02, media/40-days.mp4 (27.3 s, not posted yet). Grandmother's message paraphrased by the narrator (no invented quote, no imitation of her voice).
+
 ## Story ideas already pitched (don't repeat)
 - List 1 (horizontal era): ROPE (Joe Simpson, made), Juliane Koepcke, Aron Ralston, Beck Weathers, Hugh Glass, the Andes crash, Mauro Prosperi, ...
 - List 2: AIR POCKET (Harrison Okene, made), Poon Lim, José Salvador Alvarenga, Ada Blackjack, Douglas Mawson,
