@@ -1,0 +1,174 @@
+{
+ "film": "amazon",
+ "fps": 60,
+ "duration": 1636,
+ "marks": {
+  "DURATION": 1636,
+  "FPS": 60
+ },
+ "scenes": null,
+ "events": [
+  {
+   "name": "vo_full",
+   "frame": 0
+  },
+  {
+   "name": "rustle",
+   "frame": 0,
+   "dur": 2.6
+  },
+  {
+   "name": "heartbeat",
+   "frame": 248,
+   "dur": 1.6
+  },
+  {
+   "name": "steps",
+   "frame": 316,
+   "dur": 1.8
+  },
+  {
+   "name": "creak",
+   "frame": 458
+  },
+  {
+   "name": "pour",
+   "frame": 561,
+   "dur": 1
+  },
+  {
+   "name": "rotor",
+   "frame": 860,
+   "dur": 5.516666666666667
+  },
+  {
+   "name": "murmur",
+   "frame": 999,
+   "dur": 2
+  },
+  {
+   "name": "rustle",
+   "frame": 1272,
+   "dur": 1.2
+  },
+  {
+   "name": "rustle",
+   "frame": 1539,
+   "dur": 1.4
+  }
+ ],
+ "cuts": [
+  {
+   "from": 0,
+   "to": 208,
+   "i": 0,
+   "set": "jungle",
+   "act": "push"
+  },
+  {
+   "from": 208,
+   "to": 316,
+   "i": 1,
+   "set": "sky",
+   "act": "pullup"
+  },
+  {
+   "from": 316,
+   "to": 448,
+   "i": 2,
+   "set": "pov",
+   "act": "hands"
+  },
+  {
+   "from": 448,
+   "to": 541,
+   "i": 3,
+   "set": "jungle",
+   "act": "behind"
+  },
+  {
+   "from": 541,
+   "to": 641,
+   "i": 4,
+   "set": "jungle",
+   "act": "flour"
+  },
+  {
+   "from": 641,
+   "to": 709,
+   "i": 5,
+   "set": "jungle",
+   "act": "portions"
+  },
+  {
+   "from": 709,
+   "to": 775,
+   "i": 6,
+   "set": "jungle",
+   "act": "fruit"
+  },
+  {
+   "from": 775,
+   "to": 860,
+   "i": 6,
+   "set": "jungle",
+   "act": "eat"
+  },
+  {
+   "from": 860,
+   "to": 969,
+   "i": 7,
+   "set": "sky",
+   "act": "heli"
+  },
+  {
+   "from": 969,
+   "to": 1059,
+   "i": 8,
+   "set": "jungle",
+   "act": "freeze"
+  },
+  {
+   "from": 1059,
+   "to": 1191,
+   "i": 8,
+   "set": "jungle",
+   "act": "listen"
+  },
+  {
+   "from": 1191,
+   "to": 1252,
+   "i": 9,
+   "set": "jungle",
+   "act": "wait"
+  },
+  {
+   "from": 1252,
+   "to": 1361,
+   "i": 10,
+   "set": "jungle",
+   "act": "found"
+  },
+  {
+   "from": 1361,
+   "to": 1471,
+   "i": 11,
+   "set": "jungle",
+   "act": "alive"
+  },
+  {
+   "from": 1471,
+   "to": 1539,
+   "i": 12,
+   "set": "jungle",
+   "act": "name"
+  },
+  {
+   "from": 1539,
+   "to": 1636,
+   "i": 13,
+   "set": "jungle",
+   "act": "push"
+  }
+ ]
+}

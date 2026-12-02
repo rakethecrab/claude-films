@@ -1,0 +1,25 @@
+{
+ "eleven": {
+  "voice_id": "FSZ4QLofSALZxepAyq63",
+  "model": "eleven_multilingual_v2",
+  "speed": 0.95,
+  "stability": 0.33,
+  "similarity": 0.8,
+  "style": 0.45,
+  "max_gap": 0.1,
+  "sent_gap": 0.3,
+  "comma_gap": 0.2
+ },
+ "_sources": "Script by the user (2nd person, trial rules, loops into the opening). Facts: Wikipedia (2023 Colombia Cessna 206 crash); NPR, PBS, AP (Yahoo), Al Jazeera, June 2023: crash 1 May 2023 in Caqueta, four Indigenous siblings aged 13, 9, 4 and 11 months, found alive after 40 days by soldiers and Indigenous searchers; they took farina (cassava flour) from the wreck and ate seeds and fruit they knew from their upbringing; their grandmother Fatima Valencia's recorded message (Huitoto/Spanish) told them to stay still / stop moving (NPR, El Universal, La FM). Her words are not quoted: the narrator paraphrases.",
+ "beats": [
+  "{hook} You're <thirteen|*13*>, lost in the ^Amazon^ with a baby in your arms. {ask} How do you not ^die^ out here?",
+  "{hands} Your brother and sister grab your hands. {plane} The plane is behind you.",
+  "{flour} You take the flour from the wreck. {little} A little each day.",
+  "{fruit} Your family taught you which fruit is safe.",
+  "[0.3] {heli} Helicopters roar overhead.",
+  "{voice} From the sky, your grandmother's voice: stay where you are.",
+  "[0.6] {day40} <Day forty|*Day 40*>. {searchers} Searchers push through the leaves.",
+  "[0.4] {alive} All four of you are *alive*.",
+  "[0.4] {name} You're Lesly. [0.3] {loop} And on day one,"
+ ]
+}

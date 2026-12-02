@@ -74,5 +74,13 @@
   "tail": 0.25,
   "format": "full",
   "title": "Left for Dead at 8,700m on Everest. Then He Sat Up."
+ },
+ "amazon": {
+  "comp": "Amazon",
+  "out": "40-days",
+  "short": true,
+  "tail": 0.25,
+  "format": "full",
+  "title": "13 Years Old, 40 Days in the Amazon, With a Baby"
  }
 }

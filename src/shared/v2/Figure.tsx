@@ -57,6 +57,11 @@ export const CAST = {
   lincoln: { accessory: "none" as Accessory, color: "#C0283A", light: "#FF8A80" },
   guide: { accessory: "cap" as Accessory, color: "#E5A93B", light: "#FFD98A" },
   climber: { accessory: "goggles" as Accessory, color: "#3A8AF2", light: "#9CC8FF" },
+  // 40 DAYS: Lesly (a black ponytail, yellow band), her sister (green band), her brother (small red cap), the searchers (green caps)
+  lesly: { accessory: "ponytail" as Accessory, color: "#1A1418", light: "#F2C230" },
+  sister: { accessory: "ponytail" as Accessory, color: "#1A1418", light: "#5DBF8A" },
+  brother: { accessory: "cap" as Accessory, color: "#C0283A", light: "#FF8A80" },
+  searcher: { accessory: "cap" as Accessory, color: "#4A6A3A", light: "#9AC07A" },
 };
 
 export type Pose = {

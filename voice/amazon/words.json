@@ -1,0 +1,807 @@
+{
+ "duration": 27.02,
+ "beats": [
+  {
+   "s": 0.12,
+   "e": 5.036
+  },
+  {
+   "s": 5.328,
+   "e": 8.737
+  },
+  {
+   "s": 9.084,
+   "e": 11.593
+  },
+  {
+   "s": 11.885,
+   "e": 14.056
+  },
+  {
+   "s": 14.396,
+   "e": 15.905
+  },
+  {
+   "s": 16.217,
+   "e": 19.27
+  },
+  {
+   "s": 19.91,
+   "e": 22.312
+  },
+  {
+   "s": 22.757,
+   "e": 24.139
+  },
+  {
+   "s": 24.579,
+   "e": 26.681
+  }
+ ],
+ "sentences": [
+  {
+   "id": "0.0",
+   "beat": 0,
+   "s": 0.12,
+   "e": 3.226,
+   "text": "You're 13, lost in the Amazon with a baby in your arms.",
+   "tag": "hook"
+  },
+  {
+   "id": "0.1",
+   "beat": 0,
+   "s": 3.538,
+   "e": 5.036,
+   "text": "How do you not die out here?",
+   "tag": "ask"
+  },
+  {
+   "id": "1.0",
+   "beat": 1,
+   "s": 5.328,
+   "e": 7.209,
+   "text": "Your brother and sister grab your hands.",
+   "tag": "hands"
+  },
+  {
+   "id": "1.1",
+   "beat": 1,
+   "s": 7.541,
+   "e": 8.737,
+   "text": "The plane is behind you.",
+   "tag": "plane"
+  },
+  {
+   "id": "2.0",
+   "beat": 2,
+   "s": 9.084,
+   "e": 10.454,
+   "text": "You take the flour from the wreck.",
+   "tag": "flour"
+  },
+  {
+   "id": "2.1",
+   "beat": 2,
+   "s": 10.746,
+   "e": 11.593,
+   "text": "A little each day.",
+   "tag": "little"
+  },
+  {
+   "id": "3.0",
+   "beat": 3,
+   "s": 11.885,
+   "e": 14.056,
+   "text": "Your family taught you which fruit is safe.",
+   "tag": "fruit"
+  },
+  {
+   "id": "4.0",
+   "beat": 4,
+   "s": 14.396,
+   "e": 15.905,
+   "text": "Helicopters roar overhead.",
+   "tag": "heli"
+  },
+  {
+   "id": "5.0",
+   "beat": 5,
+   "s": 16.217,
+   "e": 19.27,
+   "text": "From the sky, your grandmother's voice: stay where you are.",
+   "tag": "voice"
+  },
+  {
+   "id": "6.0",
+   "beat": 6,
+   "s": 19.91,
+   "e": 20.618,
+   "text": "Day 40.",
+   "tag": "day40"
+  },
+  {
+   "id": "6.1",
+   "beat": 6,
+   "s": 20.93,
+   "e": 22.312,
+   "text": "Searchers push through the leaves.",
+   "tag": "searchers"
+  },
+  {
+   "id": "7.0",
+   "beat": 7,
+   "s": 22.757,
+   "e": 24.139,
+   "text": "All four of you are alive.",
+   "tag": "alive"
+  },
+  {
+   "id": "8.0",
+   "beat": 8,
+   "s": 24.579,
+   "e": 25.357,
+   "text": "You're Lesly.",
+   "tag": "name"
+  },
+  {
+   "id": "8.1",
+   "beat": 8,
+   "s": 25.717,
+   "e": 26.681,
+   "text": "And on day one,",
+   "tag": "loop"
+  }
+ ],
+ "words": [
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.12,
+   "e": 0.387
+  },
+  {
+   "w": "13,",
+   "key": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 0.41,
+   "e": 0.909
+  },
+  {
+   "w": "lost",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.171,
+   "e": 1.473
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.519,
+   "e": 1.577
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.612,
+   "e": 1.682
+  },
+  {
+   "w": "Amazon",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 1.728,
+   "e": 2.077
+  },
+  {
+   "w": "with",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.111,
+   "e": 2.204
+  },
+  {
+   "w": "a",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.251,
+   "e": 2.274
+  },
+  {
+   "w": "baby",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.332,
+   "e": 2.587
+  },
+  {
+   "w": "in",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.634,
+   "e": 2.692
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.738,
+   "e": 2.866
+  },
+  {
+   "w": "arms.",
+   "key": false,
+   "beat": 0,
+   "sent": "0.0",
+   "s": 2.912,
+   "e": 3.226
+  },
+  {
+   "w": "How",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.538,
+   "e": 3.7
+  },
+  {
+   "w": "do",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.747,
+   "e": 3.793
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 3.851,
+   "e": 3.933
+  },
+  {
+   "w": "not",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.026,
+   "e": 4.211
+  },
+  {
+   "w": "die",
+   "key": true,
+   "hot": true,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.269,
+   "e": 4.502
+  },
+  {
+   "w": "out",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.536,
+   "e": 4.676
+  },
+  {
+   "w": "here?",
+   "key": false,
+   "beat": 0,
+   "sent": "0.1",
+   "s": 4.734,
+   "e": 5.036
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.328,
+   "e": 5.525
+  },
+  {
+   "w": "brother",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.583,
+   "e": 5.827
+  },
+  {
+   "w": "and",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 5.874,
+   "e": 5.955
+  },
+  {
+   "w": "sister",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.024,
+   "e": 6.326
+  },
+  {
+   "w": "grab",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.396,
+   "e": 6.593
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.651,
+   "e": 6.768
+  },
+  {
+   "w": "hands.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.0",
+   "s": 6.826,
+   "e": 7.209
+  },
+  {
+   "w": "The",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.541,
+   "e": 7.68
+  },
+  {
+   "w": "plane",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 7.727,
+   "e": 8.04
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.075,
+   "e": 8.156
+  },
+  {
+   "w": "behind",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.214,
+   "e": 8.528
+  },
+  {
+   "w": "you.",
+   "key": false,
+   "beat": 1,
+   "sent": "1.1",
+   "s": 8.597,
+   "e": 8.737
+  },
+  {
+   "w": "You",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.084,
+   "e": 9.211
+  },
+  {
+   "w": "take",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.269,
+   "e": 9.455
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.478,
+   "e": 9.548
+  },
+  {
+   "w": "flour",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.594,
+   "e": 9.896
+  },
+  {
+   "w": "from",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 9.954,
+   "e": 10.07
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.105,
+   "e": 10.175
+  },
+  {
+   "w": "wreck.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.0",
+   "s": 10.21,
+   "e": 10.454
+  },
+  {
+   "w": "A",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 10.746,
+   "e": 10.827
+  },
+  {
+   "w": "little",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 10.896,
+   "e": 11.094
+  },
+  {
+   "w": "each",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.129,
+   "e": 11.28
+  },
+  {
+   "w": "day.",
+   "key": false,
+   "beat": 2,
+   "sent": "2.1",
+   "s": 11.326,
+   "e": 11.593
+  },
+  {
+   "w": "Your",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 11.885,
+   "e": 12.094
+  },
+  {
+   "w": "family",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 12.175,
+   "e": 12.501
+  },
+  {
+   "w": "taught",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 12.559,
+   "e": 12.779
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 12.826,
+   "e": 12.907
+  },
+  {
+   "w": "which",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 12.965,
+   "e": 13.162
+  },
+  {
+   "w": "fruit",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 13.22,
+   "e": 13.429
+  },
+  {
+   "w": "is",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 13.476,
+   "e": 13.557
+  },
+  {
+   "w": "safe.",
+   "key": false,
+   "beat": 3,
+   "sent": "3.0",
+   "s": 13.615,
+   "e": 14.056
+  },
+  {
+   "w": "Helicopters",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 14.396,
+   "e": 15.081
+  },
+  {
+   "w": "roar",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.151,
+   "e": 15.394
+  },
+  {
+   "w": "overhead.",
+   "key": false,
+   "beat": 4,
+   "sent": "4.0",
+   "s": 15.453,
+   "e": 15.905
+  },
+  {
+   "w": "From",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 16.217,
+   "e": 16.391
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 16.437,
+   "e": 16.507
+  },
+  {
+   "w": "sky,",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 16.542,
+   "e": 16.925
+  },
+  {
+   "w": "your",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 17.006,
+   "e": 17.146
+  },
+  {
+   "w": "grandmother's",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 17.204,
+   "e": 17.703
+  },
+  {
+   "w": "voice:",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 17.749,
+   "e": 18.121
+  },
+  {
+   "w": "stay",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 18.318,
+   "e": 18.562
+  },
+  {
+   "w": "where",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 18.62,
+   "e": 18.783
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 18.817,
+   "e": 18.91
+  },
+  {
+   "w": "are.",
+   "key": false,
+   "beat": 5,
+   "sent": "5.0",
+   "s": 18.992,
+   "e": 19.27
+  },
+  {
+   "w": "Day 40.",
+   "key": true,
+   "beat": 6,
+   "sent": "6.0",
+   "s": 19.91,
+   "e": 20.618
+  },
+  {
+   "w": "Searchers",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 20.93,
+   "e": 21.325
+  },
+  {
+   "w": "push",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 21.371,
+   "e": 21.58
+  },
+  {
+   "w": "through",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 21.615,
+   "e": 21.801
+  },
+  {
+   "w": "the",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 21.836,
+   "e": 21.906
+  },
+  {
+   "w": "leaves.",
+   "key": false,
+   "beat": 6,
+   "sent": "6.1",
+   "s": 21.952,
+   "e": 22.312
+  },
+  {
+   "w": "All",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 22.757,
+   "e": 23.059
+  },
+  {
+   "w": "four",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.14,
+   "e": 23.349
+  },
+  {
+   "w": "of",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.396,
+   "e": 23.442
+  },
+  {
+   "w": "you",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.488,
+   "e": 23.57
+  },
+  {
+   "w": "are",
+   "key": false,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.616,
+   "e": 23.732
+  },
+  {
+   "w": "alive.",
+   "key": true,
+   "beat": 7,
+   "sent": "7.0",
+   "s": 23.767,
+   "e": 24.139
+  },
+  {
+   "w": "You're",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 24.579,
+   "e": 24.846
+  },
+  {
+   "w": "Lesly.",
+   "key": false,
+   "beat": 8,
+   "sent": "8.0",
+   "s": 24.881,
+   "e": 25.357
+  },
+  {
+   "w": "And",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 25.717,
+   "e": 25.868
+  },
+  {
+   "w": "on",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 25.926,
+   "e": 26.007
+  },
+  {
+   "w": "day",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 26.054,
+   "e": 26.228
+  },
+  {
+   "w": "one,",
+   "key": false,
+   "beat": 8,
+   "sent": "8.1",
+   "s": 26.321,
+   "e": 26.681
+  }
+ ]
+}

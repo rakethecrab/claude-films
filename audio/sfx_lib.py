@@ -820,3 +820,22 @@ REGISTRY.update({
     "pant": (lambda r, e: panting(r, e.get("dur", 2.0)), -18.0, 0.1),
     "hitlow": (lambda r, e: hit_low(r), -7.0, 0.1),
 })
+
+
+# ---------------------------------------------------------------- 40 DAYS (the Amazon)
+def leaves_rustle(r, dur=2.0):
+    """big leaves thrashing and snapping back as someone pushes through"""
+    n = ns(dur) + SR
+    y = bp(colored(n, r, 0.3), 1500, 8000, 2) * 0.3
+    k = 0.0
+    while k < dur:
+        a = ns(k)
+        sw = bp(colored(ns(0.3), r, 0.2), 800, 7000, 2) * np.exp(-np.arange(ns(0.3)) / SR / 0.08)
+        y[a:a + len(sw)] += sw * r.uniform(0.6, 1.2)
+        k += r.uniform(0.2, 0.45)
+    return fades(y[: ns(dur) + ns(0.2)], 0.02, 0.2)
+
+
+REGISTRY.update({
+    "rustle": (lambda r, e: leaves_rustle(r, e.get("dur", 2.0)), -14.0, 0.1),
+})
